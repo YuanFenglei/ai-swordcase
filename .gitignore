@@ -1,0 +1,7 @@
+# 本地临时文件与私有付费资产忽略规则
+_local/
+skills/vendor/paid/
+**/__pycache__/
+*.pyc
+.env
+*.local.env
