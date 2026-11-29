@@ -1,0 +1,12 @@
+{
+  "name": "wanjian-workbench",
+  "displayName": "万剑匣工作台",
+  "version": "0.1.0",
+  "description": "个人独立游戏研发与知识库/Skill 驱动的 AGENTS 工作台：实时监听万剑匣本地目录变更，以专属可视化控件呈现功能看板、Task 活快照、经验库、Skill 卡片、Harness 蓝图与游戏世界书。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开万剑匣工作台，查看当前仓库的 Task 活快照、知识库与 Harness 模板",
+    "在侧边栏打开万剑匣工作台，跟随本次会话的文件变更实时预览产物",
+    "用万剑匣工作台检查 harness-template 的健康状态与动作路由规则"
+  ]
+}

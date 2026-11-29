@@ -5,3 +5,4 @@ skills/vendor/paid/
 *.pyc
 .env
 *.local.env
+.agents/plugins/*/node_modules/
