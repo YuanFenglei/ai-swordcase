@@ -201,58 +201,147 @@ export function parseTaskProcess(content, relPath, absDir) {
 
   const decisions = [];
   let inTopSection = true;
+  let activeSnapshotField = null;
+  let activeSnapshotItems = [];
+  let activeDecision = null;
+  let activeDecisionItems = [];
+
+  function assignSnapshotField(field, val) {
+    const v = String(val || '').trim();
+    if (!v) return;
+    if (field === 'owner') {
+      snapshot.owner = v;
+      const sp = splitLeadAndParen(v);
+      snapshot.ownerShort = sp.short;
+      snapshot.ownerDetail = sp.detail;
+    } else if (field === 'status') {
+      snapshot.status = v;
+      const sp = splitLeadAndParen(v);
+      snapshot.statusShort = sp.short;
+      snapshot.statusDetail = sp.detail;
+    } else if (field === 'branch') {
+      snapshot.branch = v;
+    } else if (field === 'conclusion') {
+      snapshot.conclusion = v;
+    } else if (field === 'changedSlice') {
+      snapshot.changedSlice = v;
+      snapshot.changedGroups = parseChangedSliceGroups(v);
+    } else if (field === 'nextStep') {
+      snapshot.nextStep = v;
+    }
+  }
+
+  function flushSnapshotField() {
+    if (activeSnapshotField && activeSnapshotItems.length > 0) {
+      assignSnapshotField(activeSnapshotField, activeSnapshotItems.join('；'));
+    }
+    activeSnapshotField = null;
+    activeSnapshotItems = [];
+  }
+
+  function flushDecision() {
+    if (activeDecision && activeDecisionItems.length > 0) {
+      const joined = activeDecisionItems.join('；');
+      const combined = activeDecision.raw ? `${activeDecision.raw} ${joined}` : joined;
+      const parts = combined.split(/\s*→\s*/);
+      activeDecision.raw = combined;
+      activeDecision.from = parts[0] || combined;
+      activeDecision.to = parts[1] || '';
+      activeDecision.reason = parts.slice(2).join(' → ') || '';
+    }
+    activeDecision = null;
+    activeDecisionItems = [];
+  }
+
+  function detectSnapshotField(key) {
+    if (key.includes('归属')) return 'owner';
+    if (key.includes('状态')) return 'status';
+    if (key.includes('分支') || key.includes('工作副本')) return 'branch';
+    if (key.includes('结论') || key.includes('边界')) return 'conclusion';
+    if (key.includes('改动') || key.includes('切片')) return 'changedSlice';
+    if (key.includes('下一步') || key.includes('下次使用')) return 'nextStep';
+    return null;
+  }
 
   for (const rawLine of lines) {
+    const isIndented = /^\s{2,}/.test(rawLine);
     const line = rawLine.trim();
     if (!line) continue;
 
     if (line.startsWith('# ')) {
+      flushSnapshotField();
+      flushDecision();
       title = line.slice(2).replace(/^任务[:：]\s*/, '').trim();
       continue;
     }
     if (line.startsWith('## ')) {
+      flushSnapshotField();
+      flushDecision();
       inTopSection = false;
     }
 
     if (inTopSection) {
-      const kv = line.match(/^-\s*\*\*([^*：:]+)[：:]?\*\*[：:]?\s*(.+)$/);
-      if (kv) {
-        const k = kv[1].trim();
-        const v = kv[2].trim();
-        if (k.includes('归属')) {
-          snapshot.owner = v;
-          const sp = splitLeadAndParen(v);
-          snapshot.ownerShort = sp.short;
-          snapshot.ownerDetail = sp.detail;
-        } else if (k.includes('状态')) {
-          snapshot.status = v;
-          const sp = splitLeadAndParen(v);
-          snapshot.statusShort = sp.short;
-          snapshot.statusDetail = sp.detail;
-        } else if (k.includes('分支') || k.includes('工作副本')) snapshot.branch = v;
-        else if (k.includes('结论') || k.includes('边界')) snapshot.conclusion = v;
-        else if (k.includes('改动') || k.includes('切片')) {
-          snapshot.changedSlice = v;
-          snapshot.changedGroups = parseChangedSliceGroups(v);
-        } else if (k.includes('下一步')) snapshot.nextStep = v;
+      if (isIndented && activeSnapshotField) {
+        const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, '').trim();
+        if (subItem) activeSnapshotItems.push(subItem);
+        continue;
       }
+
+      const kvBold = line.match(/^(?:(?:[-*]|\d+\.)\s*)?\*\*([^*：:]+)[：:]?\*\*[：:]?\s*(.*)$/);
+      const kvPlain = !kvBold ? line.match(/^(?:(?:[-*]|\d+\.)\s*)?([^：:*#[\]]{2,12})[：:]\s*(.*)$/) : null;
+      const kv = kvBold || kvPlain;
+      if (kv) {
+        const field = detectSnapshotField(kv[1].trim());
+        if (field) {
+          flushSnapshotField();
+          const v = kv[2].trim();
+          if (v) {
+            assignSnapshotField(field, v);
+          } else {
+            activeSnapshotField = field;
+            activeSnapshotItems = [];
+          }
+          continue;
+        }
+      }
+      flushSnapshotField();
     }
 
-    if (line.includes('[拍板/纠偏]') || line.includes('【拍板/纠偏】')) {
+    if (isIndented && activeDecision) {
+      const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, '').trim();
+      if (subItem) activeDecisionItems.push(subItem);
+      continue;
+    }
+
+    if (
+      line.includes('[拍板/纠偏]') ||
+      line.includes('【拍板/纠偏】') ||
+      line.includes('[纠偏]') ||
+      line.includes('【纠偏】')
+    ) {
+      flushDecision();
       const cleaned = line
-        .replace(/^[-*]\s*/, '')
-        .replace(/\*\*\[拍板\/纠偏\]\*\*\s*/g, '')
-        .replace(/\[拍板\/纠偏\]\s*/g, '')
+        .replace(/^(?:[-*]|\d+\.)\s*/, '')
+        .replace(/\*\*\[(?:拍板\/)?纠偏\]\*\*\s*/g, '')
+        .replace(/\[(?:拍板\/)?纠偏\]\s*/g, '')
+        .replace(/【(?:拍板\/)?纠偏】\s*/g, '')
         .trim();
       const parts = cleaned.split(/\s*→\s*/);
-      decisions.push({
+      activeDecision = {
         raw: cleaned,
         from: parts[0] || cleaned,
         to: parts[1] || '',
         reason: parts.slice(2).join(' → ') || '',
-      });
+      };
+      decisions.push(activeDecision);
+      continue;
     }
+
+    flushDecision();
   }
+
+  flushSnapshotField();
+  flushDecision();
 
   let statusKind = 'active';
   const st = snapshot.status;

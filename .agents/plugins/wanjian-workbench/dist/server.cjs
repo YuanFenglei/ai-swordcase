@@ -36830,50 +36830,125 @@ function parseTaskProcess(content, relPath, absDir) {
   }
   const decisions = [];
   let inTopSection = true;
+  let activeSnapshotField = null;
+  let activeSnapshotItems = [];
+  let activeDecision = null;
+  let activeDecisionItems = [];
+  function assignSnapshotField(field, val) {
+    const v = String(val || "").trim();
+    if (!v) return;
+    if (field === "owner") {
+      snapshot.owner = v;
+      const sp = splitLeadAndParen(v);
+      snapshot.ownerShort = sp.short;
+      snapshot.ownerDetail = sp.detail;
+    } else if (field === "status") {
+      snapshot.status = v;
+      const sp = splitLeadAndParen(v);
+      snapshot.statusShort = sp.short;
+      snapshot.statusDetail = sp.detail;
+    } else if (field === "branch") {
+      snapshot.branch = v;
+    } else if (field === "conclusion") {
+      snapshot.conclusion = v;
+    } else if (field === "changedSlice") {
+      snapshot.changedSlice = v;
+      snapshot.changedGroups = parseChangedSliceGroups(v);
+    } else if (field === "nextStep") {
+      snapshot.nextStep = v;
+    }
+  }
+  function flushSnapshotField() {
+    if (activeSnapshotField && activeSnapshotItems.length > 0) {
+      assignSnapshotField(activeSnapshotField, activeSnapshotItems.join("\uFF1B"));
+    }
+    activeSnapshotField = null;
+    activeSnapshotItems = [];
+  }
+  function flushDecision() {
+    if (activeDecision && activeDecisionItems.length > 0) {
+      const joined = activeDecisionItems.join("\uFF1B");
+      const combined = activeDecision.raw ? `${activeDecision.raw} ${joined}` : joined;
+      const parts = combined.split(/\s*→\s*/);
+      activeDecision.raw = combined;
+      activeDecision.from = parts[0] || combined;
+      activeDecision.to = parts[1] || "";
+      activeDecision.reason = parts.slice(2).join(" \u2192 ") || "";
+    }
+    activeDecision = null;
+    activeDecisionItems = [];
+  }
+  function detectSnapshotField(key) {
+    if (key.includes("\u5F52\u5C5E")) return "owner";
+    if (key.includes("\u72B6\u6001")) return "status";
+    if (key.includes("\u5206\u652F") || key.includes("\u5DE5\u4F5C\u526F\u672C")) return "branch";
+    if (key.includes("\u7ED3\u8BBA") || key.includes("\u8FB9\u754C")) return "conclusion";
+    if (key.includes("\u6539\u52A8") || key.includes("\u5207\u7247")) return "changedSlice";
+    if (key.includes("\u4E0B\u4E00\u6B65") || key.includes("\u4E0B\u6B21\u4F7F\u7528")) return "nextStep";
+    return null;
+  }
   for (const rawLine of lines) {
+    const isIndented = /^\s{2,}/.test(rawLine);
     const line = rawLine.trim();
     if (!line) continue;
     if (line.startsWith("# ")) {
+      flushSnapshotField();
+      flushDecision();
       title = line.slice(2).replace(/^任务[:：]\s*/, "").trim();
       continue;
     }
     if (line.startsWith("## ")) {
+      flushSnapshotField();
+      flushDecision();
       inTopSection = false;
     }
     if (inTopSection) {
-      const kv = line.match(/^-\s*\*\*([^*：:]+)[：:]?\*\*[：:]?\s*(.+)$/);
-      if (kv) {
-        const k = kv[1].trim();
-        const v = kv[2].trim();
-        if (k.includes("\u5F52\u5C5E")) {
-          snapshot.owner = v;
-          const sp = splitLeadAndParen(v);
-          snapshot.ownerShort = sp.short;
-          snapshot.ownerDetail = sp.detail;
-        } else if (k.includes("\u72B6\u6001")) {
-          snapshot.status = v;
-          const sp = splitLeadAndParen(v);
-          snapshot.statusShort = sp.short;
-          snapshot.statusDetail = sp.detail;
-        } else if (k.includes("\u5206\u652F") || k.includes("\u5DE5\u4F5C\u526F\u672C")) snapshot.branch = v;
-        else if (k.includes("\u7ED3\u8BBA") || k.includes("\u8FB9\u754C")) snapshot.conclusion = v;
-        else if (k.includes("\u6539\u52A8") || k.includes("\u5207\u7247")) {
-          snapshot.changedSlice = v;
-          snapshot.changedGroups = parseChangedSliceGroups(v);
-        } else if (k.includes("\u4E0B\u4E00\u6B65")) snapshot.nextStep = v;
+      if (isIndented && activeSnapshotField) {
+        const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, "").trim();
+        if (subItem) activeSnapshotItems.push(subItem);
+        continue;
       }
+      const kvBold = line.match(/^(?:(?:[-*]|\d+\.)\s*)?\*\*([^*：:]+)[：:]?\*\*[：:]?\s*(.*)$/);
+      const kvPlain = !kvBold ? line.match(/^(?:(?:[-*]|\d+\.)\s*)?([^：:*#[\]]{2,12})[：:]\s*(.*)$/) : null;
+      const kv = kvBold || kvPlain;
+      if (kv) {
+        const field = detectSnapshotField(kv[1].trim());
+        if (field) {
+          flushSnapshotField();
+          const v = kv[2].trim();
+          if (v) {
+            assignSnapshotField(field, v);
+          } else {
+            activeSnapshotField = field;
+            activeSnapshotItems = [];
+          }
+          continue;
+        }
+      }
+      flushSnapshotField();
     }
-    if (line.includes("[\u62CD\u677F/\u7EA0\u504F]") || line.includes("\u3010\u62CD\u677F/\u7EA0\u504F\u3011")) {
-      const cleaned = line.replace(/^[-*]\s*/, "").replace(/\*\*\[拍板\/纠偏\]\*\*\s*/g, "").replace(/\[拍板\/纠偏\]\s*/g, "").trim();
+    if (isIndented && activeDecision) {
+      const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, "").trim();
+      if (subItem) activeDecisionItems.push(subItem);
+      continue;
+    }
+    if (line.includes("[\u62CD\u677F/\u7EA0\u504F]") || line.includes("\u3010\u62CD\u677F/\u7EA0\u504F\u3011") || line.includes("[\u7EA0\u504F]") || line.includes("\u3010\u7EA0\u504F\u3011")) {
+      flushDecision();
+      const cleaned = line.replace(/^(?:[-*]|\d+\.)\s*/, "").replace(/\*\*\[(?:拍板\/)?纠偏\]\*\*\s*/g, "").replace(/\[(?:拍板\/)?纠偏\]\s*/g, "").replace(/【(?:拍板\/)?纠偏】\s*/g, "").trim();
       const parts = cleaned.split(/\s*→\s*/);
-      decisions.push({
+      activeDecision = {
         raw: cleaned,
         from: parts[0] || cleaned,
         to: parts[1] || "",
         reason: parts.slice(2).join(" \u2192 ") || ""
-      });
+      };
+      decisions.push(activeDecision);
+      continue;
     }
+    flushDecision();
   }
+  flushSnapshotField();
+  flushDecision();
   let statusKind = "active";
   const st = snapshot.status;
   if (/已完成|已关闭|done|completed/i.test(st)) statusKind = "done";
