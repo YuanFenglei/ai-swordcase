@@ -1,0 +1,2776 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彩绘星灵 · 开发时间线</title>
+<!-- 维护时间线时先读本页 history.classificationRules。运行「时间线.py 规则」可单独查看。 -->
+<style>
+:root{color-scheme:light;--ink:#292827;--muted:#686763;--line:#dedbd7;--paper:#fffefa;--arm:18px;font:15px/1.5 "Source Sans 3","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #336c9b;outline-offset:3px}
+[hidden]{display:none!important}
+header{padding:28px clamp(18px,3vw,54px) 22px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+header p,h1,h2{margin:0}
+.project{font-size:14px;font-weight:650;color:#745249;margin-bottom:4px;letter-spacing:.13em}
+h1{font:650 clamp(30px,3.2vw,48px)/1.22 "Noto Serif SC",SimSun,serif}
+.period,.date{font-family:"IBM Plex Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.period{color:var(--muted);font-size:13px}
+nav{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:9px clamp(18px,3vw,54px);background:var(--paper);border-block:1px solid var(--line)}
+nav select,nav button{height:34px;border:1px solid var(--line);border-radius:7px;background:white;font-size:13px;padding:0 10px}
+nav select{max-width:55vw}
+nav button:first-of-type{margin-left:auto}
+nav button:hover,nav select:hover{border-color:#8c857b}
+.map{overflow-x:auto;scrollbar-width:none;cursor:grab;background:white}
+.map::-webkit-scrollbar{display:none}
+.map.panning,.map.panning *{cursor:grabbing!important;user-select:none}
+.sheet{display:flex;align-items:flex-start;width:max-content;min-width:100%;padding:36px clamp(18px,3vw,54px) 54px}
+.lane{--gap:clamp(54px,6vw,100px);position:relative;flex:none;padding-right:var(--gap);scroll-margin-left:24px}
+.lane:last-child{padding-right:0}
+.root-head{height:58px;position:relative;display:flex;align-items:center}
+.lane:not(:last-child) .root-head::before{content:"";position:absolute;inset:50% calc(0px - var(--gap)) auto 0;height:2px;background:var(--wire)}
+.root{position:relative;display:flex;align-items:center;gap:15px;border-radius:9px;padding:8px 15px;text-align:left;background:var(--solid);color:var(--dark);font-size:17px;line-height:1.4;font-weight:700}
+.root .date{display:block;margin-top:1px;font-size:11px;font-weight:500}
+.switch::after{content:"";flex:none;width:6px;height:6px;margin:0 2px 3px 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.switch[aria-expanded=false]::after{transform:rotate(-45deg);margin-bottom:0}
+.switch:hover{filter:brightness(.96)}
+.tree,.tree ul{margin:0;list-style:none;padding:0}
+.tree{position:relative;margin-left:24px;padding-top:16px}
+.tree::before{content:"";position:absolute;left:0;top:-3px;height:20px;border-left:1.5px solid var(--wire)}
+.twig{display:flex;align-items:center;position:relative;padding:4px 0 4px var(--arm)}
+.twig::before,.twig::after{content:"";position:absolute;left:0;width:var(--arm);pointer-events:none}
+.twig::before{top:0;height:50%;border-left:1.5px solid var(--wire)}
+.twig::after{top:50%;bottom:0;border-left:1.5px solid var(--wire);border-top:1.5px solid var(--wire)}
+.twig:last-child::before{border-bottom:1.5px solid var(--wire);border-bottom-left-radius:8px}
+.twig:last-child::after{display:none}
+.switch{scroll-margin:70px 20px}
+.fork{display:flex;align-items:center;gap:7px;text-align:left;white-space:nowrap;line-height:1.5}
+.secondary{background:var(--tint);color:var(--dark);border-radius:8px;font-size:14px;font-weight:700;padding:6px 10px}
+.module{color:var(--dark);font-size:13px;font-weight:600;padding:3px 4px}
+.tree .children{position:relative;margin-left:var(--arm)}
+.children::before{content:"";position:absolute;right:100%;top:50%;width:var(--arm);border-top:1.5px solid var(--wire)}
+.children>.twig:first-child::before{top:50%;height:0}
+.children>.twig:first-child:not(:last-child)::after{border-top-left-radius:8px}
+.children>.twig:only-child::before{border-left:0;border-radius:0}
+.leaf,.empty{font-size:13px;line-height:1.5}
+.leaf .date{display:inline-block;margin-left:8px;color:var(--muted);font-size:11px;white-space:nowrap}
+.branch-note,.empty{color:var(--muted);font-size:12px}
+.branch-note{margin-left:6px}
+@media(max-width:700px){
+  :root{--arm:12px}
+  header{align-items:start;flex-direction:column;padding:20px 16px 14px;gap:6px}
+  nav{padding-inline:12px;gap:4px}
+  nav select{min-width:0;max-width:50vw}
+  nav button{padding-inline:7px;white-space:nowrap}
+  .map{cursor:auto}
+  .sheet{display:block;width:100%;padding:16px 14px 40px}
+  .lane,.lane:last-child{padding:0 0 24px}
+  .lane:not(:last-child) .root-head::before{display:none}
+  .root{font-size:16px}
+  .tree{margin-left:14px;padding-top:8px}
+  .tree::before{height:12px}
+  .twig:has(>.fork){display:block}
+  .tree .children{margin:2px 0 2px 8px}
+  .children::before{display:none}
+  .twig:has(>.fork)::after{top:18px}
+  .twig:has(>.fork)::before{height:18px}
+  .children>.twig:first-child:has(>.fork)::before{top:0}
+  .children>.twig:first-child::before{top:0;height:50%}
+  .children>.twig:only-child::before{border-left:1.5px solid var(--wire);border-bottom-left-radius:8px}
+  .leaf{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><p class="project">彩绘星灵</p><h1>开发时间线</h1></div><p class="period" id="period"></p></header>
+<nav aria-label="时间线导航">
+  <select id="jump" aria-label="定位到阶段或子节点"><option value="">定位到阶段或子节点</option></select>
+  <button type="button" id="expand">全部展开</button><button type="button" id="collapse">全部收起</button>
+</nav>
+<div class="map" id="view" tabindex="0" aria-label="开发流程分支图，可横向拖动或按左右方向键浏览"><div class="sheet" id="sheet"></div></div>
+</main>
+<!-- 本地维护：按 Markdown 次序渲染 stages，再按 children 次序渲染子标题。modules.stage 决定功能归属，
+需要继续拆分的模块使用 children。events.evidence 保留完整 SHA，阶段日期范围取所属证据最早和最晚的本地日期。 -->
+<script id="history" type="application/json">{
+ "schemaVersion": 2,
+ "classificationRules": [
+  "先看证据。用 git show 核对这笔提交实际改了什么，以可独立描述的改动为归类单位。文件目录、提交标题和功能名称只能用来定位；代码和配置都可能承载玩法规则或具体内容。",
+  "3.1 开发核心系统：记录游戏如何运行。写清触发条件、状态变化或结算结果。例如靠近彩碑后如何开战、清场后何时发奖、进入星球时如何抽取季节。机制只在一个关卡使用时，也可按它实际定义的规则归入此类。",
+  "3.2 制作游戏内容：记录玩家遇到什么。写清这次加入或调整的关卡、敌人、首领、遭遇组合或场景变体。例如某座彩碑配置哪种守卫、某个首领的专属血量、季节池里有哪些可探索的草原。条目应能指出具体对象及其变化。",
+  "混合提交：若同一笔提交既实现进入星球时抽取季节，又新增可抽取的季节草原，就复制草稿行，用同一完整 SHA 分别关联 3.1 的“入星时随机抽取季节”和 3.2 的“季节草原变体”。若只向已有季节池添加一个变体，只记 3.2。每个条目都要有该笔差异直接支持。",
+  "相邻类别：仅更新玩法设计稿时归入 2.1 并在功能名中注明“设计”；独立技术原型归入 1.3。若只替换既有草原的地表贴图或给现有守卫接入动画，按美术资源整合归入 3.3。若提交只增加整局流程回归，归入 3.4。",
+  "优先复用已有模块与功能名。证据足够的改动先归类；整笔仍无法判断时，将子标题、模块路径和功能留空。向用户列出待确认的 SHA、原题、候选归属和缺少的依据；部分已归类的提交也要说明尚待确认的部分。"
+ ],
+ "range": {
+  "start": "2026-11-04T16:01:09+08:00",
+  "end": "2026-11-25T01:59:20+08:00",
+  "timezone": "Asia/Hong_Kong",
+  "repo": "YuanFenglei/starprint",
+  "endCommit": "ab69c5fe927ea3ad5c0482142216611f0b8f8b97"
+ },
+ "stages": [
+  {
+   "id": "1",
+   "title": "立项与概念验证",
+   "children": [
+    {
+     "id": "1.1",
+     "title": "确立核心循环"
+    },
+    {
+     "id": "1.2",
+     "title": "技术选型与体量评估"
+    },
+    {
+     "id": "1.3",
+     "title": "制作可玩原型"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "预制作与美术定调",
+   "children": [
+    {
+     "id": "2.1",
+     "title": "制定开发计划"
+    },
+    {
+     "id": "2.2",
+     "title": "确定美术与音效风格"
+    },
+    {
+     "id": "2.3",
+     "title": "搭建底层架构"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "正式开发与内容填充",
+   "children": [
+    {
+     "id": "3.1",
+     "title": "开发核心系统"
+    },
+    {
+     "id": "3.2",
+     "title": "制作游戏内容"
+    },
+    {
+     "id": "3.3",
+     "title": "整合美术与音频"
+    },
+    {
+     "id": "3.4",
+     "title": "里程碑式自测"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "商店页面搭建与早期宣发",
+   "children": [
+    {
+     "id": "4.1",
+     "title": "注册开发者账号"
+    },
+    {
+     "id": "4.2",
+     "title": "搭建商店页面"
+    },
+    {
+     "id": "4.3",
+     "title": "释放试玩版"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "测试、打磨与本地化",
+   "children": [
+    {
+     "id": "5.1",
+     "title": "Alpha 测试（功能完备）"
+    },
+    {
+     "id": "5.2",
+     "title": "打磨细节"
+    },
+    {
+     "id": "5.3",
+     "title": "Beta 测试（外部测试）"
+    },
+    {
+     "id": "5.4",
+     "title": "多语言与合规"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "正式上线与后期维护",
+   "children": [
+    {
+     "id": "6.1",
+     "title": "提交最终构建"
+    },
+    {
+     "id": "6.2",
+     "title": "上线发布"
+    },
+    {
+     "id": "6.3",
+     "title": "首周监控与热修"
+    },
+    {
+     "id": "6.4",
+     "title": "长线更新"
+    }
+   ]
+  }
+ ],
+ "milestones": [
+  [
+   "11.05",
+   "二维玩法雏形",
+   "m5",
+   "2026-11-05"
+  ],
+  [
+   "11.08",
+   "整局星球原型",
+   "m5",
+   "2026-11-08"
+  ],
+  [
+   "11.10",
+   "本地网页候选包",
+   "m22",
+   "2026-11-10"
+  ],
+  [
+   "11.11",
+   "正式工程建立",
+   "m11",
+   "2026-11-11"
+  ]
+ ],
+ "modules": [
+  {
+   "id": "m1",
+   "stage": "1.1",
+   "name": "涂色与生态",
+   "events": [
+    {
+     "label": "涂色唤醒与结伴",
+     "evidence": [
+      "8aebde3158bc1b2040628ddd19738ea6aa78e716"
+     ]
+    },
+    {
+     "label": "颜料补给与区域还原",
+     "evidence": [
+      "e521bae0a9f0cd3710f239e0abf43ddf84c217e7"
+     ]
+    },
+    {
+     "label": "笔触伤害与染色生态",
+     "evidence": [
+      "7684b9cc1b53f8e1cc253d9f6f94b4c62f5bbdec"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "stage": "1.1",
+   "name": "星灵成长",
+   "events": [
+    {
+     "label": "八槽队伍与消耗式调和",
+     "evidence": [
+      "4c5b5b1f05889dfb5106c00e15acecbe36eec600"
+     ]
+    },
+    {
+     "label": "开局伙伴三选一",
+     "evidence": [
+      "efae83bb6ceb94a478b29350c7de098c89c7fb2a"
+     ]
+    },
+    {
+     "label": "伙伴成长范围",
+     "evidence": [
+      "38b751e07b24676fb310b95057991419f7092bd1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "stage": "1.1",
+   "name": "探索与伙伴战斗",
+   "events": [
+    {
+     "label": "星球探索与伙伴攻击",
+     "evidence": [
+      "8948453ea32d178afb349ec7588fba03c6289836"
+     ]
+    },
+    {
+     "label": "主角停攻与取消选色",
+     "evidence": [
+      "1bbc7967db6a27b5459df6dc6bfd124273353d5b"
+     ]
+    },
+    {
+     "label": "伙伴索敌与头像自动攻击",
+     "evidence": [
+      "38b751e07b24676fb310b95057991419f7092bd1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "stage": "1.2",
+   "name": "引擎与场景选型",
+   "events": [
+    {
+     "label": "Godot二维",
+     "evidence": [
+      "d70f0c0799e2a0d07751d0cd7e6224ee0e02bd31"
+     ]
+    },
+    {
+     "label": "三维场景与二维角色",
+     "evidence": [
+      "0060e8e41768515cd1effeb7883f0f2c0e440069"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "stage": "1.3",
+   "name": "可玩原型",
+   "events": [
+    {
+     "label": "二维玩法雏形",
+     "evidence": [
+      "d70f0c0799e2a0d07751d0cd7e6224ee0e02bd31"
+     ]
+    },
+    {
+     "label": "三维城市原型",
+     "evidence": [
+      "0060e8e41768515cd1effeb7883f0f2c0e440069"
+     ]
+    },
+    {
+     "label": "整局星球原型",
+     "evidence": [
+      "de84672e11f2231f1a8d81ccdfd6808feb5770e6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "stage": "1.3",
+   "name": "染色技术验证",
+   "events": [
+    {
+     "label": "液滴与圆盘选色",
+     "evidence": [
+      "b4758227dddc7cd18ffa044b4ccacde3d8511608"
+     ]
+    },
+    {
+     "label": "三维表面覆盖",
+     "evidence": [
+      "f12fc319184bb6cd8143ac0f079e603aefec8867",
+      "27cd25e84f09fcd9f50594abff66bdecdf8ce8ab"
+     ]
+    },
+    {
+     "label": "星球笔触渲染",
+     "evidence": [
+      "2d87b1b9b5a997841c8b525baf988651ac5405d2"
+     ]
+    },
+    {
+     "label": "单源点喷射涂鸦",
+     "evidence": [
+      "1b387b93d8de79095b77480f9340294fa2591190"
+     ]
+    },
+    {
+     "label": "染色表现V0至V8对比",
+     "evidence": [
+      "2def449e502ce029ae9df9580468894013558381"
+     ]
+    },
+    {
+     "label": "喷溅攻击与生成器试验",
+     "evidence": [
+      "27cd25e84f09fcd9f50594abff66bdecdf8ce8ab"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "stage": "1.3",
+   "name": "球面探索验证",
+   "events": [
+    {
+     "label": "球面移动与地标",
+     "evidence": [
+      "ac8227b46f501166f2095f753db1046083eeeabf"
+     ]
+    },
+    {
+     "label": "随机敌人与朝向射击",
+     "evidence": [
+      "c8d30300515464fd982d5b35d998dea633abe3f8"
+     ]
+    },
+    {
+     "label": "定尺星球与镜头适配",
+     "evidence": [
+      "2d87b1b9b5a997841c8b525baf988651ac5405d2",
+      "8e37e4199d1b87398a1b571fe406114b347b31bf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "stage": "2.1",
+   "name": "项目规范",
+   "events": [
+    {
+     "label": "目录分工与协作规范",
+     "evidence": [
+      "2dadec3ae3096d596e46371c930f8ae94769d4a8",
+      "da1a47ac9c50793342def84508e9550dd3989f32",
+      "c0dffa96ca91b239c8035d8e4f37d464c37ac91b"
+     ]
+    },
+    {
+     "label": "文档署名规范",
+     "evidence": [
+      "0db91ae2caf242fad04b34a3605ad5b025d738d2"
+     ]
+    },
+    {
+     "label": "按模块归档文档",
+     "evidence": [
+      "e75616400ee26cd5f7accce8ef3226373702cfa0",
+      "b8e4aaf7b6a379c0a3c33e16af52d0c603634d78"
+     ]
+    },
+    {
+     "label": "工程规范迁移",
+     "evidence": [
+      "b8e4aaf7b6a379c0a3c33e16af52d0c603634d78"
+     ]
+    },
+    {
+     "label": "打包资源核对规范",
+     "evidence": [
+      "c0dffa96ca91b239c8035d8e4f37d464c37ac91b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "stage": "2.1",
+   "name": "玩法设计稿",
+   "events": [
+    {
+     "label": "初版玩法设计",
+     "evidence": [
+      "8aebde3158bc1b2040628ddd19738ea6aa78e716"
+     ]
+    },
+    {
+     "label": "设计差异清单",
+     "evidence": [
+      "ee507326daa4d4efd3c05345a84487ea255399f5"
+     ]
+    },
+    {
+     "label": "自动节点与成长设计",
+     "evidence": [
+      "0dfda70a30c968729283b33243e111dced9a3ad2"
+     ]
+    },
+    {
+     "label": "彩碑石形守卫设计",
+     "evidence": [
+      "6bfdf3bf4e408a4c08527d223918d9d1f5021331"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "stage": "2.2",
+   "name": "角色与界面风格",
+   "events": [
+    {
+     "label": "六种星灵概念图",
+     "evidence": [
+      "8aebde3158bc1b2040628ddd19738ea6aa78e716"
+     ]
+    },
+    {
+     "label": "二维角色纸片",
+     "evidence": [
+      "0060e8e41768515cd1effeb7883f0f2c0e440069"
+     ]
+    },
+    {
+     "label": "贴纸界面与预警风格",
+     "evidence": [
+      "70c56324d76c0610e4eecd7c14ce7169068047fb",
+      "26d789fe3f9039eea2fbacafcf7e94ebf0f4d358"
+     ]
+    },
+    {
+     "label": "三首领与石形敌人候选美术",
+     "evidence": [
+      "6bfdf3bf4e408a4c08527d223918d9d1f5021331"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "stage": "2.3",
+   "name": "工程与版本管理",
+   "events": [
+    {
+     "label": "项目建仓与目录",
+     "evidence": [
+      "f87367197595d8785dc4253c2ba4df050b5f38d2",
+      "2dadec3ae3096d596e46371c930f8ae94769d4a8"
+     ]
+    },
+    {
+     "label": "二维原型独立入口",
+     "evidence": [
+      "ba099894015a5665b17bfcdb38fbcfff01c70e38"
+     ]
+    },
+    {
+     "label": "正式版独立工程",
+     "evidence": [
+      "bdac55fb7c3b87ea65e97de1769d038dfc560f0c"
+     ]
+    },
+    {
+     "label": "暂存恢复与提交复核",
+     "evidence": [
+      "da1a47ac9c50793342def84508e9550dd3989f32"
+     ]
+    },
+    {
+     "label": "正式版系统职责拆分",
+     "evidence": [
+      "8dc30df63753a866c6fa94a610ce72576a80d6a4"
+     ]
+    },
+    {
+     "label": "远端同步与分批提交复核",
+     "evidence": [
+      "aa10f193c52a79da874cefc776371bd84ec8e814"
+     ]
+    },
+    {
+     "label": "首次启动缺字体缓存时重试",
+     "evidence": [
+      "e643838c86f17a0e86261d6a125f32d6db042764"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m12",
+   "stage": "2.3",
+   "name": "操作与存档",
+   "events": [
+    {
+     "label": "原生触控与存档",
+     "evidence": [
+      "d70f0c0799e2a0d07751d0cd7e6224ee0e02bd31"
+     ]
+    },
+    {
+     "label": "地色存档",
+     "evidence": [
+      "b4758227dddc7cd18ffa044b4ccacde3d8511608"
+     ]
+    },
+    {
+     "label": "竖屏触控",
+     "evidence": [
+      "de84672e11f2231f1a8d81ccdfd6808feb5770e6"
+     ]
+    },
+    {
+     "label": "读档刷怪恢复",
+     "evidence": [
+      "b0cce8b8da8ca1e4c86d93c873b201e32a37e9f6"
+     ]
+    },
+    {
+     "label": "原子读档与状态恢复",
+     "evidence": [
+      "8dc30df63753a866c6fa94a610ce72576a80d6a4"
+     ]
+    },
+    {
+     "label": "正式入口暂停读写档",
+     "evidence": [
+      "15fdbee5948abc7d4c8945b2213b04e6448ce6cb"
+     ]
+    },
+    {
+     "label": "营地传送门存档与续玩",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "季节存档与旧档春景回退",
+     "evidence": [
+      "463f866ca8abe0892fdcefe8cd072542b03365f6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m13",
+   "stage": "2.3",
+   "name": "代码质量检查",
+   "events": [
+    {
+     "label": "统一检查与署名核对",
+     "evidence": [
+      "7c655bf6d2afc68e08ae8062d7e0a1f7f008b55e",
+      "83bb68349c4503eb01fce5274fad762b3998d8c2"
+     ]
+    },
+    {
+     "label": "统一文本行尾",
+     "evidence": [
+      "b3aa9ab91b7ccc2bf947ee38105f9d99e2eb31c6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m14",
+   "stage": "2.3",
+   "name": "资产管理",
+   "events": [
+    {
+     "label": "模型预览器",
+     "evidence": [
+      "264ce29c157b11214ae46b1b44aeca1792f8b77c"
+     ]
+    },
+    {
+     "label": "资产分类与路径整理",
+     "evidence": [
+      "0938ed67edb599703780ffd20941a7ea8c977790"
+     ]
+    },
+    {
+     "label": "按原帧率预览动画",
+     "evidence": [
+      "d578a383c529748b32dc6a3aab818bfc4402c830"
+     ]
+    },
+    {
+     "label": "美术制作副本与哈希清单",
+     "evidence": [
+      "ca782c91aa6b6f2440126212f520221e1b49d6c5"
+     ]
+    },
+    {
+     "label": "主角原图动作预览",
+     "evidence": [
+      "f68dd7bd31a76be66926edd347e17697ded8e0dd"
+     ]
+    },
+    {
+     "label": "清理旧角色美术引用",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "网页快照压缩首领动作图集",
+     "evidence": [
+      "4707b1522ce18f8b4924e35fe19ca1cf789e4e6a"
+     ]
+    },
+    {
+     "label": "清理原型未引用的验证截图",
+     "evidence": [
+      "7494d77e0a1968fefa9b2f64a7ec62c00431ce74"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m15",
+   "stage": "2.3",
+   "name": "行为树编辑器",
+   "events": [
+    {
+     "label": "编辑器与节点契约",
+     "evidence": [
+      "3d8b8d17cc879a79afd6abe01ee1ffa66603c767"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m16",
+   "stage": "3.1",
+   "name": "星球推进",
+   "events": [
+    {
+     "label": "节点战斗与结算",
+     "evidence": [
+      "de84672e11f2231f1a8d81ccdfd6808feb5770e6"
+     ]
+    },
+    {
+     "label": "随机星球与首领解锁",
+     "evidence": [
+      "ee507326daa4d4efd3c05345a84487ea255399f5"
+     ]
+    },
+    {
+     "label": "节点近身自动开启",
+     "evidence": [
+      "e9df579f45f0630ac78acaf2021fbabfd6e8d0f1"
+     ]
+    },
+    {
+     "label": "节点复色后选择奖励",
+     "evidence": [
+      "25cc08c7c0714858532d96edb34481072e50c72a"
+     ]
+    },
+    {
+     "label": "回彩碑开启与渐变复色",
+     "evidence": [
+      "13c671e55a03d92ae38b55198761993bffeb7f91"
+     ]
+    },
+    {
+     "label": "回彩碑追踪与关卡指引",
+     "evidence": [
+      "0d207fc6fc7ee2bae597d2013bab7536b35cd2f5"
+     ]
+    },
+    {
+     "label": "回彩碑安全区",
+     "evidence": [
+      "62f96b3a7049b7fb1b1449d3eb171eea0ac8a5e6"
+     ]
+    },
+    {
+     "label": "最终虹彩碑与整球复色",
+     "evidence": [
+      "a34a4d6757cbb9dfdb2c7ee4df5fa76afaf20994"
+     ]
+    },
+    {
+     "label": "彩碑阶段提示与星旅传送门",
+     "evidence": [
+      "7136f845eb476ca46bb1ac82be2a56637a027d66"
+     ]
+    },
+    {
+     "label": "彩碑复色吸取碎片",
+     "evidence": [
+      "9efad61098c292b9542f62d065b772df8eb97972"
+     ]
+    },
+    {
+     "label": "第五碑清场显现最终碑",
+     "evidence": [
+      "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+     ]
+    },
+    {
+     "label": "上色度提升队伍输出",
+     "evidence": [
+      "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+     ]
+    },
+    {
+     "label": "四米内停留两秒开启彩碑",
+     "evidence": [
+      "7ce47881b0c95e9d10b312251ef0be05487dbc5f"
+     ]
+    },
+    {
+     "label": "第四碑出精英与六首领轮换",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "染地击杀与彩碑结算积分",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "碰碑开战后随守卫清场激活",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "过门时从另两季抽取下一季",
+     "evidence": [
+      "463f866ca8abe0892fdcefe8cd072542b03365f6"
+     ]
+    },
+    {
+     "label": "彩碑清场按活敌数量生成植被",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m17",
+   "stage": "3.1",
+   "name": "伙伴成长与战斗",
+   "events": [
+    {
+     "label": "伙伴定时自动施法",
+     "evidence": [
+      "bef8ad091fd5e1fde0dba088b0b982ff354ce044"
+     ]
+    },
+    {
+     "label": "三色绝技与共用冷却",
+     "evidence": [
+      "13c671e55a03d92ae38b55198761993bffeb7f91"
+     ]
+    },
+    {
+     "label": "个人技能随进化增强",
+     "evidence": [
+      "5779d14e1ed1c1c9f9b98d66e608ea046b986e7f"
+     ]
+    },
+    {
+     "label": "加宽前喷横刷与蓝弹爆开范围",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    }
+   ],
+   "children": [
+    {
+     "id": "m17.1",
+     "name": "队伍成长",
+     "events": [
+      {
+       "label": "队伍成长与调和",
+       "evidence": [
+        "de84672e11f2231f1a8d81ccdfd6808feb5770e6"
+       ]
+      },
+      {
+       "label": "共享碎片成长",
+       "evidence": [
+        "ee507326daa4d4efd3c05345a84487ea255399f5"
+       ]
+      },
+      {
+       "label": "四种终版星灵随机池",
+       "evidence": [
+        "c794b79ee00572cd5babbaf7dc98277d2e83059e"
+       ]
+      },
+      {
+       "label": "碎片自动成长与奖励选择",
+       "evidence": [
+        "bf4ba94915d8512dfd21609e08c348b522e5d783"
+       ]
+      },
+      {
+       "label": "按资源完整度抽取星灵",
+       "evidence": [
+        "21e19803f6c358cac651a6c6eec49e33988fa0d9"
+       ]
+      },
+      {
+       "label": "取消队伍容量上限",
+       "evidence": [
+        "fc048dadc90ac7072d028980a633eadbab30ecbf"
+       ]
+      },
+      {
+       "label": "三色星灵球选宠",
+       "evidence": [
+        "d00a093d5efd25b9964ff087b02c74617966bfe5"
+       ]
+      },
+      {
+       "label": "星灵三阶成长上限",
+       "evidence": [
+        "404bf119f23f0b85dac82414f0c1d06eff9bb905"
+       ]
+      },
+      {
+       "label": "领奖后成长结算",
+       "evidence": [
+        "9efad61098c292b9542f62d065b772df8eb97972"
+       ]
+      },
+      {
+       "label": "十五种伙伴不重复抽选",
+       "evidence": [
+        "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+       ]
+      },
+      {
+       "label": "翻开画本选取初始伙伴",
+       "evidence": [
+        "359a1f24352d6d99eca1d7feecf4a9de887d9648"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m17.2",
+     "name": "伙伴索敌",
+     "events": [
+      {
+       "label": "可配置索敌",
+       "evidence": [
+        "fb2f2b7729860c82d305f35d5147f811758838d7"
+       ]
+      },
+      {
+       "label": "移除建筑索敌",
+       "evidence": [
+        "bf4ba94915d8512dfd21609e08c348b522e5d783"
+       ]
+      },
+      {
+       "label": "围攻时错位并保持攻击射程",
+       "evidence": [
+        "286e994b1d5180ea85e551f12b620661fcee9750"
+       ]
+      },
+      {
+       "label": "移动分排跟随与停步索敌",
+       "evidence": [
+        "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m18",
+   "stage": "3.2",
+   "name": "关卡与敌人",
+   "events": [
+    {
+     "label": "春季星球与星核首领",
+     "evidence": [
+      "de84672e11f2231f1a8d81ccdfd6808feb5770e6"
+     ]
+    },
+    {
+     "label": "敌人灰盒与攻击强化",
+     "evidence": [
+      "ee507326daa4d4efd3c05345a84487ea255399f5"
+     ]
+    },
+    {
+     "label": "减慢吞色并提高首领生命",
+     "evidence": [
+      "0dfda70a30c968729283b33243e111dced9a3ad2"
+     ]
+    },
+    {
+     "label": "星球地形与陡岩",
+     "evidence": [
+      "62f96b3a7049b7fb1b1449d3eb171eea0ac8a5e6"
+     ]
+    },
+    {
+     "label": "随机季节草原",
+     "evidence": [
+      "3685851e05365d6d16d88932b6b048c7fabfe68d"
+     ]
+    },
+    {
+     "label": "首碑路旁的石拱门与残墙",
+     "evidence": [
+      "2cd932cfd01f00cfeb2fa9cb0a0b7bb079a9c18b"
+     ]
+    },
+    {
+     "label": "六颗星球的精英与最终首领",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "春夏秋三季平原",
+     "evidence": [
+      "463f866ca8abe0892fdcefe8cd072542b03365f6"
+     ]
+    },
+    {
+     "label": "彩碑两侧的三款分枝树",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m19",
+   "stage": "3.3",
+   "name": "场景与角色资源",
+   "events": [
+    {
+     "label": "星云与分层星空",
+     "evidence": [
+      "2a75c38f4782a743f31886ba80a03d2f28f2b5d6"
+     ]
+    },
+    {
+     "label": "营地与战斗共用银河星带",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    }
+   ],
+   "children": [
+    {
+     "id": "m19.1",
+     "name": "场景模型",
+     "events": [
+      {
+       "label": "共享场景模型",
+       "evidence": [
+        "264ce29c157b11214ae46b1b44aeca1792f8b77c"
+       ]
+      },
+      {
+       "label": "定尺星球模型",
+       "evidence": [
+        "2d87b1b9b5a997841c8b525baf988651ac5405d2"
+       ]
+      },
+      {
+       "label": "程序化草原与石碑造型",
+       "evidence": [
+        "35b465a48b1a285dd4467a1cc9eb913d83e9b8b1"
+       ]
+      },
+      {
+       "label": "风化石峰彩碑",
+       "evidence": [
+        "4bb5cac553d2eb52d8f5827fdc1e5931b7975e74",
+        "8e855bed945816efc6559793e9254e7f66197ea8"
+       ]
+      },
+      {
+       "label": "青玉星轮彩碑",
+       "evidence": [
+        "6e55caa32a870ab6902800a18aabf819e3ffa12c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m19.2",
+     "name": "角色图像与动画",
+     "events": [
+      {
+       "label": "混沌敌人图集",
+       "evidence": [
+        "26d789fe3f9039eea2fbacafcf7e94ebf0f4d358"
+       ]
+      },
+      {
+       "label": "八向移动与攻击动画",
+       "evidence": [
+        "fb2f2b7729860c82d305f35d5147f811758838d7"
+       ]
+      },
+      {
+       "label": "蓝发画师移动与受击",
+       "evidence": [
+        "bef8ad091fd5e1fde0dba088b0b982ff354ce044"
+       ]
+      },
+      {
+       "label": "第三批星灵动画部分入库",
+       "evidence": [
+        "bef8ad091fd5e1fde0dba088b0b982ff354ce044"
+       ]
+      },
+      {
+       "label": "第三批二十种星灵八向动画",
+       "evidence": [
+        "54df73a4ac62a53183087a003b4b66c21add7e45"
+       ]
+      },
+      {
+       "label": "星灵缺图与动画越界修复",
+       "evidence": [
+        "21e19803f6c358cac651a6c6eec49e33988fa0d9"
+       ]
+      },
+      {
+       "label": "左右两向角色动画",
+       "evidence": [
+        "d00a093d5efd25b9964ff087b02c74617966bfe5",
+        "404bf119f23f0b85dac82414f0c1d06eff9bb905",
+        "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+       ]
+      },
+      {
+       "label": "主角原图动作",
+       "evidence": [
+        "f68dd7bd31a76be66926edd347e17697ded8e0dd"
+       ]
+      },
+      {
+       "label": "反派图鉴行走动画",
+       "evidence": [
+        "facc7755f9d6ba274042d490be7a34d97892515a"
+       ]
+      },
+      {
+       "label": "收藏图鉴移动与攻击动画",
+       "evidence": [
+        "286e994b1d5180ea85e551f12b620661fcee9750"
+       ]
+      },
+      {
+       "label": "营地居民缺图时复用图鉴立绘",
+       "evidence": [
+        "93283bc0be5432f7b11a5d03623cf194855718e7"
+       ]
+      },
+      {
+       "label": "六只首领高清战斗动作",
+       "evidence": [
+        "5b3184d6574636054b8334e66c67c620d71d72d3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m19.3",
+     "name": "正式资源整合",
+     "events": [
+      {
+       "label": "正式资源接入",
+       "evidence": [
+        "bdac55fb7c3b87ea65e97de1769d038dfc560f0c"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "m-f91ad9c7b4094749b2289b1563918120",
+     "name": "地表材质",
+     "events": [
+      {
+       "label": "春季草原溪流地表试作",
+       "evidence": [
+        "21e19803f6c358cac651a6c6eec49e33988fa0d9"
+       ]
+      },
+      {
+       "label": "三渲二草地",
+       "evidence": [
+        "35b465a48b1a285dd4467a1cc9eb913d83e9b8b1"
+       ]
+      },
+      {
+       "label": "春季地表升级至4K",
+       "evidence": [
+        "5779d14e1ed1c1c9f9b98d66e608ea046b986e7f"
+       ]
+      },
+      {
+       "label": "桌面8K地表与4K回退",
+       "evidence": [
+        "7c818ab67c00a946346216aed1ef4dbd2fa65531"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m20",
+   "stage": "3.3",
+   "name": "界面与预警资源",
+   "events": [
+    {
+     "label": "贴纸界面图素",
+     "evidence": [
+      "70c56324d76c0610e4eecd7c14ce7169068047fb"
+     ]
+    },
+    {
+     "label": "预警贴纸材质",
+     "evidence": [
+      "26d789fe3f9039eea2fbacafcf7e94ebf0f4d358"
+     ]
+    },
+    {
+     "label": "星轨之门主菜单",
+     "evidence": [
+      "311c8a0ae7c09c9116a751880c24416c8ccb0b8a"
+     ]
+    },
+    {
+     "label": "云丘放风筝主菜单",
+     "evidence": [
+      "d00a093d5efd25b9964ff087b02c74617966bfe5"
+     ]
+    },
+    {
+     "label": "水彩探索界面",
+     "evidence": [
+      "d00a093d5efd25b9964ff087b02c74617966bfe5"
+     ]
+    },
+    {
+     "label": "敌方攻击预警",
+     "evidence": [
+      "62f96b3a7049b7fb1b1449d3eb171eea0ac8a5e6"
+     ]
+    },
+    {
+     "label": "彩碑开启圆环",
+     "evidence": [
+      "a34a4d6757cbb9dfdb2c7ee4df5fa76afaf20994",
+      "7ce47881b0c95e9d10b312251ef0be05487dbc5f"
+     ]
+    },
+    {
+     "label": "序章插画与画本选宠",
+     "evidence": [
+      "359a1f24352d6d99eca1d7feecf4a9de887d9648"
+     ]
+    },
+    {
+     "label": "暂停与结算画本",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "游戏与网页共用足印标记",
+     "evidence": [
+      "1766278708e6f2c9504d5561b2a4e3414464afc1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m21",
+   "stage": "3.4",
+   "name": "原型与迁移回归",
+   "events": [
+    {
+     "label": "二维原型回归",
+     "evidence": [
+      "d70f0c0799e2a0d07751d0cd7e6224ee0e02bd31",
+      "b4758227dddc7cd18ffa044b4ccacde3d8511608"
+     ]
+    },
+    {
+     "label": "整局流程回归",
+     "evidence": [
+      "de84672e11f2231f1a8d81ccdfd6808feb5770e6",
+      "b0cce8b8da8ca1e4c86d93c873b201e32a37e9f6"
+     ]
+    },
+    {
+     "label": "正式工程迁移回归",
+     "evidence": [
+      "bdac55fb7c3b87ea65e97de1769d038dfc560f0c",
+      "8dc30df63753a866c6fa94a610ce72576a80d6a4"
+     ]
+    },
+    {
+     "label": "自动成长反馈回归",
+     "evidence": [
+      "9df161f077e8d41c1521e6a76ccdc35325a5a6e3"
+     ]
+    },
+    {
+     "label": "石制废墟碰撞与染色回归",
+     "evidence": [
+      "2cd932cfd01f00cfeb2fa9cb0a0b7bb079a9c18b"
+     ]
+    },
+    {
+     "label": "索敌距离与攻击动画回归",
+     "evidence": [
+      "4707b1522ce18f8b4924e35fe19ca1cf789e4e6a"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m22",
+   "stage": "3.4",
+   "name": "网页包验证",
+   "events": [
+    {
+     "label": "网页包结构检查",
+     "evidence": [
+      "6134dc299fc97adda3fbee2f14e66538cabc0966"
+     ]
+    },
+    {
+     "label": "本地候选包验证",
+     "evidence": [
+      "368ebfcb31bc3261f503a74b411211dbc9c2a9cf",
+      "5b3184d6574636054b8334e66c67c620d71d72d3",
+      "4707b1522ce18f8b4924e35fe19ca1cf789e4e6a",
+      "2d86cb218488448ceb3edc14920f41603fb04a56",
+      "50a7cc13f5e5702c8ea722b78586594d44f2b3b6",
+      "1766278708e6f2c9504d5561b2a4e3414464afc1",
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    },
+    {
+     "label": "网页1.01打包工具与候选包",
+     "evidence": [
+      "e6addbbe899d16a84e07822d737fe72e4d760290",
+      "90c06813a365be370d273ca652691a5a2454f63d"
+     ]
+    },
+    {
+     "label": "检查导出依赖与实际载荷",
+     "evidence": [
+      "275d76b2dbe396121e8f7c00def212f691d23cba"
+     ]
+    },
+    {
+     "label": "历史候选包与快照核验",
+     "evidence": [
+      "36781425b53fffdf42b29b437a8c8b5cb0aba214"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m23",
+   "stage": "5.2",
+   "name": "画面与操作反馈",
+   "events": [
+    {
+     "label": "开阔镜头",
+     "evidence": [
+      "8e37e4199d1b87398a1b571fe406114b347b31bf"
+     ]
+    },
+    {
+     "label": "成长反馈",
+     "evidence": [
+      "70c56324d76c0610e4eecd7c14ce7169068047fb"
+     ]
+    },
+    {
+     "label": "角色遮挡与出生预警",
+     "evidence": [
+      "566dcb5056159e149b79964a3583daa40dcf0b70"
+     ]
+    },
+    {
+     "label": "命中反馈与身体染色",
+     "evidence": [
+      "ad87833183db2c11613fa8c28bd6dbf08486bcc1"
+     ]
+    },
+    {
+     "label": "碎片拾取与头顶文字",
+     "evidence": [
+      "0dfda70a30c968729283b33243e111dced9a3ad2"
+     ]
+    },
+    {
+     "label": "主角受击反馈",
+     "evidence": [
+      "e9df579f45f0630ac78acaf2021fbabfd6e8d0f1"
+     ]
+    },
+    {
+     "label": "竖排卡片单击选择",
+     "evidence": [
+      "fc048dadc90ac7072d028980a633eadbab30ecbf"
+     ]
+    },
+    {
+     "label": "步行花径",
+     "evidence": [
+      "13c671e55a03d92ae38b55198761993bffeb7f91"
+     ]
+    },
+    {
+     "label": "主菜单焦点修复",
+     "evidence": [
+      "9df161f077e8d41c1521e6a76ccdc35325a5a6e3"
+     ]
+    },
+    {
+     "label": "护心定位",
+     "evidence": [
+      "f68dd7bd31a76be66926edd347e17697ded8e0dd"
+     ]
+    },
+    {
+     "label": "分阶段开场加载",
+     "evidence": [
+      "9efad61098c292b9542f62d065b772df8eb97972"
+     ]
+    },
+    {
+     "label": "桌面窗口保持竖屏比例",
+     "evidence": [
+      "8bba11426958bb8fd404a9f618107019c7ddeb72"
+     ]
+    },
+    {
+     "label": "移动点碑迎战三步引导",
+     "evidence": [
+      "67e2f92cee95ced9843170301400c4b27a7a2670"
+     ]
+    },
+    {
+     "label": "怪物血条与受伤退条",
+     "evidence": [
+      "2a75c38f4782a743f31886ba80a03d2f28f2b5d6"
+     ]
+    },
+    {
+     "label": "彩碑与传送门读条",
+     "evidence": [
+      "2a75c38f4782a743f31886ba80a03d2f28f2b5d6"
+     ]
+    },
+    {
+     "label": "进化小剧场与形态对照",
+     "evidence": [
+      "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+     ]
+    },
+    {
+     "label": "屏边路标追踪彩碑",
+     "evidence": [
+      "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+     ]
+    },
+    {
+     "label": "网页摇杆拖动与触点保持",
+     "evidence": [
+      "5b3184d6574636054b8334e66c67c620d71d72d3",
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    },
+    {
+     "label": "网页足印加载与失败重试",
+     "evidence": [
+      "5b3184d6574636054b8334e66c67c620d71d72d3"
+     ]
+    },
+    {
+     "label": "修正画师左行重复翻转",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    },
+    {
+     "label": "观星歌单拖动跳转播放进度",
+     "evidence": [
+      "1766278708e6f2c9504d5561b2a4e3414464afc1"
+     ]
+    },
+    {
+     "label": "探索与暂停显示上色积分",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    },
+    {
+     "label": "选宠与续玩等待营地首帧",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m-e504219e496b46468b05a636d7e61732",
+   "name": "主角战斗",
+   "events": [
+    {
+     "label": "主角停攻与拾彩牵引",
+     "evidence": [
+      "0dfda70a30c968729283b33243e111dced9a3ad2"
+     ]
+    },
+    {
+     "label": "主角虹弹",
+     "evidence": [
+      "3685851e05365d6d16d88932b6b048c7fabfe68d"
+     ]
+    },
+    {
+     "label": "选色后自动挥彩",
+     "evidence": [
+      "2a75c38f4782a743f31886ba80a03d2f28f2b5d6"
+     ]
+    }
+   ],
+   "stage": "3.1"
+  },
+  {
+   "id": "m-efd7b692771643f5a621fc5a41d7a0d4",
+   "name": "战斗染色",
+   "events": [
+    {
+     "label": "三维表面染色",
+     "evidence": [
+      "e9df579f45f0630ac78acaf2021fbabfd6e8d0f1"
+     ]
+    },
+    {
+     "label": "二维颜料攻击",
+     "evidence": [
+      "9a903b77abe55e3b15de4b639adec83a25258ab5"
+     ]
+    },
+    {
+     "label": "友方免染与两层留色",
+     "evidence": [
+      "bef8ad091fd5e1fde0dba088b0b982ff354ce044"
+     ]
+    },
+    {
+     "label": "石碑与草原地物染色",
+     "evidence": [
+      "fc048dadc90ac7072d028980a633eadbab30ecbf"
+     ]
+    },
+    {
+     "label": "正式版喷彩命中与染色",
+     "evidence": [
+      "0d207fc6fc7ee2bae597d2013bab7536b35cd2f5"
+     ]
+    },
+    {
+     "label": "两层留色与遗骸渐隐",
+     "evidence": [
+      "d00a093d5efd25b9964ff087b02c74617966bfe5"
+     ]
+    },
+    {
+     "label": "主角直击触发颜色反应",
+     "evidence": [
+      "2a75c38f4782a743f31886ba80a03d2f28f2b5d6"
+     ]
+    },
+    {
+     "label": "玉环与金星留色且环心透射",
+     "evidence": [
+      "6e55caa32a870ab6902800a18aabf819e3ffa12c"
+     ]
+    },
+    {
+     "label": "废墟石面留色与读档恢复",
+     "evidence": [
+      "2cd932cfd01f00cfeb2fa9cb0a0b7bb079a9c18b"
+     ]
+    }
+   ],
+   "stage": "3.1"
+  },
+  {
+   "id": "m-4735cb0702ac474195ffd0712a76f852",
+   "name": "运行性能",
+   "events": [
+    {
+     "label": "喷溅渲染优化",
+     "evidence": [
+      "9a903b77abe55e3b15de4b639adec83a25258ab5",
+      "fc048dadc90ac7072d028980a633eadbab30ecbf"
+     ]
+    },
+    {
+     "label": "材质释放与重复同步修复",
+     "evidence": [
+      "25cc08c7c0714858532d96edb34481072e50c72a"
+     ]
+    },
+    {
+     "label": "地色分块纹理与差量更新",
+     "evidence": [
+      "15fdbee5948abc7d4c8945b2213b04e6448ce6cb"
+     ]
+    },
+    {
+     "label": "移动与战斗同步到同一物理步",
+     "evidence": [
+      "9efad61098c292b9542f62d065b772df8eb97972"
+     ]
+    },
+    {
+     "label": "伙伴左右镜像共用图集",
+     "evidence": [
+      "5b3184d6574636054b8334e66c67c620d71d72d3"
+     ]
+    },
+    {
+     "label": "网页首屏优先与角色图集减包",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    },
+    {
+     "label": "笔锋命中筛选后才查询遮挡",
+     "evidence": [
+      "ab69c5fe927ea3ad5c0482142216611f0b8f8b97"
+     ]
+    }
+   ],
+   "stage": "5.2"
+  },
+  {
+   "id": "m-662d9deed410408b96a89f5327ce9c1c",
+   "name": "性能测试",
+   "events": [
+    {
+     "label": "GM测试指令",
+     "evidence": [
+      "25cc08c7c0714858532d96edb34481072e50c72a"
+     ]
+    },
+    {
+     "label": "启动分段计时与外部测量",
+     "evidence": [
+      "b89ff89380acba6beb28b96db31de1824c3e6fd9"
+     ]
+    },
+    {
+     "label": "连续喷彩遮挡查询对照",
+     "evidence": [
+      "ab69c5fe927ea3ad5c0482142216611f0b8f8b97"
+     ]
+    }
+   ],
+   "stage": "3.4"
+  },
+  {
+   "id": "m-26e3271e42d842f6a8295d426570daeb",
+   "name": "背景音乐",
+   "events": [
+    {
+     "label": "选宠与探索背景音乐",
+     "evidence": [
+      "404bf119f23f0b85dac82414f0c1d06eff9bb905"
+     ]
+    },
+    {
+     "label": "营地观星四曲点播",
+     "evidence": [
+      "5b3184d6574636054b8334e66c67c620d71d72d3"
+     ]
+    },
+    {
+     "label": "进营与回营循环星夜启程",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    },
+    {
+     "label": "观星播放器音量与静音",
+     "evidence": [
+      "50a7cc13f5e5702c8ea722b78586594d44f2b3b6"
+     ]
+    }
+   ],
+   "stage": "3.3"
+  },
+  {
+   "id": "m-0fc80ea7ef7748a1b1998e782729fc2e",
+   "name": "星灵图鉴",
+   "events": [
+    {
+     "label": "按相遇记录解锁图鉴",
+     "evidence": [
+      "7fff9c6d530824408cb0c6e1262ce922e5a5ff27"
+     ]
+    },
+    {
+     "label": "全图鉴预览",
+     "evidence": [
+      "facc7755f9d6ba274042d490be7a34d97892515a"
+     ]
+    }
+   ],
+   "stage": "3.1"
+  },
+  {
+   "id": "m-73edb7271dc94dc8984b9d026d0d3257",
+   "name": "星灵图鉴",
+   "events": [
+    {
+     "label": "十八个反派形态入图鉴",
+     "evidence": [
+      "facc7755f9d6ba274042d490be7a34d97892515a"
+     ]
+    }
+   ],
+   "stage": "3.2"
+  },
+  {
+   "id": "m-91f56ce5db1245d6bdeffb7c162e1217",
+   "name": "开场序章",
+   "events": [
+    {
+     "label": "最后一抹颜色四幕序章",
+     "evidence": [
+      "359a1f24352d6d99eca1d7feecf4a9de887d9648"
+     ]
+    }
+   ],
+   "stage": "3.2"
+  },
+  {
+   "id": "m-09d55eb2f6bd4645b32894ea421c3291",
+   "name": "初始营地",
+   "events": [
+    {
+     "label": "入门读条后确认出发",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "结算后伙伴入驻营地",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "观星时隐藏星球与伙伴",
+     "evidence": [
+      "50a7cc13f5e5702c8ea722b78586594d44f2b3b6"
+     ]
+    }
+   ],
+   "stage": "3.1"
+  },
+  {
+   "id": "m-2504657d285d42a9a7daf510ef632b70",
+   "name": "初始营地",
+   "events": [
+    {
+     "label": "彩碑教学与观星小憩",
+     "evidence": [
+      "286e994b1d5180ea85e551f12b620661fcee9750"
+     ]
+    },
+    {
+     "label": "草甸坡顶的观星椅",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    }
+   ],
+   "stage": "3.2"
+  },
+  {
+   "id": "m-0a8e39dce0344a84b56d751774cd2a6b",
+   "name": "战斗特效",
+   "events": [
+    {
+     "label": "红色绝技飞墨与蓝色连锁笔带",
+     "evidence": [
+      "f8f35ba455a5ef181d1c76756457cf2df99eedf7"
+     ]
+    },
+    {
+     "label": "蓝色抛射墨滴尾迹",
+     "evidence": [
+      "4800b4e51d07bea5b356756ecbf0dc44681a487c"
+     ]
+    }
+   ],
+   "stage": "3.3"
+  },
+  {
+   "id": "m-adf546682f28401a97335b08c3be2346",
+   "name": "外部试玩反馈",
+   "events": [
+    {
+     "label": "手机扫码后摇杆无法拖动",
+     "evidence": [
+      "5b3184d6574636054b8334e66c67c620d71d72d3"
+     ]
+    },
+    {
+     "label": "苹果手机微信拖动回中",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    }
+   ],
+   "stage": "5.3"
+  },
+  {
+   "id": "m-1e01f536e99c4f74a4ac751255bbe2b4",
+   "name": "网页试玩",
+   "events": [
+    {
+     "label": "线上扫码版本与交付包核对",
+     "evidence": [
+      "2d86cb218488448ceb3edc14920f41603fb04a56"
+     ]
+    }
+   ],
+   "stage": "4.3"
+  }
+ ],
+ "commits": {
+  "f87367197595d8785dc4253c2ba4df050b5f38d2": {
+   "committedAt": "2026-11-04T16:01:09+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "Initial commit",
+   "line": "main"
+  },
+  "2dadec3ae3096d596e46371c930f8ae94769d4a8": {
+   "committedAt": "2026-11-04T16:23:08+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "Initialize Starprint project structure and AI collaboration guidelines",
+   "line": "main"
+  },
+  "8aebde3158bc1b2040628ddd19738ea6aa78e716": {
+   "committedAt": "2026-11-05T10:18:06+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: add 彩绘星灵 design v0.1 and concept art",
+   "line": "main"
+  },
+  "4c5b5b1f05889dfb5106c00e15acecbe36eec600": {
+   "committedAt": "2026-11-05T11:47:18+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: revise eight-slot roguelike runs and consuming harmonization",
+   "line": "main"
+  },
+  "d70f0c0799e2a0d07751d0cd7e6224ee0e02bd31": {
+   "committedAt": "2026-11-05T16:33:05+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: add Godot demo with modular combat and native touch",
+   "line": "main"
+  },
+  "b4758227dddc7cd18ffa044b4ccacde3d8511608": {
+   "committedAt": "2026-11-06T09:39:00+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "feat: add droplet coloring and radial color selection",
+   "line": "main"
+  },
+  "0060e8e41768515cd1effeb7883f0f2c0e440069": {
+   "committedAt": "2026-11-06T10:52:39+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: add AF 3D prototype, character assets and project documentation",
+   "line": "main"
+  },
+  "ac8227b46f501166f2095f753db1046083eeeabf": {
+   "committedAt": "2026-11-06T16:26:01+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: add spherical movement demo with spawn landmark",
+   "line": "main"
+  },
+  "c8d30300515464fd982d5b35d998dea633abe3f8": {
+   "committedAt": "2026-11-06T16:44:55+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: add random enemies and facing-based fire to planet demo",
+   "line": "main"
+  },
+  "e521bae0a9f0cd3710f239e0abf43ddf84c217e7": {
+   "committedAt": "2026-11-06T17:01:21+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: 完善有限颜料与区域还原设计",
+   "line": "main"
+  },
+  "ba099894015a5665b17bfcdb38fbcfff01c70e38": {
+   "committedAt": "2026-11-06T17:26:33+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "refactor: 将二维 Demo 迁移到 godot_demo_v1",
+   "line": "main"
+  },
+  "264ce29c157b11214ae46b1b44aeca1792f8b77c": {
+   "committedAt": "2026-11-06T17:27:04+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 收录 AF 共享资产与独立模型预览器",
+   "line": "main"
+  },
+  "f12fc319184bb6cd8143ac0f079e603aefec8867": {
+   "committedAt": "2026-11-06T17:27:17+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 添加独立三维表面染色试验场",
+   "line": "main"
+  },
+  "6134dc299fc97adda3fbee2f14e66538cabc0966": {
+   "committedAt": "2026-11-06T17:28:14+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "chore: 增加 Web 包检查并同步交付规范与验证记录",
+   "line": "main"
+  },
+  "7684b9cc1b53f8e1cc253d9f6f94b4c62f5bbdec": {
+   "committedAt": "2026-11-06T17:49:10+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: 更新笔触战斗与染色生态设计",
+   "line": "main"
+  },
+  "de84672e11f2231f1a8d81ccdfd6808feb5770e6": {
+   "committedAt": "2026-11-08T07:04:39+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: integrate complete planet prototype, portrait controls and design documentation",
+   "line": "main"
+  },
+  "0db91ae2caf242fad04b34a3605ad5b025d738d2": {
+   "committedAt": "2026-11-08T07:39:06+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "docs: 补齐并统一 Markdown 署名元数据",
+   "line": "main"
+  },
+  "7c655bf6d2afc68e08ae8062d7e0a1f7f008b55e": {
+   "committedAt": "2026-11-08T08:08:44+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 统一文本与主体代码 lint 检查",
+   "line": "main"
+  },
+  "83bb68349c4503eb01fce5274fad762b3998d8c2": {
+   "committedAt": "2026-11-08T15:02:53+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: lint 增加署名身份核对并收窄主体代码范围",
+   "line": "main"
+  },
+  "2d87b1b9b5a997841c8b525baf988651ac5405d2": {
+   "committedAt": "2026-11-09T02:13:03+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 完善星球笔触渲染并新增定尺小星球资产",
+   "line": "main"
+  },
+  "8e37e4199d1b87398a1b571fe406114b347b31bf": {
+   "committedAt": "2026-11-09T12:29:19+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 同步小星球尺度与开阔镜头并适配完整版",
+   "line": "main"
+  },
+  "8948453ea32d178afb349ec7588fba03c6289836": {
+   "committedAt": "2026-11-09T18:19:21+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: 更新星球探索、精灵攻击与混沌敌人设计",
+   "line": "main"
+  },
+  "ee507326daa4d4efd3c05345a84487ea255399f5": {
+   "committedAt": "2026-11-09T23:37:48+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 接入随机星球碎片成长与差异清单修复",
+   "line": "main"
+  },
+  "70c56324d76c0610e4eecd7c14ce7169068047fb": {
+   "committedAt": "2026-11-10T02:11:52+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 接入贴纸UI图素与成长反馈对齐",
+   "line": "main"
+  },
+  "3d8b8d17cc879a79afd6abe01ee1ffa66603c767": {
+   "committedAt": "2026-11-10T02:13:15+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat: 添加玩家行为树编辑器与节点契约",
+   "line": "feature/player-behavior-editor"
+  },
+  "26d789fe3f9039eea2fbacafcf7e94ebf0f4d358": {
+   "committedAt": "2026-11-10T15:32:12+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(assets): 新增二维混沌图集与贴纸预警材质",
+   "line": "main"
+  },
+  "566dcb5056159e149b79964a3583daa40dcf0b70": {
+   "committedAt": "2026-11-10T15:32:28+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(game): 接入二维角色遮挡与出生预警动效",
+   "line": "main"
+  },
+  "368ebfcb31bc3261f503a74b411211dbc9c2a9cf": {
+   "committedAt": "2026-11-10T15:32:56+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "build(web): 补充完整版导出工具与验证文档",
+   "line": "main"
+  },
+  "efae83bb6ceb94a478b29350c7de098c89c7fb2a": {
+   "committedAt": "2026-11-10T15:46:20+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: 确认C1–C7规则并改为开局伙伴三选一",
+   "line": "main"
+  },
+  "ad87833183db2c11613fa8c28bd6dbf08486bcc1": {
+   "committedAt": "2026-11-10T18:11:53+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "feat: 增强笔触命中与身体染色表现",
+   "line": "main"
+  },
+  "1bbc7967db6a27b5459df6dc6bfd124273353d5b": {
+   "committedAt": "2026-11-10T18:13:19+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "docs: 取消主角攻击、选色与攻击方式选择",
+   "line": "main"
+  },
+  "b3aa9ab91b7ccc2bf947ee38105f9d99e2eb31c6": {
+   "committedAt": "2026-11-11T02:23:24+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "chore: 统一项目LF行尾及编辑器和lint规则",
+   "line": "main"
+  },
+  "0938ed67edb599703780ffd20941a7ea8c977790": {
+   "committedAt": "2026-11-11T02:23:36+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "refactor(assets): 按用途整理资产目录并修复工具和文档引用",
+   "line": "main"
+  },
+  "38b751e07b24676fb310b95057991419f7092bd1": {
+   "committedAt": "2026-11-11T02:23:52+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "docs(design): 更新宠物索敌和成长范围及主动头像自动攻击规则",
+   "line": "main"
+  },
+  "fb2f2b7729860c82d305f35d5147f811758838d7": {
+   "committedAt": "2026-11-11T02:24:07+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(demo): 补齐八向移动和宠物攻击动画及可配置索敌",
+   "line": "main"
+  },
+  "bdac55fb7c3b87ea65e97de1769d038dfc560f0c": {
+   "committedAt": "2026-11-11T02:25:08+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(game): 建立正式版主线并接入终版资源和触屏交互",
+   "line": "main"
+  },
+  "b0cce8b8da8ca1e4c86d93c873b201e32a37e9f6": {
+   "committedAt": "2026-11-11T16:22:49+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "fix(game): 修复读档后敌人停止刷新并补充流程回归",
+   "line": "main"
+  },
+  "0dfda70a30c968729283b33243e111dced9a3ad2": {
+   "committedAt": "2026-11-11T18:45:52+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "fix(game): 修复试玩反馈并同步自动节点与成长设计",
+   "line": "main"
+  },
+  "e9df579f45f0630ac78acaf2021fbabfd6e8d0f1": {
+   "committedAt": "2026-11-12T10:40:05+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(game): 整理三维染色、自动节点与主角受击反馈",
+   "line": "main"
+  },
+  "1b387b93d8de79095b77480f9340294fa2591190": {
+   "committedAt": "2026-11-12T10:41:37+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(prototype): 保存单源点喷射涂鸦技术验证",
+   "line": "main"
+  },
+  "2def449e502ce029ae9df9580468894013558381": {
+   "committedAt": "2026-11-12T10:42:24+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(prototype): 保存V0至V8染色表现对比与验证资产",
+   "line": "main"
+  },
+  "da1a47ac9c50793342def84508e9550dd3989f32": {
+   "committedAt": "2026-11-12T10:45:19+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "docs: 同步策划架构职责并记录stash恢复与提交复核",
+   "line": "main"
+  },
+  "8dc30df63753a866c6fa94a610ce72576a80d6a4": {
+   "committedAt": "2026-11-12T12:37:41+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "refactor(game): 完成正式版系统职责拆分与验收",
+   "line": "main"
+  },
+  "d578a383c529748b32dc6a3aab818bfc4402c830": {
+   "committedAt": "2026-11-12T17:22:03+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "feat(viewer): preview animation frames at authored playback rates",
+   "line": "main"
+  },
+  "c794b79ee00572cd5babbaf7dc98277d2e83059e": {
+   "committedAt": "2026-11-12T17:43:53+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "fix: restrict random pets to four final species",
+   "line": "main"
+  },
+  "311c8a0ae7c09c9116a751880c24416c8ccb0b8a": {
+   "committedAt": "2026-11-13T02:00:46+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "feat: 重做星轨之门主界面与独立美术资源",
+   "line": "main"
+  },
+  "bf4ba94915d8512dfd21609e08c348b522e5d783": {
+   "committedAt": "2026-11-15T15:51:55+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "接入自动成长与奖励选择，移除建筑索敌并同步规则文档",
+   "line": "main"
+  },
+  "9a903b77abe55e3b15de4b639adec83a25258ab5": {
+   "committedAt": "2026-11-15T18:09:26+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "正式版接入二维颜料攻击并优化喷溅渲染卡顿",
+   "line": "main"
+  },
+  "bef8ad091fd5e1fde0dba088b0b982ff354ce044": {
+   "committedAt": "2026-11-16T03:38:21+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "备份2026-11-16项目更新：自动战斗、主角资源与第三批星灵进度",
+   "line": "main"
+  },
+  "54df73a4ac62a53183087a003b4b66c21add7e45": {
+   "committedAt": "2026-11-16T13:44:11+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "补齐第三批20种星灵八向动画与资源验证",
+   "line": "main"
+  },
+  "21e19803f6c358cac651a6c6eec49e33988fa0d9": {
+   "committedAt": "2026-11-17T02:10:52+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "修复正式版星灵资源准入与显示并补齐验证记录",
+   "line": "main"
+  },
+  "35b465a48b1a285dd4467a1cc9eb913d83e9b8b1": {
+   "committedAt": "2026-11-17T17:29:45+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "春日草原微缩星球地表：程序化原野装饰、神圣石碑节点与三渲二地面",
+   "line": "main"
+  },
+  "25cc08c7c0714858532d96edb34481072e50c72a": {
+   "committedAt": "2026-11-17T21:17:47+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "接入正式版GM测试指令并修复运行时材质泄漏与重复同步",
+   "line": "main"
+  },
+  "b89ff89380acba6beb28b96db31de1824c3e6fd9": {
+   "committedAt": "2026-11-18T00:41:27+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "增加启动性能分阶段埋点与外部测试并整理启动入口",
+   "line": "main"
+  },
+  "fc048dadc90ac7072d028980a633eadbab30ecbf": {
+   "committedAt": "2026-11-18T15:28:19+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Integrate local game updates with upstream fixes",
+   "line": "main"
+  },
+  "15fdbee5948abc7d4c8945b2213b04e6448ce6cb": {
+   "committedAt": "2026-11-18T16:24:27+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "优化地面分块纹理并整合远端设计，暂时关闭存档",
+   "line": "main"
+  },
+  "13c671e55a03d92ae38b55198761993bffeb7f91": {
+   "committedAt": "2026-11-18T17:33:29+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "统一三色绝技染色表现并完善星球探索",
+   "line": "main"
+  },
+  "e75616400ee26cd5f7accce8ef3226373702cfa0": {
+   "committedAt": "2026-11-18T17:40:52+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "按模块归档正式版文档并精简协作入口",
+   "line": "main"
+  },
+  "b8e4aaf7b6a379c0a3c33e16af52d0c603634d78": {
+   "committedAt": "2026-11-19T00:28:04+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "按模块整理正式版文档并迁移工程规范",
+   "line": "main"
+  },
+  "0d207fc6fc7ee2bae597d2013bab7536b35cd2f5": {
+   "committedAt": "2026-11-19T00:28:32+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "整合正式版喷彩染色与关卡指引并保留远端回彩表现",
+   "line": "main"
+  },
+  "27cd25e84f09fcd9f50594abff66bdecdf8ce8ab": {
+   "committedAt": "2026-11-19T00:28:53+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "保存三维染色与喷彩独立实验及素材制作记录",
+   "line": "main"
+  },
+  "aa10f193c52a79da874cefc776371bd84ec8e814": {
+   "committedAt": "2026-11-19T00:30:06+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "补充远端同步复核与分批提交记录",
+   "line": "main"
+  },
+  "d00a093d5efd25b9964ff087b02c74617966bfe5": {
+   "committedAt": "2026-11-19T04:50:39+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "同步主菜单、三色星灵球与水彩探索界面",
+   "line": "main"
+  },
+  "9df161f077e8d41c1521e6a76ccdc35325a5a6e3": {
+   "committedAt": "2026-11-19T10:13:17+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "修复主菜单焦点报错并更新自动成长回归测试",
+   "line": "main"
+  },
+  "62f96b3a7049b7fb1b1449d3eb171eea0ac8a5e6": {
+   "committedAt": "2026-11-19T11:37:17+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "完善星球地形、回彩碑安全区与敌方攻击预警",
+   "line": "main"
+  },
+  "a34a4d6757cbb9dfdb2c7ee4df5fa76afaf20994": {
+   "committedAt": "2026-11-19T12:04:12+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "合入单座虹彩彩碑与地面开启圆环",
+   "line": "main"
+  },
+  "5779d14e1ed1c1c9f9b98d66e608ea046b986e7f": {
+   "committedAt": "2026-11-19T15:13:39+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "提升星灵进化技能与地表贴图精度",
+   "line": "main"
+  },
+  "7c818ab67c00a946346216aed1ef4dbd2fa65531": {
+   "committedAt": "2026-11-19T15:42:46+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "提升桌面地表贴图至 8K",
+   "line": "main"
+  },
+  "e6addbbe899d16a84e07822d737fe72e4d760290": {
+   "committedAt": "2026-11-19T17:50:53+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "固化正式版 Web 打包流程并保存 1.01 候选包",
+   "line": "main"
+  },
+  "90c06813a365be370d273ca652691a5a2454f63d": {
+   "committedAt": "2026-11-19T17:51:02+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "合入 Web 1.01 打包工具与候选包",
+   "line": "main"
+  },
+  "7136f845eb476ca46bb1ac82be2a56637a027d66": {
+   "committedAt": "2026-11-19T18:28:54+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "区分彩碑探索阶段并添加星旅传送门",
+   "line": "main"
+  },
+  "404bf119f23f0b85dac82414f0c1d06eff9bb905": {
+   "committedAt": "2026-11-20T04:08:45+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "同步星灵三阶段、角色显示与背景音乐",
+   "line": "main"
+  },
+  "ca782c91aa6b6f2440126212f520221e1b49d6c5": {
+   "committedAt": "2026-11-20T11:28:51+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "归档正式版美术制作副本与资源哈希清单",
+   "line": "main"
+  },
+  "6bfdf3bf4e408a4c08527d223918d9d1f5021331": {
+   "committedAt": "2026-11-20T11:29:09+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "保存三首领、石形守卫与石敌的候选美术和设计",
+   "line": "main"
+  },
+  "f68dd7bd31a76be66926edd347e17697ded8e0dd": {
+   "committedAt": "2026-11-20T11:29:10+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "同步主角原图动作、护心定位与动画预览",
+   "line": "main"
+  },
+  "9efad61098c292b9542f62d065b772df8eb97972": {
+   "committedAt": "2026-11-20T11:29:11+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "合入战斗性能、彩碑碎片结算与分阶段开场",
+   "line": "main"
+  },
+  "275d76b2dbe396121e8f7c00def212f691d23cba": {
+   "committedAt": "2026-11-20T11:29:12+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "校验 Web 导出依赖与候选包实际载荷",
+   "line": "main"
+  },
+  "36781425b53fffdf42b29b437a8c8b5cb0aba214": {
+   "committedAt": "2026-11-20T11:29:14+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "归档 Web 1.01 历史候选包与快照核验记录",
+   "line": "main"
+  },
+  "c0dffa96ca91b239c8035d8e4f37d464c37ac91b": {
+   "committedAt": "2026-11-20T11:29:15+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "更新项目协作入口与提交说明",
+   "line": "main"
+  },
+  "8bba11426958bb8fd404a9f618107019c7ddeb72": {
+   "committedAt": "2026-11-20T15:56:11+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "修复 Windows 窗口缩放时的画面比例",
+   "line": "main"
+  },
+  "3685851e05365d6d16d88932b6b048c7fabfe68d": {
+   "committedAt": "2026-11-20T16:32:26+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Add rainbow fireball and seasonal plains",
+   "line": "feat/rainbow-fireball-seasons"
+  },
+  "67e2f92cee95ced9843170301400c4b27a7a2670": {
+   "committedAt": "2026-11-20T18:01:46+08:00",
+   "gitAuthor": "liweipeng1 [李伟鹏]",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Add a three-step opening guide",
+   "line": "feat/opening-guide"
+  },
+  "4bb5cac553d2eb52d8f5827fdc1e5931b7975e74": {
+   "committedAt": "2026-11-21T19:01:43+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Sculpt and texture the color stele",
+   "line": "main"
+  },
+  "2a75c38f4782a743f31886ba80a03d2f28f2b5d6": {
+   "committedAt": "2026-11-21T20:49:20+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "优化主角挥彩、怪物血条与探索进度反馈",
+   "line": "main"
+  },
+  "7fff9c6d530824408cb0c6e1262ce922e5a5ff27": {
+   "committedAt": "2026-11-22T02:21:17+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新星灵双向动画、进化演出、图鉴与星球上色流程",
+   "line": "main"
+  },
+  "facc7755f9d6ba274042d490be7a34d97892515a": {
+   "committedAt": "2026-11-22T02:30:32+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "增加全图鉴预览，接入十八个反派精灵形态与行走动画",
+   "line": "main"
+  },
+  "e643838c86f17a0e86261d6a125f32d6db042764": {
+   "committedAt": "2026-11-22T03:49:33+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "Fix first-launch Godot font cache recovery",
+   "line": "main"
+  },
+  "359a1f24352d6d99eca1d7feecf4a9de887d9648": {
+   "committedAt": "2026-11-22T04:46:45+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "接入开场序章与画本选宠",
+   "line": "main"
+  },
+  "7ce47881b0c95e9d10b312251ef0be05487dbc5f": {
+   "committedAt": "2026-11-22T12:57:16+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "fix(game): 扩大彩碑开启半径并同步地面圆环",
+   "line": "main"
+  },
+  "8e855bed945816efc6559793e9254e7f66197ea8": {
+   "committedAt": "2026-11-22T13:10:05+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Merge sculpted color stele into main",
+   "line": "main"
+  },
+  "6e55caa32a870ab6902800a18aabf819e3ffa12c": {
+   "committedAt": "2026-11-22T14:30:47+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "feat(game): adopt the jade star stele",
+   "line": "main"
+  },
+  "2cd932cfd01f00cfeb2fa9cb0a0b7bb079a9c18b": {
+   "committedAt": "2026-11-22T15:14:22+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "feat(game): add paintable stone ruins",
+   "line": "feat/paintable-stone-ruins"
+  },
+  "286e994b1d5180ea85e551f12b620661fcee9750": {
+   "committedAt": "2026-11-23T03:16:47+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新初始营地、星灵图鉴与星球首领，清理旧美术资源",
+   "line": "main"
+  },
+  "93283bc0be5432f7b11a5d03623cf194855718e7": {
+   "committedAt": "2026-11-23T03:19:37+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "营地居民回退到现行图鉴立绘，移除旧图引用",
+   "line": "main"
+  },
+  "f8f35ba455a5ef181d1c76756457cf2df99eedf7": {
+   "committedAt": "2026-11-23T11:28:56+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "Enhance three-color ultimate paint effects",
+   "line": "feat/color-ultimate-fx"
+  },
+  "463f866ca8abe0892fdcefe8cd072542b03365f6": {
+   "committedAt": "2026-11-23T11:44:36+08:00",
+   "gitAuthor": "liweipeng1-pro",
+   "githubAuthor": "liweipeng1-pro",
+   "subject": "接入春夏秋三季平原切换",
+   "line": "main"
+  },
+  "5b3184d6574636054b8334e66c67c620d71d72d3": {
+   "committedAt": "2026-11-23T22:16:55+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新首领动作、营地系统与 Web 试玩包",
+   "line": "main"
+  },
+  "4707b1522ce18f8b4924e35fe19ca1cf789e4e6a": {
+   "committedAt": "2026-11-23T22:41:02+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "固化 Web 图集压缩并校正回归用例",
+   "line": "main"
+  },
+  "2d86cb218488448ceb3edc14920f41603fb04a56": {
+   "committedAt": "2026-11-24T03:14:13+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新营地地形、银河、音乐与触控并同步 Web 1.01 交付包",
+   "line": "main"
+  },
+  "7494d77e0a1968fefa9b2f64a7ec62c00431ce74": {
+   "committedAt": "2026-11-24T03:16:37+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "清理 Demo v2 未引用的 26 张验证截图及导入文件",
+   "line": "main"
+  },
+  "50a7cc13f5e5702c8ea722b78586594d44f2b3b6": {
+   "committedAt": "2026-11-24T11:44:30+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新营地观星播放器设置并重新打包 Web 1.01",
+   "line": "main"
+  },
+  "1766278708e6f2c9504d5561b2a4e3414464afc1": {
+   "committedAt": "2026-11-24T12:09:03+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "统一营地歌单与音量滑条，更新加载页并重打 Web 1.01",
+   "line": "main"
+  },
+  "4800b4e51d07bea5b356756ecbf0dc44681a487c": {
+   "committedAt": "2026-11-24T19:32:06+08:00",
+   "gitAuthor": "jaychou-code",
+   "githubAuthor": null,
+   "subject": "更新战斗 HUD、彩碑植被、星灵跟随与颜料表现，同步 Web 1.01 候选包",
+   "line": "main"
+  },
+  "ab69c5fe927ea3ad5c0482142216611f0b8f8b97": {
+   "committedAt": "2026-11-25T01:59:20+08:00",
+   "gitAuthor": "YuanFenglei",
+   "githubAuthor": "YuanFenglei",
+   "subject": "先筛选笔锋命中目标，减少连续喷彩遮挡查询",
+   "line": "main"
+  }
+ }
+}</script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const db = JSON.parse(get('history').textContent);
+const sheet = get('sheet');
+const view = get('view');
+const jump = get('jump');
+const palette = [
+  ['#ff8587','#ffe3e3','#df7276','#4b2429'], ['#ffac78','#ffebdb','#d58b51','#502e1c'],
+  ['#f3cf78','#fbf1cf','#bd9b49','#4c3816'], ['#9dd6bd','#e1f3ea','#70ac93','#1c4435'],
+  ['#9ac9eb','#e4f2fb','#79a8ca','#233e52'], ['#c3b5e9','#f0eafb','#a796cd','#403455']
+];
+const localDay = new Intl.DateTimeFormat('sv-SE', {
+  timeZone:db.range.timezone, year:'numeric', month:'2-digit', day:'2-digit'
+});
+const commitDays = new Map(Object.entries(db.commits).map(([sha,c]) =>
+  [sha,localDay.format(new Date(c.committedAt))]));
+function node(tag, cls, text){
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(text) el.textContent = text;
+  return el;
+}
+function range(days){
+  return days.length ? [days.reduce((a,b)=>a<b?a:b),days.reduce((a,b)=>a>b?a:b)] : [];
+}
+function dateLabel(days){
+  const [first,last] = range(days);
+  if(!first) return '本期无记录';
+  const left = first.replaceAll('-','.');
+  if(first===last) return left;
+  const right = first.slice(0,4)===last.slice(0,4) ? last.slice(5) : last;
+  return left+' – '+right.replaceAll('-','.');
+}
+function setOpen(button,open){
+  button.setAttribute('aria-expanded',String(open));
+  get(button.getAttribute('aria-controls')).hidden = !open;
+}
+function disclosure(title, cls, list){
+  const btn = node('button','switch '+cls);
+  btn.append(node('span',null,title));
+  btn.type = 'button';
+  btn.setAttribute('aria-controls',list.id);
+  btn.setAttribute('aria-expanded','true');
+  btn.onclick = ()=>setOpen(btn,list.hidden);
+  return btn;
+}
+function feature(event){
+  const item = node('li','twig');
+  const leaf = node('span','leaf',event.label);
+  const days = range(event.evidence.map(sha=>commitDays.get(sha)));
+  leaf.append(node('span','date',dateLabel(days)));
+  if(event.evidence.every(sha=>db.commits[sha].line!=='main')){
+    leaf.append(node('small','branch-note','分支试作'));
+  }
+  item.append(leaf);
+  return {item,days};
+}
+function branch(id,title,cls,children){
+  const item = node('li','twig');
+  const list = node('ul','children');
+  list.id = 'children-'+id;
+  const btn = disclosure(title,'fork '+cls,list);
+  btn.id = 'node-'+id;
+  list.append(...children.map(child=>child.item));
+  item.append(btn,list);
+  return {item,days:range(children.flatMap(child=>child.days))};
+}
+function moduleBranch(module){
+  const events = (module.events||[]).map(feature);
+  events.sort((a,b)=>a.days.at(-1).localeCompare(b.days.at(-1)));
+  return branch(module.id,module.name,'module',[...events,...(module.children||[]).map(moduleBranch)]);
+}
+function option(group,value,text){
+  group.append(new Option(text,value));
+}
+for(const [index,stage] of db.stages.entries()){
+  const lane = node('section','lane');
+  lane.id = 'stage-'+stage.id;
+  const colors = palette[index%palette.length];
+  ['--solid','--tint','--wire','--dark'].forEach((key,i)=>lane.style.setProperty(key,colors[i]));
+  const panel = node('ul','tree');
+  panel.id = 'children-'+stage.id;
+  const head = node('h2','root-head');
+  const root = disclosure(stage.title,'root',panel);
+  root.id = 'node-'+stage.id;
+  lane.setAttribute('aria-labelledby',root.id);
+  const group = node('optgroup');
+  group.label = stage.title;
+  option(group,stage.id,stage.title);
+  const stageDays = [];
+  for(const sub of stage.children){
+    const modules = db.modules.filter(module=>module.stage===sub.id).map(moduleBranch);
+    if(!modules.length){
+      modules.push({item:node('li','twig empty','本期无记录'),days:[]});
+    }
+    const subBranch = branch(sub.id,sub.title,'secondary',modules);
+    panel.append(subBranch.item);
+    stageDays.push(...subBranch.days);
+    option(group,sub.id,'　'+sub.title);
+  }
+  root.firstChild.append(node('span','date',dateLabel(stageDays)));
+  head.append(root);
+  lane.append(head,panel);
+  sheet.append(lane);
+  jump.append(group);
+}
+get('period').textContent = [db.range.start,db.range.end].map(v=>
+  localDay.format(new Date(v)).replaceAll('-','.')).join(' — ');
+function focusNode(id){
+  const target = get('node-'+id);
+  if(!target) return;
+  setOpen(get('node-'+id.split('.')[0]),true);
+  setOpen(target,true);
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',inline:'start'});
+}
+jump.onchange = ()=>{
+  if(jump.value) focusNode(jump.value);
+  jump.value = '';
+};
+function setAll(open){
+  sheet.querySelectorAll('.switch').forEach(btn=>setOpen(btn,open));
+}
+get('expand').onclick = ()=>setAll(true);
+get('collapse').onclick = ()=>setAll(false);
+view.addEventListener('keydown',e=>{
+  if(e.target!==view || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  view.scrollBy((e.key==='ArrowLeft'?-1:1)*view.clientWidth*0.75,0);
+});
+let drag = null;
+let swallowClick = false;
+view.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse' || e.button!==0 || view.scrollWidth<=view.clientWidth) return;
+  swallowClick = false;
+  drag = {id:e.pointerId,x:e.clientX,left:view.scrollLeft,moved:false};
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag || e.pointerId!==drag.id) return;
+  const dx = e.clientX-drag.x;
+  if(!drag.moved && Math.abs(dx)<5) return;
+  if(!drag.moved){
+    view.setPointerCapture(e.pointerId);
+    view.classList.add('panning');
+    drag.moved = true;
+  }
+  view.scrollLeft = drag.left-dx;
+});
+function stopDrag(){
+  if(!drag) return;
+  swallowClick = drag.moved;
+  drag = null;
+  view.classList.remove('panning');
+  if(swallowClick) setTimeout(()=>{swallowClick=false},0);
+}
+window.addEventListener('pointerup',stopDrag);
+window.addEventListener('pointercancel',stopDrag);
+view.addEventListener('lostpointercapture',stopDrag);
+view.addEventListener('click',e=>{
+  if(swallowClick){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+const linked = location.hash.match(/^#stage-([1-6])$/);
+if(linked) focusNode(linked[1]);
+</script>
+</body>
+</html>
