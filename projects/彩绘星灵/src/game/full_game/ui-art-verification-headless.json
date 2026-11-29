@@ -1,0 +1,18 @@
+{
+	"checks": 132,
+	"date": "2026-11-10",
+	"engine": "4.7.2-stable (official)",
+	"failures": [],
+	"hashes": {
+		"brush_preview.gd": "5a210152662b240ec6fa4a3755f56623eb52d05485e073fe0ed39013f673242e",
+		"color_wheel.gd": "e0622430b36b331fda32bec0c5a0c4c43af5a0cabe6129ae1ce66e4a4f0ab5b7",
+		"sticker_button.gd": "fd8192e83504e383f749cf36f7e315a3bd3fa357a87ba86abbf6a03eef74d9f4",
+		"sticker_joystick.gd": "418097adaf3a83de093d272b051b94b68f9325c44535d964fa4ee558e2afefb0",
+		"ui.gd": "8d5b34c8655bed7eadf5d99da0f82f431f8f67b2114f5d2314a178ee41d5ce12",
+		"ui_art.gd": "b0647bc8bcb19f0bf87369b0300d1cd4099739a9cab5ebcbaec1f11cfeb5b935",
+		"ui_art_test.gd": "db046f34962f5c3286d1aeb558062acf090bc1f85603c361c42b5409b574774b"
+	},
+	"passed": true,
+	"scope": "50 source assets; 18 pages at 360/540; native touch/cancel/scroll/wheel/focus/mirroring; injected state, not phone or human acceptance",
+	"screenshots": []
+}

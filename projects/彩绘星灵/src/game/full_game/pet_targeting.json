@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "templates": {
+    "hybrid_nearest": {"rule": "hybrid", "options": {}},
+    "nearest": {"rule": "nearest", "options": {}},
+    "boss_hunter": {"rule": "boss_first", "options": {}},
+    "finish_weak": {"rule": "lowest_health", "options": {}}
+  }
+}

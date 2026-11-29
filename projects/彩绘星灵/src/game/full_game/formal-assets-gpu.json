@@ -1,0 +1,18 @@
+{
+	"captures": [
+		"res://../../_local/formal-assets-before/sleeping-540.png",
+		"res://../../_local/formal-assets-before/node-540.png",
+		"res://../../_local/formal-assets-before/sleeping-360.png",
+		"res://../../_local/formal-assets-before/node-360.png",
+		"res://../../_local/formal-assets-before/devourer-secondary.png",
+		"res://../../_local/formal-assets-before/crown-secondary.png",
+		"res://../../_local/formal-assets-before/erosion-secondary.png",
+		"res://../../_local/formal-assets-before/pets-stage1-walk.png",
+		"res://../../_local/formal-assets-before/pets-stage1-attack.png",
+		"res://../../_local/formal-assets-before/pets-stage4-walk.png",
+		"res://../../_local/formal-assets-before/pets-stage4-attack.png"
+	],
+	"checks": 1472,
+	"display": "Windows",
+	"failures": []
+}

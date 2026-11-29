@@ -1,0 +1,13 @@
+{
+	"checks": 103,
+	"failures": [],
+	"hashes": {
+		"catalog.gd": "ac6523a5660422d2468e0d4b7dd372679a609e4215daee4e3583cbbcff248bb7",
+		"growth_feedback_test.gd": "5d5e6d4eecdc705103e97f01b107024f9c2356e2f3783f53cb44eead4e8d669e",
+		"main.gd": "01a8338e57af9d7a63059c649b53a08570c24abe88e601b5a2d496a931c82799",
+		"run_state.gd": "0fb30c4fe5534df7c1c0aed100f177e18a5734476bdb5706d7393bd27f0de549",
+		"ui.gd": "8d5b34c8655bed7eadf5d99da0f82f431f8f67b2114f5d2314a178ee41d5ce12"
+	},
+	"passed": true,
+	"scope": "growth transactions, save recovery, native touch at 360/540; injected fixtures, not natural playthrough"
+}

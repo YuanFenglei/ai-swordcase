@@ -1,0 +1,24 @@
+{
+	"captures": [],
+	"checks": 17,
+	"date": "2026-11-09",
+	"failures": [
+		"fox pays once before visible contact",
+		"fox real scene renders completed paint",
+		"squirrel real scene renders completed paint",
+		"ray real scene renders completed paint",
+		"bird real scene renders completed paint",
+		"turtle real scene renders completed paint",
+		"moth real scene renders completed paint"
+	],
+	"hashes": {
+		"brush_fx.gd": "be37feaa2e96ff50de932368be93d0395ed4d871fd6025dece5121267c7ff273",
+		"brush_motion.gd": "7f10173cdacf164e291321223c7d6f4316c0a889044f7d11b90d74749f86cc89",
+		"catalog.gd": "305df74fb0a6cb99d408dcf1c43b5f56b8edea0b889115021751dca2fe52d1cf",
+		"paint.gdshader": "bf57e369da2cbdaeb7907f95ec316f7a8d128bb6b756273c8157c2e39194b08d",
+		"paint_surface.gd": "57691d1ed8907834ffc6621d0323d0288a608ce5b3bea70362d117539cc8ac3e",
+		"run_state.gd": "90bfde4172c487abe04ca25db364451e9bc370b4b5d69ce207ea4b478c20816b"
+	},
+	"renderer": "headless",
+	"scope": "Simulation timing, isolated saves and real scene frames; no phone or human balance acceptance"
+}

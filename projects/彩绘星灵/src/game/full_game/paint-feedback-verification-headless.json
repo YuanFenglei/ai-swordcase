@@ -1,0 +1,60 @@
+{
+	"captures": [],
+	"checks": 102,
+	"date": "2026-11-10",
+	"failures": [],
+	"passed": true,
+	"renderer": "headless",
+	"samples": [
+		{
+			"body_coverage": 0.37,
+			"brush": "horizontal",
+			"contact_seconds": 0.36,
+			"ground_cells": 12,
+			"hp_after": 63.0,
+			"low_fx": false,
+			"width": 540
+		},
+		{
+			"body_coverage": 0.37,
+			"brush": "circle",
+			"contact_seconds": 0.62,
+			"ground_cells": 60,
+			"hp_after": 63.0,
+			"low_fx": true,
+			"width": 540
+		},
+		{
+			"body_coverage": 0.37,
+			"brush": "circle",
+			"contact_seconds": 0.62,
+			"ground_cells": 60,
+			"hp_after": 63.0,
+			"low_fx": false,
+			"width": 360
+		},
+		{
+			"body_coverage": 0.37,
+			"brush": "horizontal",
+			"contact_seconds": 0.36,
+			"ground_cells": 12,
+			"hp_after": 63.0,
+			"low_fx": true,
+			"width": 360
+		}
+	],
+	"scope": "real main.tscn with isolated save; explicit real damage and contact-clock fixtures, full/low effects, 360/540 viewports; no natural playthrough, phone, performance or human art acceptance",
+	"source_sha256": {
+		"body.gdshaderinc": "5a57324a8499395dd9a6683b31778e244583c83bdafc642305cb30fdf2b9df64",
+		"body_dye_rank.gd": "a562080143a2b1e65c2e915ca95491a39b6243c274423960c47f461b9510ea85",
+		"brush_fx.gd": "dcc3d1c6d9336179d5444993351a7fe9f87a04993a5aaea753341220508304cd",
+		"brush_motion.gd": "c5b7e1680ff3384ca2938724a6c9f5c113ce96ec00a8e54e7e6829fd77e2a6ba",
+		"enemy_visual.gd": "95adb8f18a943a709cba0c49ef7154f5c24ef49e94834587a32a5899ad30e226",
+		"paint.gdshader": "b7d6ee204ea6ad807a7688e3bff5e9f5e4a59d5f3cc1f7248103d78022100d58",
+		"paint_contact.gdshader": "e9dbe4ba5eb056006976451d8726f4a631c6e3dcac01839900b996bf6f626900",
+		"paint_feedback_test.gd": "80e5d223a534e17dff06ecf5de4b768cfeacfd5d14b35b2736e93005d2954ab1",
+		"paint_style_fx.gd": "123eac65b052eb8bd1ab9d8f76598bad0522746afda1c3036f94aa5899676961",
+		"run_state.gd": "0fb30c4fe5534df7c1c0aed100f177e18a5734476bdb5706d7393bd27f0de549",
+		"world.gd": "4f6fb0695c3ede34016265743d1d00bba1aa4aeea57cf235d2cb20b7d40ac845"
+	}
+}

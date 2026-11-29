@@ -1,0 +1,10 @@
+{
+	"checks": 30,
+	"date": "2026-11-08",
+	"failures": [
+		"Red-natural active pays red while selected blue remains separate (allowing live garden recovery)",
+		"Real reward transaction advances to valid next decision"
+	],
+	"renderer": "headless",
+	"scope": "Real main scene + native touch UI integration, isolated save. Roster/reward scenarios inject legal state; not a naturally played full run or phone acceptance."
+}

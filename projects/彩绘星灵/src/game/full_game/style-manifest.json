@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-09",
+  "status": "integrated; artistic and mobile approval pending",
+  "source": "User-provided four gameplay references and written style brief; reference images are not shipped textures.",
+  "families": [
+    {
+      "id": "comic-materials",
+      "sources": [
+        "comic_surface.gdshader",
+        "comic_outline.gdshader",
+        "sticker.gdshaderinc",
+        "sticker.gdshader",
+        "body.gdshader",
+        "paint.gdshader",
+        "ground.gdshader",
+        "environment_state.gdshaderinc"
+      ],
+      "provenance": "Code authored in project for this request; no external shader copied.",
+      "runtime": "Godot 4.7.2 Compatibility",
+      "approval": "GPU compiled and visually inspected; user approval pending"
+    },
+    {
+      "id": "paper-district",
+      "source": "paper_district.gd",
+      "parts": [
+        "AF_micro_home",
+        "AF_tree",
+        "AF_11_mast",
+        "rounded supply stand"
+      ],
+      "scale": "metres",
+      "pivot": "ground centre",
+      "collision": "existing blockers only; backdrop decorative",
+      "provenance": "Existing project AF GLBs, preserved; per-instance comic materials and spherical placement. Rounded stand is procedural."
+    },
+    {
+      "id": "existing-actors",
+      "sources": [
+        "../art/billboards/*_walk.png",
+        "art/*.png",
+        "../art/models/hero.glb",
+        "../art/models/fox.glb",
+        "../art/models/bird.glb",
+        "../art/models/ray.glb",
+        "../art/models/boss.glb"
+      ],
+      "provenance": "Existing project assets, unchanged; provenance and source files remain in assets/ and docs/art/.",
+      "atlas": "3x2 for animated billboards, 1x1 for static art",
+      "filter": "linear mipmaps; frame-clamped alpha sampling",
+      "glb": "Existing node animations, no new skeleton or character redesign",
+      "budget": "No new raster runtime assets; two small dynamic paint maps; optional GLB outline adds two mesh passes."
+    }
+  ],
+  "evidence": "style-verification.json"
+}

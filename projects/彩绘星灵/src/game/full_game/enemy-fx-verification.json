@@ -1,0 +1,129 @@
+{
+	"anchor_measurements": [
+		{
+			"archetype": "scraper",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "charger",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "hollow",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "shell",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "crusher",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "nest",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "devourer",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "crown",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "erosion",
+			"max_error_pixels": 0.406005859375,
+			"width": 540
+		},
+		{
+			"archetype": "scraper",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "charger",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "hollow",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "shell",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "crusher",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "nest",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "devourer",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "crown",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		},
+		{
+			"archetype": "erosion",
+			"max_error_pixels": 0.270660400390625,
+			"width": 360
+		}
+	],
+	"captures": [
+		"res://full_game/evidence/enemy-fx-foot-anchor-540.png",
+		"res://full_game/evidence/enemy-fx-foot-anchor-360.png",
+		"res://full_game/evidence/enemy-fx-portal-05.png",
+		"res://full_game/evidence/enemy-fx-portal-13.png",
+		"res://full_game/evidence/enemy-fx-portal-19.png",
+		"res://full_game/evidence/enemy-fx-portal-23.png",
+		"res://full_game/evidence/enemy-fx-portal-28.png",
+		"res://full_game/evidence/enemy-fx-stamp.png",
+		"res://full_game/evidence/enemy-fx-fan.png",
+		"res://full_game/evidence/enemy-fx-heavy_fan.png",
+		"res://full_game/evidence/enemy-fx-dash.png",
+		"res://full_game/evidence/enemy-fx-shot.png",
+		"res://full_game/evidence/enemy-fx-gap_ring.png",
+		"res://full_game/evidence/enemy-fx-clean-low-360.png"
+	],
+	"checks": 198,
+	"failures": [],
+	"hashes": {
+		"actor_foreground.gdshader": "187f3d0cbccbfccb39a69eed3b74c73188819a01dba36b215e659f401b278d71",
+		"art/telegraphs/portal.gdshader": "b996d642bfd025bbb95c32cf7349effba8f1c90aecb4d128aa5c85929694a345",
+		"art/telegraphs/warning.gdshader": "87f376bae31d2d3943cdc9be61a02bab922e1d75f9cf058399ca1855e80180f4",
+		"body.gdshaderinc": "1e3f51c5dd69c771ba8d3315ec296ffe9d9a0ecec48e7bce966439756be561ec",
+		"combat_save.gd": "ca0c744d742e129ecbc31bec77a8963c6dc9b59a1d68d438a3351b0c80bad744",
+		"enemy_director.gd": "41f9dcb32d9b097ab8bdd35a80f3e06fa5176c7aba3f2749146634666831290c",
+		"enemy_entry.gd": "fbe988fd3fa9176d4370e7349de0cddac3b7e63abf9552755f6818ca5172c4ce",
+		"enemy_fx.gd": "a1ea360d93bd0fabe8d04829b3bab7ea162ee8bd8500e649a086296ced68d249",
+		"enemy_fx_test.gd": "c82049270c4e38c01bf34d49fa08ccd03c09996a2a0b11e23e4e71a437fb43a2",
+		"enemy_visual.gd": "d27c6ca3ceaa37f20d7ba33e809ded8f63532083c58e3d2b312ebc094edf6092",
+		"run_state.gd": "b95a90591028f3bdf3592c62b642065bb63a554aea802e83a312a2053fa2d8c9",
+		"sticker.gdshaderinc": "2670c4b238b79da0383ef6dca49c3eecd4998bd44cb923fb1c5e55c188cccde7",
+		"world.gd": "3343272ce2dfadcdf477a8c257c2866d11f79767908db4499226d222751eb0dc"
+	},
+	"passed": true,
+	"scope": "birth immunity/AI/save/pause; warning foot anchors, six live shapes and surface GPU animation; no phone/human acceptance"
+}

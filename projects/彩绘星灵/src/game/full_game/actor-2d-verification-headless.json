@@ -1,0 +1,13 @@
+{
+	"captures": [],
+	"checks": 1062,
+	"failures": [],
+	"hashes": {
+		"actor_2d_test.gd": "92399e0022df5de5e77f13843dac2be395935eba76145feb0d4994ddf2d3ae61",
+		"enemy_visual.gd": "95adb8f18a943a709cba0c49ef7154f5c24ef49e94834587a32a5899ad30e226",
+		"main.gd": "01a8338e57af9d7a63059c649b53a08570c24abe88e601b5a2d496a931c82799",
+		"world.gd": "4f6fb0695c3ede34016265743d1d00bba1aa4aeea57cf235d2cb20b7d40ac845"
+	},
+	"passed": true,
+	"scope": "render and animation fixtures; not human/mobile acceptance"
+}

@@ -1,0 +1,14 @@
+{
+	"checks": 1690,
+	"failures": [],
+	"hashes": {
+		"catalog.gd": "655b6a149bd1f7a1ab3a9a6f2162532ca1f9afb6835ac91c4dddf6491f86f89c",
+		"main.gd": "80c54babd553a08f5e9f55cf6775e90c8892e828de2f2ef236519d5ed9022fb0",
+		"paper_district.gd": "85f33e46addecf4d3925d72529c528364d63dae56dca5051eea63ec7759ca0e8",
+		"run_state.gd": "b95a90591028f3bdf3592c62b642065bb63a554aea802e83a312a2053fa2d8c9",
+		"ui.gd": "5a6e66bdb3b5819c637576e750575a0745e124076d8acfd343a4acf3c555f069",
+		"world.gd": "bdaac77e3a5a07b4a3c49a24cc90e383c9742597541915c59c7d35281cf05b34"
+	},
+	"passed": true,
+	"scope": "planet rules and live scene/UI integration; injected combat fixtures, not human playthrough"
+}

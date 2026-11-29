@@ -1,0 +1,16 @@
+{
+	"captures": [],
+	"checks": 587,
+	"failures": [],
+	"hashes": {
+		"brush_motion.gd": "c5b7e1680ff3384ca2938724a6c9f5c113ce96ec00a8e54e7e6829fd77e2a6ba",
+		"main.gd": "01a8338e57af9d7a63059c649b53a08570c24abe88e601b5a2d496a931c82799",
+		"movement_frames.gd": "f030e7216cd2736118b455fd265ae5b07f6d6b8cc7961f4f7d9d8c8a75366ec1",
+		"movement_interpolation.gd": "7896718ee8c304362be1b4a2cfaa3d147ec27ea516252304ac635a346e06bae2",
+		"pet_attack_motion.gd": "72fa83fa497a17b6bf518891277378b4c3852cc4aa1831027326df68088827e3",
+		"pet_attack_test.gd": "baa73a6ad8c70226fe999ee09130ec0c3f9716ec1c2a0f45cf858eb626e5631a",
+		"world.gd": "4f6fb0695c3ede34016265743d1d00bba1aa4aeea57cf235d2cb20b7d40ac845"
+	},
+	"passed": true,
+	"scope": "cutout attack poses, seven species/four stages; fixtures, no human/mobile acceptance"
+}

@@ -1,0 +1,16 @@
+{
+	"captures": [],
+	"checks": 49,
+	"failures": [],
+	"hashes": {
+		"actor_foreground.gdshader": "afc71c5aa18ed0ed63a246357d996570bd50ba76730a052f1a8299a3240e886c",
+		"comic_surface.gdshaderinc": "b6f4c0e8376df1c46d94989e2bbf91f29af92df9775b1dc559fa486e1ce462be",
+		"enemy_visual.gd": "aacee0ac3f8a98a6c5bfc3b14558daef3f54695087835229e8604cf2b51097cb",
+		"occlusion_test.gd": "f690b00118488d3acd4774decb4f4525ced3f342b0b476288d1a6ebc8fae5cda",
+		"render_style.gd": "271fabe052a2fb25f3adf0c07d88ac8a88b91147fc2e2a32be8cf1b96c7743ec",
+		"surface_overlay.gdshader": "47dac477d2479a84f112fcccb113d2bfe52eb81d959d25cf25b42d2da982af48",
+		"world.gd": "c24679518ec41201f7caee3da2b14e384a39b623931cf179168c942a9cac5e6e"
+	},
+	"passed": true,
+	"scope": "pixel occlusion and scripted real GLB walk/camera fixtures; no phone, human or performance acceptance"
+}

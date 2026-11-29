@@ -1,0 +1,17 @@
+{
+	"captures": [],
+	"checks": 132,
+	"failures": [],
+	"hashes": {
+		"actor_foreground.gdshader": "39f48b5f6b63cee725ae8255df45b703521acda015169f9eb412345996551d57",
+		"body.gdshaderinc": "5a57324a8499395dd9a6683b31778e244583c83bdafc642305cb30fdf2b9df64",
+		"brush_fx.gd": "dcc3d1c6d9336179d5444993351a7fe9f87a04993a5aaea753341220508304cd",
+		"paint_style_fx.gd": "123eac65b052eb8bd1ab9d8f76598bad0522746afda1c3036f94aa5899676961",
+		"render_style.gd": "271fabe052a2fb25f3adf0c07d88ac8a88b91147fc2e2a32be8cf1b96c7743ec",
+		"surface_depth_test.gd": "dac3289f08d1972c4da04a7476b783d881242aa197c68d445e0e3fe9c2d4a9a3",
+		"surface_patch.gd": "428b72a0d12ac8b27e498cd51f37e2df78a8d2832ac6f43f97f1305fef083968",
+		"world.gd": "4f6fb0695c3ede34016265743d1d00bba1aa4aeea57cf235d2cb20b7d40ac845"
+	},
+	"passed": true,
+	"scope": "spherical geometry, read-only clocks, GPU occlusion fixtures; no phone or human acceptance"
+}

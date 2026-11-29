@@ -1,0 +1,151 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://full_game/art/ui/探索水彩/经验底槽.png" id="1_track"]
+[ext_resource type="Texture2D" path="res://full_game/art/ui/探索水彩/经验填色.png" id="2_fill"]
+[ext_resource type="Texture2D" path="res://full_game/art/ui/探索水彩/彩碑.png" id="3_stele"]
+[ext_resource type="Texture2D" path="res://full_game/art/ui/探索水彩/暂停.png" id="4_pause"]
+[ext_resource type="Script" path="res://full_game/sticker_button.gd" id="5_touch"]
+[ext_resource type="Texture2D" path="res://full_game/art/ui/探索水彩/状态纸底.png" id="6_paper"]
+[ext_resource type="FontFile" path="res://球面基础/fonts/NotoSansSC.ttf" id="7_font"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="FontVariation" id="Readout"]
+base_font = ExtResource("7_font")
+variation_opentype = {2003265652: 780.0}
+variation_embolden = 0.6
+
+[sub_resource type="FontVariation" id="HintRegular"]
+base_font = ExtResource("7_font")
+variation_opentype = {2003265652: 400.0}
+
+[node name="ExplorationHUD" type="VBoxContainer"]
+texture_filter = 4
+anchors_preset = 10
+anchor_right = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Paper" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PaperTexture" type="TextureRect" parent="Paper"]
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("6_paper")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Experience" type="HBoxContainer" parent="Paper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Level" type="Label" parent="Paper/Experience"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.18, 0.105, 0.065, 1)
+theme_override_fonts/font = SubResource("Readout")
+theme_override_font_sizes/font_size = 20
+text = "Lv.1"
+
+[node name="Bar" type="TextureProgressBar" parent="Paper/Experience"]
+custom_minimum_size = Vector2(0, 23)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 12.0
+nine_patch_stretch = true
+stretch_margin_left = 16
+stretch_margin_right = 16
+texture_under = ExtResource("1_track")
+texture_progress = ExtResource("2_fill")
+
+[node name="Pause" type="Button" parent="Paper/Experience"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+tooltip_text = "暂停"
+accessibility_name = "暂停"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 38
+theme_override_colors/icon_hover_color = Color(1, 0.974, 0.898, 1)
+theme_override_colors/icon_pressed_color = Color(0.8, 0.88, 0.83, 1)
+theme_override_styles/normal = SubResource("Empty")
+theme_override_styles/hover = SubResource("Empty")
+theme_override_styles/pressed = SubResource("Empty")
+theme_override_styles/focus = SubResource("Empty")
+icon = ExtResource("4_pause")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_touch")
+
+[node name="ScoreMargins" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="ColorScore" type="Label" parent="ScoreMargins"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.965, 0.861, 1)
+theme_override_colors/font_outline_color = Color(0.255, 0.204, 0.161, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "上色积分 0"
+
+[node name="StatusMargins" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="Status" type="HBoxContainer" parent="StatusMargins"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Stele" type="TextureRect" parent="StatusMargins/Status"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_stele")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="StatusMargins/Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.965, 0.861, 1)
+theme_override_colors/font_outline_color = Color(0.255, 0.204, 0.161, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "0/0"
+
+[node name="CollectionHint" type="Label" parent="StatusMargins/Status"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.965, 0.861, 1)
+theme_override_colors/font_outline_color = Color(0.20, 0.15, 0.11, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("HintRegular")
+theme_override_font_sizes/font_size = 16
+text = "（点亮彩碑收集星灵伙伴）"
+autowrap_mode = 3

@@ -1,0 +1,33 @@
+{
+	"checks": 4948,
+	"failures": [],
+	"loads": 145,
+	"node_draw_seeds": {
+		"bat": 161105,
+		"bear": 161109,
+		"bee": 161103,
+		"bird": 161101,
+		"bison": 161100,
+		"boar": 161100,
+		"crab": 161108,
+		"crocodile": 161121,
+		"fox": 161112,
+		"hedgehog": 161104,
+		"honey_squirrel": 161107,
+		"horse": 161102,
+		"kangaroo": 161113,
+		"lion": 161103,
+		"pangolin": 161111,
+		"penguin": 161104,
+		"rabbit": 161102,
+		"raccoon": 161100,
+		"ray": 161101,
+		"seahorse": 161115,
+		"shark": 161119,
+		"sheep": 161101,
+		"squirrel": 161127,
+		"wolf": 161110
+	},
+	"passed": true,
+	"scope": "24 exact-resource species in seeded choices; all 20 new pets directly admitted beyond six without replacement, grown and saved; all four stages and eight directions sampled without substitution; guard deaths injected; no natural/mobile/art acceptance"
+}

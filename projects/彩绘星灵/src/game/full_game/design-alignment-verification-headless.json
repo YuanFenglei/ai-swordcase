@@ -1,0 +1,27 @@
+{
+	"captures": [],
+	"checks": 124,
+	"failures": [],
+	"hashes": {
+		"brush_fx.gd": "dcc3d1c6d9336179d5444993351a7fe9f87a04993a5aaea753341220508304cd",
+		"brush_motion.gd": "c5b7e1680ff3384ca2938724a6c9f5c113ce96ec00a8e54e7e6829fd77e2a6ba",
+		"brush_preview.gd": "5a210152662b240ec6fa4a3755f56623eb52d05485e073fe0ed39013f673242e",
+		"catalog.gd": "ac6523a5660422d2468e0d4b7dd372679a609e4215daee4e3583cbbcff248bb7",
+		"combat_save.gd": "2d43305e9408ae083727e3090e1cb415799b384454e8b5b4a22596a48d8724a7",
+		"design_alignment_test.gd": "8373877a4a5bb410c2a8f4228100c5c3e122bd1b23aa1cb69910b0e6cec94744",
+		"enemy_attacks.gd": "8a03096a29d1bd21f41d4628a5d8fc9f06c3cfab99ee71a97e17d26028206f32",
+		"enemy_director.gd": "78ae7fc0ffee1a974b1231c5a586ce8146658521f962d299bf24d1a9a0748947",
+		"enemy_visual.gd": "95adb8f18a943a709cba0c49ef7154f5c24ef49e94834587a32a5899ad30e226",
+		"legacy_brush.gd": "e762a3488d94361b370f2671b1fc9c072d4dc58e15e9ed320d390bb81bec3f49",
+		"main.gd": "01a8338e57af9d7a63059c649b53a08570c24abe88e601b5a2d496a931c82799",
+		"paint_style_fx.gd": "123eac65b052eb8bd1ab9d8f76598bad0522746afda1c3036f94aa5899676961",
+		"pets.json": "fba2c034576aeac0674c884535a62549041e7677781d8d67bc6bccda7dcbed1a",
+		"pets_test.gd": "1ac835d5cabb7f37c8eb2d66cc7ed81cccf06e1aa5a5085535add33c5125c2da",
+		"planets_test.gd": "a002388b290bcaf2fa0e1ff2079646b2f28538a3830034bf3a0843cb3e47b627",
+		"run_state.gd": "0fb30c4fe5534df7c1c0aed100f177e18a5734476bdb5706d7393bd27f0de549",
+		"ui.gd": "8d5b34c8655bed7eadf5d99da0f82f431f8f67b2114f5d2314a178ee41d5ce12",
+		"world.gd": "4f6fb0695c3ede34016265743d1d00bba1aa4aeea57cf235d2cb20b7d40ac845"
+	},
+	"passed": true,
+	"scope": "enemy state machines, base-speed escape witnesses, save recovery and native touch injection; not human/mobile acceptance"
+}

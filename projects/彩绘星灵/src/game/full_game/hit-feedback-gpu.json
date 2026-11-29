@@ -1,0 +1,16 @@
+{
+	"captures": [
+		"hurt-360-0.png",
+		"hurt-360-1.png",
+		"hurt-360-2.png",
+		"hurt-360-3.png",
+		"hurt-540-0.png",
+		"hurt-540-1.png",
+		"hurt-540-2.png",
+		"hurt-540-3.png"
+	],
+	"checks": 82,
+	"display": "Windows",
+	"failures": [],
+	"maximum_pixel_offset": 1.12374222278595
+}

@@ -1,0 +1,17 @@
+{
+	"captures": [
+		"res://full_game/evidence/movement-direction-0.png",
+		"res://full_game/evidence/movement-direction-1.png",
+		"res://full_game/evidence/movement-direction-2.png",
+		"res://full_game/evidence/movement-direction-3.png",
+		"res://full_game/evidence/movement-direction-4.png",
+		"res://full_game/evidence/movement-direction-5.png",
+		"res://full_game/evidence/movement-direction-6.png",
+		"res://full_game/evidence/movement-direction-7.png",
+		"res://full_game/evidence/movement-360.png"
+	],
+	"checks": 582,
+	"failures": [],
+	"passed": true,
+	"scope": "eight-way frames, fixed-tick actor updates, render interpolation, pause, teleport, native touch; not phone/human acceptance"
+}

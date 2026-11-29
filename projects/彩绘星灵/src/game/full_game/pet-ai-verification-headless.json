@@ -1,0 +1,17 @@
+{
+	"captures": [],
+	"checks": 70,
+	"failures": [],
+	"hashes": {
+		"catalog.gd": "305df74fb0a6cb99d408dcf1c43b5f56b8edea0b889115021751dca2fe52d1cf",
+		"pet_ai.gd": "a434702a9b9526ec240830a26ca6bf20d82d0a0c2c76b00f54245bac308e37c7",
+		"pet_ai_test.gd": "f5394b5f11f64a949875dc549dc282b0bb84df979f4a302e463bd5e4efabb216",
+		"pet_behavior.gd": "9e78386fe10b932142e68b5445b805973a3472f2689921d5ad01ab409fe0c7c6",
+		"pet_targeting.gd": "80d8c261f1b0bcc896d318e6332671e50aa76d709484d970a65cf45b1eba3952",
+		"pet_targeting.json": "bb2c8cf9630c418b4a4f5b11c65c4b3f0fa24de2fb9ac0d041433ca32e1905cc",
+		"pets.json": "ebb57a1061d0c5f405d4ba32afd72202be37b406604361c4d0477caad1f05e7b",
+		"run_state.gd": "96eb07ab2113c9313b97ee183dd82f70965fe3b9f91589e55389f589e8f5089a"
+	},
+	"passed": true,
+	"scope": "local pet steering/state, range, targeting, save, pause and actual scene; not human/mobile acceptance"
+}

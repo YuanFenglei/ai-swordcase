@@ -1,0 +1,1092 @@
+{
+  "version": 2,
+  "species": {
+    "fox": {
+      "name": "焰尾狐",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/fox_阶段01_立绘.png",
+      "attack": {
+        "spray": "fan",
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "final eight-direction walk/run/attack frames integrated; human review pending",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/fox_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/fox_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/fox_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "bird": {
+      "name": "丹羽啾",
+      "color": 1,
+      "brush": "ring",
+      "portrait": "res://full_game/art/星灵角色资源/bird_阶段01_立绘.png",
+      "attack": {
+        "spray": "sweep",
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "final eight-direction walk/run/attack frames integrated; human review pending",
+      "behavior": {
+        "move_radius_by_stage": [
+          3,
+          3.25,
+          3.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/bird_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/bird_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/bird_阶段03_立绘.png"
+      ]
+    },
+    "ray": {
+      "name": "霜团獭",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/ray_阶段01_立绘.png",
+      "attack": {
+        "spray": "lob",
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "final eight-direction walk/run/attack frames integrated; human review pending",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/ray_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/ray_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/ray_阶段03_立绘.png"
+      ]
+    },
+    "squirrel": {
+      "name": "蜜晶甲",
+      "color": 3,
+      "partner_label": "黄",
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/squirrel_阶段01_立绘.png",
+      "attack": {
+        "spray": "stream",
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "final eight-direction walk/run/attack frames integrated; human review pending",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/squirrel_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/squirrel_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/squirrel_阶段03_立绘.png"
+      ]
+    },
+    "turtle": {
+      "name": "芽背龟",
+      "color": 4,
+      "brush": "circle",
+      "portrait": "res://full_game/art/turtle.png",
+      "attack": {
+        "enabled": true,
+        "interval": 3.0,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "behavior": {
+        "move_radius_by_stage": [
+          2.8,
+          3,
+          3.2
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "moth": {
+      "name": "月翅蛾",
+      "color": 5,
+      "brush": "triple",
+      "portrait": "res://full_game/art/moth.png",
+      "attack": {
+        "enabled": true,
+        "interval": 3.0,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "fusion": {
+      "name": "霞冠狐",
+      "color": 3,
+      "brush": "horizontal",
+      "portrait": "res://art/billboards/fusion_walk.png",
+      "attack": {
+        "enabled": true,
+        "interval": 3.0,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 36.0,
+        "dot": 6.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.25
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.5,
+          5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "lion": {
+      "name": "绯焰狮",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/lion_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/lion_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/lion_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/lion_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "boar": {
+      "name": "焰鬃野猪",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/boar_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/boar_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/boar_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/boar_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "kangaroo": {
+      "name": "炽拳袋鼠",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/kangaroo_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/kangaroo_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/kangaroo_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/kangaroo_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "raccoon": {
+      "name": "枫绒貉",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/raccoon_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/raccoon_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/raccoon_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/raccoon_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "crab": {
+      "name": "熔珊蟹",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/crab_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/crab_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/crab_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/crab_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "crocodile": {
+      "name": "赤脊鳄",
+      "color": 0,
+      "brush": "bucket",
+      "portrait": "res://full_game/art/星灵角色资源/crocodile_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/crocodile_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/crocodile_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/crocodile_阶段03_立绘.png"
+      ],
+      "behavior": {
+        "move_radius_by_stage": [
+          4.5,
+          5,
+          5.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      }
+    },
+    "pangolin": {
+      "name": "金沙甲兽",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/pangolin_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/pangolin_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/pangolin_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/pangolin_阶段03_立绘.png"
+      ]
+    },
+    "sheep": {
+      "name": "暖霆羊",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/sheep_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/sheep_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/sheep_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/sheep_阶段03_立绘.png"
+      ]
+    },
+    "rabbit": {
+      "name": "柠月兔",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/rabbit_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/rabbit_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/rabbit_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/rabbit_阶段03_立绘.png"
+      ]
+    },
+    "hedgehog": {
+      "name": "金棘刺猬",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/hedgehog_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/hedgehog_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/hedgehog_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/hedgehog_阶段03_立绘.png"
+      ]
+    },
+    "honey_squirrel": {
+      "name": "蜜穗松鼠",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/honey_squirrel_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/honey_squirrel_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/honey_squirrel_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/honey_squirrel_阶段03_立绘.png"
+      ]
+    },
+    "horse": {
+      "name": "晴鬃马",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/horse_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/horse_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/horse_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/horse_阶段03_立绘.png"
+      ]
+    },
+    "bison": {
+      "name": "雷肩野牛",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/bison_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/bison_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/bison_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/bison_阶段03_立绘.png"
+      ]
+    },
+    "bee": {
+      "name": "蜜绒蜂",
+      "color": 1,
+      "brush": "horizontal",
+      "portrait": "res://full_game/art/星灵角色资源/bee_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {
+          "horizontal_length": 1.5
+        },
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          4,
+          4.25,
+          4.5
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/bee_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/bee_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/bee_阶段03_立绘.png"
+      ]
+    },
+    "wolf": {
+      "name": "霜啸狼",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/wolf_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/wolf_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/wolf_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/wolf_阶段03_立绘.png"
+      ]
+    },
+    "penguin": {
+      "name": "汐羽企鹅",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/penguin_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/penguin_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/penguin_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/penguin_阶段03_立绘.png"
+      ]
+    },
+    "bear": {
+      "name": "霜岳熊",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/bear_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/bear_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/bear_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/bear_阶段03_立绘.png"
+      ]
+    },
+    "bat": {
+      "name": "月膜蝠",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/bat_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/bat_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/bat_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/bat_阶段03_立绘.png"
+      ]
+    },
+    "shark": {
+      "name": "澜刃鲨",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/shark_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/shark_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/shark_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/shark_阶段03_立绘.png"
+      ]
+    },
+    "seahorse": {
+      "name": "潮冠海马",
+      "color": 2,
+      "brush": "vertical",
+      "portrait": "res://full_game/art/星灵角色资源/seahorse_阶段01_立绘.png",
+      "attack": {
+        "enabled": true,
+        "interval": 1.2,
+        "range": 10.0,
+        "ink_cost": 0.0,
+        "damage": 24.0,
+        "dot": 4.0,
+        "life": 0.0,
+        "mods": {},
+        "range_stage_multipliers": [
+          1,
+          1,
+          1
+        ]
+      },
+      "visual_status": "generated frames integrated; pending human review",
+      "behavior": {
+        "move_radius_by_stage": [
+          3.5,
+          3.75,
+          4
+        ],
+        "home_radius": 2.2,
+        "move_speed": 6.5,
+        "think_interval": 0.2,
+        "distance_epsilon": 0.001,
+        "tie_break": "lowest_id",
+        "targeting_template": "hybrid_nearest"
+      },
+      "stage_portraits": [
+        "res://full_game/art/星灵角色资源/seahorse_阶段01_立绘.png",
+        "res://full_game/art/星灵角色资源/seahorse_阶段02_立绘.png",
+        "res://full_game/art/星灵角色资源/seahorse_阶段03_立绘.png"
+      ]
+    }
+  }
+}

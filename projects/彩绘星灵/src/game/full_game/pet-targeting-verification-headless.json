@@ -1,0 +1,16 @@
+{
+	"checks": 287,
+	"failures": [],
+	"hashes": {
+		"catalog.gd": "8c7149bfa0830a5c1d85a1daa39450028cf97d29ccb409bc01da8efc5da9198e",
+		"pet_ai.gd": "c6f3b8f6cb47b0b013b62462c298e1539e94c62201fb05dab3fb413ef3b7170b",
+		"pet_behavior.gd": "9e78386fe10b932142e68b5445b805973a3472f2689921d5ad01ab409fe0c7c6",
+		"pet_targeting.gd": "80d8c261f1b0bcc896d318e6332671e50aa76d709484d970a65cf45b1eba3952",
+		"pet_targeting.json": "bb2c8cf9630c418b4a4f5b11c65c4b3f0fa24de2fb9ac0d041433ca32e1905cc",
+		"pet_targeting_test.gd": "f480e7bcb37e12f6f0b92b0f9ac9e97853989dc18aef89fd279b9f967abaeb64",
+		"pets.json": "ebb57a1061d0c5f405d4ba32afd72202be37b406604361c4d0477caad1f05e7b",
+		"run_state.gd": "b95a90591028f3bdf3592c62b642065bb63a554aea802e83a312a2053fa2d8c9"
+	},
+	"passed": true,
+	"scope": "headless targeting, hard bounds, growth, strategy extension and save validation; no human/mobile test"
+}
