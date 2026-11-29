@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% safe margin baked in -->
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="url(#bg)" stroke="#334155" stroke-width="2.5"/>
+  <!-- Dashed ceiling line -->
+  <line x1="24" y1="30" x2="104" y2="30" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <!-- Stacked 2D context blocks (bottom-up) -->
+  <!-- Base summary block (green) -->
+  <rect x="26" y="88" width="76" height="14" rx="4" fill="#10b981"/>
+  <!-- Code + Config row -->
+  <rect x="29" y="70" width="44" height="14" rx="4" fill="#3b82f6"/>
+  <rect x="77" y="70" width="22" height="14" rx="4" fill="#a855f7"/>
+  <!-- Doc + Cmd row (slightly offset for wobble feel) -->
+  <rect x="33" y="52" width="38" height="14" rx="4" fill="#f59e0b"/>
+  <rect x="75" y="52" width="21" height="14" rx="4" fill="#64748b"/>
+  <!-- Top precarious tilted block -->
+  <g transform="rotate(-4 64 41)">
+    <rect x="38" y="34" width="52" height="14" rx="4" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+</svg>

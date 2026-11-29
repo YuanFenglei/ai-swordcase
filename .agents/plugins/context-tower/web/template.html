@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Context Tower · Antigravity 会话上下文积木塔</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #0f1117);
+    --panel: var(--color-background-secondary, #161922);
+    --panel-2: var(--color-background-tertiary, #1d2130);
+    --border: var(--color-border-primary, rgba(255, 255, 255, 0.09));
+    --text: var(--color-text-primary, #e6e9f2);
+    --muted: var(--color-text-secondary, #8b93a7);
+    --accent: #60a5fa;
+    --safe: #34d399;
+    --warn: #fbbf24;
+    --danger: #fb923c;
+    --crit: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  header {
+    min-height: 50px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(96, 165, 250, 0.35);
+    flex-shrink: 0;
+  }
+
+  .host-badge {
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    font-weight: 500;
+  }
+  .host-badge.connected {
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .session-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 2px 4px;
+  }
+
+  .session-trigger {
+    background: transparent;
+    color: var(--text);
+    border: none;
+    outline: none;
+    font-size: 11.5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 240px;
+    text-align: left;
+  }
+  .session-trigger:hover { background: rgba(128,128,128,0.14); }
+  .session-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .session-caret {
+    font-size: 9px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .session-popover {
+    position: fixed;
+    top: 48px;
+    left: 12px;
+    width: min(380px, calc(100vw - 24px));
+    max-height: min(440px, calc(100vh - 96px));
+    background: #151925;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+    z-index: 120;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    color: #e6e9f2;
+  }
+  .session-popover.open { display: flex; }
+
+  .session-popover-head {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .session-search {
+    flex: 1;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    color: #e6e9f2;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    outline: none;
+  }
+  .session-search:focus { border-color: #60a5fa; }
+
+  .session-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .session-list::-webkit-scrollbar { width: 6px; }
+  .session-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
+
+  .session-opt {
+    width: 100%;
+    text-align: left;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 7px 9px;
+    color: #e6e9f2;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .session-opt:hover { background: rgba(59,130,246,0.14); border-color: rgba(96,165,250,0.3); }
+  .session-opt.active { background: rgba(59,130,246,0.22); border-color: #60a5fa; }
+  .session-opt-title {
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .session-opt-meta {
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .session-popover-foot {
+    padding: 6px 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 10.5px;
+    color: #94a3b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .control-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 3px 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .ceiling-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .ceiling-btn:hover { color: var(--text); background: rgba(128,128,128,0.14); }
+  .ceiling-btn.active { background: #3b82f6; color: #fff; }
+
+  .custom-ceiling {
+    width: 52px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    padding: 1px 5px;
+    font-size: 11.5px;
+    text-align: right;
+    outline: none;
+  }
+  .custom-ceiling:focus { border-color: var(--accent); }
+
+  .btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(128,128,128,0.18); border-color: rgba(128,128,128,0.3); }
+  .btn.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+  .btn.primary:hover { background: #1d4ed8; }
+  .btn.live-on { background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #34d399; }
+  .btn.icon-only { padding: 3px 6px; font-size: 12px; }
+
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--muted);
+  }
+  .btn.live-on .live-dot {
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  .stage-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 85%, rgba(59,130,246,0.08), transparent 55%),
+      linear-gradient(180deg, rgba(11,13,20,0.35) 0%, rgba(16,20,31,0.15) 100%);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hud-card {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(22, 25, 34, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    min-width: 196px;
+    color: #e6e9f2;
+    pointer-events: none;
+  }
+  .hud-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .hud-label { font-size: 11px; color: #94a3b8; }
+  .hud-pct { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hud-tokens { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .hud-status { font-size: 11px; margin-top: 4px; font-weight: 500; }
+  .hud-hint { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+
+  .era-bar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 55%;
+  }
+  .era-tab {
+    background: rgba(22, 25, 34, 0.86);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #94a3b8;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .era-tab:hover { color: #f8fafc; border-color: rgba(255,255,255,0.28); }
+  .era-tab.active {
+    background: rgba(59, 130, 246, 0.28);
+    border-color: #60a5fa;
+    color: #fff;
+  }
+
+  .collapse-banner {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid #10b981;
+    color: #a7f3d0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+  .collapse-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  aside {
+    width: 292px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    min-height: 0;
+    transition: width 0.2s ease;
+  }
+  aside.collapsed {
+    display: none;
+  }
+
+  .side-section {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+    font-size: 11.5px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; color: var(--text); }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+
+  .turn-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .turn-log::-webkit-scrollbar { width: 6px; }
+  .turn-log::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.22); border-radius: 3px; }
+
+  .turn-item {
+    background: var(--panel-2);
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 7px 9px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .turn-item:hover { border-color: rgba(128,128,128,0.28); }
+  .turn-item.current { border-color: var(--accent); background: rgba(59, 130, 246, 0.13); }
+  .turn-item.compaction { border-left: 3px solid #10b981; }
+  .turn-item.future { opacity: 0.4; }
+
+  .turn-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .turn-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .turn-files {
+    margin-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .file-chip {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(128,128,128,0.14);
+    color: var(--text);
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  footer {
+    height: 60px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .play-controls { display: flex; align-items: center; gap: 5px; }
+  .icon-btn {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+  .icon-btn:hover { background: rgba(128,128,128,0.2); }
+  .icon-btn.playing { background: #2563eb; border-color: #3b82f6; color: #fff; }
+
+  .timeline-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .timeline-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  #timelineLeft {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .scrubber-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: #3b82f6;
+    cursor: pointer;
+    height: 6px;
+  }
+  .compaction-markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .c-marker {
+    position: absolute;
+    top: -11px;
+    transform: translateX(-50%);
+    font-size: 11px;
+  }
+
+  #tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 50;
+    background: rgba(15, 18, 28, 0.96);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 9px;
+    padding: 9px 11px;
+    min-width: 220px;
+    max-width: 330px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    font-size: 12px;
+    color: #e6e9f2;
+  }
+  #tooltip.visible { opacity: 1; transform: translateY(0); }
+  .tt-name { font-weight: 600; font-size: 12.5px; color: #fff; margin-bottom: 3px; word-break: break-all; }
+  .tt-path { font-size: 10.5px; color: #94a3b8; margin-bottom: 7px; word-break: break-all; font-family: ui-monospace, Consolas, monospace; }
+  .tt-grid { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 11px; }
+  .tt-k { color: #94a3b8; }
+  .tt-v { color: #e2e8f0; text-align: right; font-variant-numeric: tabular-nums; }
+  .tt-rel {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #93c5fd;
+    background: rgba(59,130,246,0.14);
+    padding: 4px 7px;
+    border-radius: 5px;
+  }
+  .tt-summary {
+    margin-top: 6px;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    background: rgba(16,185,129,0.12);
+    border-left: 2px solid #10b981;
+    padding: 5px 7px;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 145px;
+    overflow: hidden;
+  }
+
+  .drop-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.84);
+    backdrop-filter: blur(6px);
+    display: none;
+    place-items: center;
+    z-index: 100;
+    border: 3px dashed #60a5fa;
+  }
+  .drop-overlay.show { display: grid; }
+  .drop-box { text-align: center; font-size: 16px; font-weight: 600; color: #fff; }
+  .drop-box p { font-size: 12.5px; color: #94a3b8; margin-top: 6px; font-weight: 400; }
+
+  .hint-bar { font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+
+  @media (max-width: 780px) {
+    aside { width: 228px; }
+    .session-select { max-width: 155px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">🧱</div>
+    <span>Context Tower</span>
+    <span id="hostBadge" class="host-badge">独立模式</span>
+  </div>
+
+  <div class="controls-group">
+    <div class="session-bar" id="sessionBar" title="切换本地历史会话">
+      <button id="sessionTrigger" class="session-trigger" type="button">
+        <span id="sessionTriggerLabel" class="session-trigger-label">🧱 演示剧本（含压缩崩塌）</span>
+        <span class="session-caret">▼</span>
+      </button>
+      <button id="refreshSessionsBtn" class="btn icon-only" type="button" title="刷新会话列表">↻</button>
+    </div>
+
+    <div class="control-pill" title="视觉警戒/压缩阈值（默认 200K 对应 App 压缩体感；CLI 可覆盖至 500K~1M）">
+      <span>阈值</span>
+      <button class="ceiling-btn active" data-k="200">200K</button>
+      <button class="ceiling-btn" data-k="500">500K</button>
+      <button class="ceiling-btn" data-k="800">800K</button>
+      <button class="ceiling-btn" data-k="1000">1M</button>
+      <input id="customCeiling" class="custom-ceiling" type="number" min="16" max="5000" step="10" value="200" title="自定义警戒阈值 (K)" />
+      <span>K</span>
+    </div>
+
+    <button id="liveBtn" class="btn" title="实时轮询会话日志，新积木自动掉落堆叠">
+      <span class="live-dot"></span>
+      <span id="liveBtnText">实时监控</span>
+    </button>
+
+    <label class="btn" style="cursor:pointer;" title="导入本地 transcript.jsonl">
+      导入
+      <input id="fileInput" type="file" accept=".jsonl,.json,.txt" style="display:none;" />
+    </label>
+
+    <button id="toggleAsideBtn" class="btn" title="展开/收起右侧明细栏">明细</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage-wrap" id="stageWrap">
+    <div class="era-bar" id="eraBar"></div>
+
+    <div class="hud-card" id="hudCard">
+      <div class="hud-row">
+        <span class="hud-label">警戒阈值占比</span>
+        <span class="hud-pct" id="hudPct">0%</span>
+      </div>
+      <div class="hud-tokens" id="hudTokens">0 / 200,000 tokens</div>
+      <div class="hud-status" id="hudStatus">● 稳固</div>
+      <div class="hud-hint" id="hudModelHint">视觉/压缩阈值 · Gemini 4 原生 1M</div>
+    </div>
+
+    <div class="collapse-banner" id="collapseBanner">💥 触发上下文压缩 · 旧积木崩塌，摘要基座重构中…</div>
+
+    <canvas id="towerCanvas"></canvas>
+  </div>
+
+  <aside id="asidePanel">
+    <div class="side-section">
+      <div class="side-title"><span>积木图例</span><span id="sourceTag" style="color:#60a5fa;">演示数据</span></div>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="swatch" style="background:#f59e0b"></span>文档 (.md/.pdf)</div>
+        <div class="legend-item"><span class="swatch" style="background:#3b82f6"></span>脚本 (.py/.ts/.lua)</div>
+        <div class="legend-item"><span class="swatch" style="background:#a855f7"></span>配置 (.json/.yaml)</div>
+        <div class="legend-item"><span class="swatch" style="background:#64748b"></span>命令 / 搜索</div>
+        <div class="legend-item"><span class="swatch" style="background:#10b981"></span>压缩摘要基座</div>
+        <div class="legend-item"><span class="swatch" style="background:#334155;border-left:3px solid #f43f5e"></span>修改/写入文件</div>
+      </div>
+    </div>
+
+    <div class="side-section" style="padding-top:8px;padding-bottom:8px;">
+      <div class="hint-bar">
+        • <b>悬停积木</b>：定格晃动，查看摘要/Token 并高亮关联。<br>
+        • <b>双击本地文件积木</b>：在 Antigravity 侧边栏打开该文件。<br>
+        • 支持拖拽下方时间轴或拖入本地 <code>transcript.jsonl</code>。
+      </div>
+    </div>
+
+    <div class="side-title" style="padding:10px 12px 0;margin-bottom:4px;">
+      <span>会话轮次记录</span>
+      <span id="turnCountLabel">0 轮</span>
+    </div>
+    <div class="turn-log" id="turnLog"></div>
+  </aside>
+</main>
+
+<footer>
+  <div class="play-controls">
+    <button class="icon-btn" id="prevBtn" title="上一轮">◀</button>
+    <button class="icon-btn" id="playBtn" title="播放 / 暂停">▶</button>
+    <button class="icon-btn" id="nextBtn" title="下一轮">▶|</button>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline-meta">
+      <span id="timelineLeft">第 1 轮</span>
+      <span id="timelineRight">共 1 轮</span>
+    </div>
+    <div class="scrubber-track">
+      <input type="range" id="timelineSlider" min="0" max="0" value="0" />
+      <div class="compaction-markers" id="compactionMarkers"></div>
+    </div>
+  </div>
+</footer>
+
+<div id="sessionPopover" class="session-popover">
+  <div class="session-popover-head">
+    <input id="sessionSearch" class="session-search" type="text" placeholder="搜索会话标题、ID 或模型…" />
+    <button id="popoverRefreshBtn" class="btn icon-only" type="button" title="重新扫描本地会话">↻</button>
+  </div>
+  <div id="sessionListEl" class="session-list"></div>
+  <div id="sessionPopoverFoot" class="session-popover-foot">
+    <span id="sessionDiagText">等待连接 MCP…</span>
+    <span id="sessionCountBadge">0 个会话</span>
+  </div>
+</div>
+
+<div id="tooltip"></div>
+<div class="drop-overlay" id="dropOverlay">
+  <div class="drop-box">
+    松开鼠标导入 transcript.jsonl
+    <p>自动解析工具调用、文件类型、Token 增量与 CHECKPOINT 压缩节点</p>
+  </div>
+</div>
+
+<!-- __APP_BUNDLE__ -->
+</body>
+</html>

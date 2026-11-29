@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "context_tower": {
+      "command": "node",
+      "args": ["--no-warnings", "${PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "CONTEXT_TOWER_BRAIN_DIR": "C:\\Users\\Administrator\\.gemini\\antigravity\\brain"
+      }
+    }
+  }
+}

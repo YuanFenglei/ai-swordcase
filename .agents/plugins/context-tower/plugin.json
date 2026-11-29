@@ -1,0 +1,12 @@
+{
+  "name": "context-tower",
+  "displayName": "Context Tower",
+  "version": "0.1.0",
+  "description": "2D session context tower visualizer for Antigravity: inspect token stacks, CHECKPOINT compactions, timeline playback, and live session monitoring.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Context Tower 查看当前会话的上下文积木塔",
+    "用 Context Tower 回放最近包含 CHECKPOINT 压缩的历史会话",
+    "在侧边栏实时监控本会话的 Token 堆叠与文件调用"
+  ]
+}
