@@ -1,0 +1,12 @@
+{
+  "allEightFrameIndicesSeen": true,
+  "captures": [],
+  "engine": "4.7.2-stable (official)",
+  "forms": 16,
+  "framesChecked": 3072,
+  "issues": [],
+  "mode": "headless",
+  "renderer": "",
+  "scope": "Isolated asset playback only; no gameplay scene or save file loaded.",
+  "sequencesPlayed": 384
+}

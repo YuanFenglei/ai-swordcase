@@ -1,0 +1,1521 @@
+{
+  "date": "2026-11-16",
+  "generator": "OpenAI built-in imagegen",
+  "reference": "用户参考.png",
+  "reference_sha256": "f741718bb421267a9b203b8289d2259abb22fb54f0405c99d5048add96e39beb",
+  "prompt_file": "生成提示词.json",
+  "baseline": "9a903b77abe55e3b15de4b639adec83a25258ab5",
+  "cell": [
+    256,
+    256
+  ],
+  "grid": [
+    4,
+    8
+  ],
+  "anchor": [
+    128,
+    240
+  ],
+  "directions": [
+    "down",
+    "down_right",
+    "right",
+    "up_right",
+    "up",
+    "up_left",
+    "left",
+    "down_left"
+  ],
+  "normalization": {
+    "alpha_bounds_threshold": 64,
+    "scale": 1.1727748691099475,
+    "kernel": "lanczos3",
+    "shared_scale_for_all_64_frames": true,
+    "alpha": "Generated alpha preserved inside source bounds; no background recoloring, frame synthesis or mirroring."
+  },
+  "actions": {
+    "movement": {
+      "file": "移动源图.png",
+      "size": [
+        887,
+        1774
+      ],
+      "sha256": "c02a84b4fdeaf6456d46fc9b2e938fa5e8307eccc91947912a1383f9de4d369b",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "source_cell": [
+            0,
+            0,
+            222,
+            222
+          ],
+          "source_bounds": [
+            61,
+            40,
+            161,
+            216
+          ],
+          "output_bounds": [
+            69,
+            34,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "source_cell": [
+            222,
+            0,
+            444,
+            222
+          ],
+          "source_bounds": [
+            283,
+            40,
+            384,
+            216
+          ],
+          "output_bounds": [
+            69,
+            34,
+            187,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "source_cell": [
+            444,
+            0,
+            665,
+            222
+          ],
+          "source_bounds": [
+            505,
+            40,
+            605,
+            216
+          ],
+          "output_bounds": [
+            69,
+            34,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "source_cell": [
+            665,
+            0,
+            887,
+            222
+          ],
+          "source_bounds": [
+            732,
+            40,
+            827,
+            216
+          ],
+          "output_bounds": [
+            72,
+            34,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "source_cell": [
+            0,
+            222,
+            222,
+            444
+          ],
+          "source_bounds": [
+            61,
+            256,
+            162,
+            432
+          ],
+          "output_bounds": [
+            69,
+            34,
+            187,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "source_cell": [
+            222,
+            222,
+            444,
+            444
+          ],
+          "source_bounds": [
+            287,
+            256,
+            383,
+            433
+          ],
+          "output_bounds": [
+            71,
+            32,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "source_cell": [
+            444,
+            222,
+            665,
+            444
+          ],
+          "source_bounds": [
+            508,
+            255,
+            605,
+            433
+          ],
+          "output_bounds": [
+            71,
+            31,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "source_cell": [
+            665,
+            222,
+            887,
+            444
+          ],
+          "source_bounds": [
+            730,
+            255,
+            827,
+            433
+          ],
+          "output_bounds": [
+            71,
+            31,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "source_cell": [
+            0,
+            444,
+            222,
+            665
+          ],
+          "source_bounds": [
+            65,
+            469,
+            161,
+            651
+          ],
+          "output_bounds": [
+            71,
+            27,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "source_cell": [
+            222,
+            444,
+            444,
+            665
+          ],
+          "source_bounds": [
+            287,
+            469,
+            383,
+            652
+          ],
+          "output_bounds": [
+            71,
+            25,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "source_cell": [
+            444,
+            444,
+            665,
+            665
+          ],
+          "source_bounds": [
+            509,
+            469,
+            605,
+            651
+          ],
+          "output_bounds": [
+            71,
+            27,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "source_cell": [
+            665,
+            444,
+            887,
+            665
+          ],
+          "source_bounds": [
+            731,
+            469,
+            827,
+            652
+          ],
+          "output_bounds": [
+            71,
+            25,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "source_cell": [
+            0,
+            665,
+            222,
+            887
+          ],
+          "source_bounds": [
+            67,
+            686,
+            159,
+            869
+          ],
+          "output_bounds": [
+            74,
+            25,
+            182,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "source_cell": [
+            222,
+            665,
+            444,
+            887
+          ],
+          "source_bounds": [
+            289,
+            686,
+            380,
+            869
+          ],
+          "output_bounds": [
+            74,
+            25,
+            181,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "source_cell": [
+            444,
+            665,
+            665,
+            887
+          ],
+          "source_bounds": [
+            511,
+            686,
+            603,
+            869
+          ],
+          "output_bounds": [
+            74,
+            25,
+            182,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "source_cell": [
+            665,
+            665,
+            887,
+            887
+          ],
+          "source_bounds": [
+            732,
+            686,
+            825,
+            869
+          ],
+          "output_bounds": [
+            73,
+            25,
+            182,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "source_cell": [
+            0,
+            887,
+            222,
+            1109
+          ],
+          "source_bounds": [
+            66,
+            909,
+            162,
+            1093
+          ],
+          "output_bounds": [
+            71,
+            24,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "source_cell": [
+            222,
+            887,
+            444,
+            1109
+          ],
+          "source_bounds": [
+            289,
+            910,
+            382,
+            1091
+          ],
+          "output_bounds": [
+            73,
+            28,
+            182,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "source_cell": [
+            444,
+            887,
+            665,
+            1109
+          ],
+          "source_bounds": [
+            510,
+            910,
+            605,
+            1092
+          ],
+          "output_bounds": [
+            72,
+            27,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "source_cell": [
+            665,
+            887,
+            887,
+            1109
+          ],
+          "source_bounds": [
+            732,
+            910,
+            826,
+            1091
+          ],
+          "output_bounds": [
+            73,
+            28,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "source_cell": [
+            0,
+            1109,
+            222,
+            1331
+          ],
+          "source_bounds": [
+            62,
+            1129,
+            159,
+            1312
+          ],
+          "output_bounds": [
+            71,
+            25,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "source_cell": [
+            222,
+            1109,
+            444,
+            1331
+          ],
+          "source_bounds": [
+            283,
+            1128,
+            379,
+            1311
+          ],
+          "output_bounds": [
+            71,
+            25,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "source_cell": [
+            444,
+            1109,
+            665,
+            1331
+          ],
+          "source_bounds": [
+            506,
+            1128,
+            601,
+            1311
+          ],
+          "output_bounds": [
+            72,
+            25,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "source_cell": [
+            665,
+            1109,
+            887,
+            1331
+          ],
+          "source_bounds": [
+            728,
+            1129,
+            822,
+            1312
+          ],
+          "output_bounds": [
+            73,
+            25,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "source_cell": [
+            0,
+            1331,
+            222,
+            1552
+          ],
+          "source_bounds": [
+            65,
+            1351,
+            161,
+            1534
+          ],
+          "output_bounds": [
+            71,
+            25,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "source_cell": [
+            222,
+            1331,
+            444,
+            1552
+          ],
+          "source_bounds": [
+            287,
+            1350,
+            382,
+            1534
+          ],
+          "output_bounds": [
+            72,
+            24,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "source_cell": [
+            444,
+            1331,
+            665,
+            1552
+          ],
+          "source_bounds": [
+            508,
+            1351,
+            604,
+            1534
+          ],
+          "output_bounds": [
+            71,
+            25,
+            184,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "source_cell": [
+            665,
+            1331,
+            887,
+            1552
+          ],
+          "source_bounds": [
+            731,
+            1351,
+            826,
+            1534
+          ],
+          "output_bounds": [
+            72,
+            25,
+            183,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "source_cell": [
+            0,
+            1552,
+            222,
+            1774
+          ],
+          "source_bounds": [
+            61,
+            1580,
+            161,
+            1752
+          ],
+          "output_bounds": [
+            69,
+            38,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "source_cell": [
+            222,
+            1552,
+            444,
+            1774
+          ],
+          "source_bounds": [
+            283,
+            1580,
+            383,
+            1753
+          ],
+          "output_bounds": [
+            69,
+            37,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "source_cell": [
+            444,
+            1552,
+            665,
+            1774
+          ],
+          "source_bounds": [
+            506,
+            1580,
+            605,
+            1753
+          ],
+          "output_bounds": [
+            70,
+            37,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "source_cell": [
+            665,
+            1552,
+            887,
+            1774
+          ],
+          "source_bounds": [
+            727,
+            1580,
+            827,
+            1753
+          ],
+          "output_bounds": [
+            69,
+            37,
+            186,
+            240
+          ]
+        }
+      ]
+    },
+    "hurt": {
+      "file": "受击源图.png",
+      "size": [
+        887,
+        1774
+      ],
+      "sha256": "fd3fbc930f52cb30f9b6cac848cf2e8da099be851e06401a8aae1a064ba8fef1",
+      "frames": [
+        {
+          "row": 0,
+          "col": 0,
+          "source_cell": [
+            0,
+            0,
+            222,
+            222
+          ],
+          "source_bounds": [
+            61,
+            41,
+            170,
+            213
+          ],
+          "output_bounds": [
+            64,
+            38,
+            192,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "source_cell": [
+            222,
+            0,
+            444,
+            222
+          ],
+          "source_bounds": [
+            259,
+            27,
+            394,
+            212
+          ],
+          "output_bounds": [
+            49,
+            23,
+            207,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "source_cell": [
+            444,
+            0,
+            665,
+            222
+          ],
+          "source_bounds": [
+            498,
+            32,
+            613,
+            212
+          ],
+          "output_bounds": [
+            60,
+            29,
+            195,
+            240
+          ]
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "source_cell": [
+            665,
+            0,
+            887,
+            222
+          ],
+          "source_bounds": [
+            728,
+            31,
+            834,
+            212
+          ],
+          "output_bounds": [
+            66,
+            28,
+            190,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "source_cell": [
+            0,
+            222,
+            222,
+            444
+          ],
+          "source_bounds": [
+            61,
+            265,
+            168,
+            432
+          ],
+          "output_bounds": [
+            65,
+            44,
+            190,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "source_cell": [
+            222,
+            222,
+            444,
+            444
+          ],
+          "source_bounds": [
+            264,
+            250,
+            385,
+            433
+          ],
+          "output_bounds": [
+            57,
+            25,
+            199,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "source_cell": [
+            444,
+            222,
+            665,
+            444
+          ],
+          "source_bounds": [
+            499,
+            253,
+            613,
+            432
+          ],
+          "output_bounds": [
+            61,
+            30,
+            195,
+            240
+          ]
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "source_cell": [
+            665,
+            222,
+            887,
+            444
+          ],
+          "source_bounds": [
+            731,
+            252,
+            835,
+            432
+          ],
+          "output_bounds": [
+            67,
+            29,
+            189,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "source_cell": [
+            0,
+            444,
+            222,
+            665
+          ],
+          "source_bounds": [
+            66,
+            476,
+            163,
+            654
+          ],
+          "output_bounds": [
+            71,
+            31,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "source_cell": [
+            222,
+            444,
+            444,
+            665
+          ],
+          "source_bounds": [
+            276,
+            463,
+            397,
+            654
+          ],
+          "output_bounds": [
+            57,
+            16,
+            199,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "source_cell": [
+            444,
+            444,
+            665,
+            665
+          ],
+          "source_bounds": [
+            508,
+            470,
+            607,
+            653
+          ],
+          "output_bounds": [
+            70,
+            25,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "source_cell": [
+            665,
+            444,
+            887,
+            665
+          ],
+          "source_bounds": [
+            730,
+            469,
+            829,
+            653
+          ],
+          "output_bounds": [
+            70,
+            24,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "source_cell": [
+            0,
+            665,
+            222,
+            887
+          ],
+          "source_bounds": [
+            68,
+            693,
+            170,
+            874
+          ],
+          "output_bounds": [
+            68,
+            28,
+            188,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "source_cell": [
+            222,
+            665,
+            444,
+            887
+          ],
+          "source_bounds": [
+            274,
+            684,
+            402,
+            875
+          ],
+          "output_bounds": [
+            53,
+            16,
+            203,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "source_cell": [
+            444,
+            665,
+            665,
+            887
+          ],
+          "source_bounds": [
+            506,
+            686,
+            606,
+            872
+          ],
+          "output_bounds": [
+            69,
+            22,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "source_cell": [
+            665,
+            665,
+            887,
+            887
+          ],
+          "source_bounds": [
+            730,
+            687,
+            829,
+            871
+          ],
+          "output_bounds": [
+            70,
+            24,
+            186,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 0,
+          "source_cell": [
+            0,
+            887,
+            222,
+            1109
+          ],
+          "source_bounds": [
+            65,
+            912,
+            163,
+            1095
+          ],
+          "output_bounds": [
+            70,
+            25,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "source_cell": [
+            222,
+            887,
+            444,
+            1109
+          ],
+          "source_bounds": [
+            286,
+            906,
+            404,
+            1094
+          ],
+          "output_bounds": [
+            59,
+            20,
+            197,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 2,
+          "source_cell": [
+            444,
+            887,
+            665,
+            1109
+          ],
+          "source_bounds": [
+            507,
+            908,
+            608,
+            1092
+          ],
+          "output_bounds": [
+            69,
+            24,
+            187,
+            240
+          ]
+        },
+        {
+          "row": 4,
+          "col": 3,
+          "source_cell": [
+            665,
+            887,
+            887,
+            1109
+          ],
+          "source_bounds": [
+            731,
+            908,
+            828,
+            1092
+          ],
+          "output_bounds": [
+            71,
+            24,
+            185,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 0,
+          "source_cell": [
+            0,
+            1109,
+            222,
+            1331
+          ],
+          "source_bounds": [
+            58,
+            1129,
+            164,
+            1314
+          ],
+          "output_bounds": [
+            66,
+            23,
+            190,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "source_cell": [
+            222,
+            1109,
+            444,
+            1331
+          ],
+          "source_bounds": [
+            281,
+            1125,
+            390,
+            1312
+          ],
+          "output_bounds": [
+            64,
+            21,
+            192,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 2,
+          "source_cell": [
+            444,
+            1109,
+            665,
+            1331
+          ],
+          "source_bounds": [
+            498,
+            1126,
+            608,
+            1313
+          ],
+          "output_bounds": [
+            63,
+            21,
+            192,
+            240
+          ]
+        },
+        {
+          "row": 5,
+          "col": 3,
+          "source_cell": [
+            665,
+            1109,
+            887,
+            1331
+          ],
+          "source_bounds": [
+            721,
+            1126,
+            825,
+            1312
+          ],
+          "output_bounds": [
+            67,
+            22,
+            189,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 0,
+          "source_cell": [
+            0,
+            1331,
+            222,
+            1552
+          ],
+          "source_bounds": [
+            58,
+            1355,
+            160,
+            1536
+          ],
+          "output_bounds": [
+            68,
+            28,
+            188,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "source_cell": [
+            222,
+            1331,
+            444,
+            1552
+          ],
+          "source_bounds": [
+            258,
+            1349,
+            386,
+            1537
+          ],
+          "output_bounds": [
+            53,
+            20,
+            203,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 2,
+          "source_cell": [
+            444,
+            1331,
+            665,
+            1552
+          ],
+          "source_bounds": [
+            500,
+            1351,
+            603,
+            1536
+          ],
+          "output_bounds": [
+            67,
+            23,
+            188,
+            240
+          ]
+        },
+        {
+          "row": 6,
+          "col": 3,
+          "source_cell": [
+            665,
+            1331,
+            887,
+            1552
+          ],
+          "source_bounds": [
+            724,
+            1350,
+            827,
+            1537
+          ],
+          "output_bounds": [
+            67,
+            21,
+            188,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 0,
+          "source_cell": [
+            0,
+            1552,
+            222,
+            1774
+          ],
+          "source_bounds": [
+            58,
+            1589,
+            165,
+            1758
+          ],
+          "output_bounds": [
+            65,
+            42,
+            190,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "source_cell": [
+            222,
+            1552,
+            444,
+            1774
+          ],
+          "source_bounds": [
+            258,
+            1574,
+            387,
+            1758
+          ],
+          "output_bounds": [
+            52,
+            24,
+            203,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 2,
+          "source_cell": [
+            444,
+            1552,
+            665,
+            1774
+          ],
+          "source_bounds": [
+            498,
+            1584,
+            606,
+            1758
+          ],
+          "output_bounds": [
+            64,
+            36,
+            191,
+            240
+          ]
+        },
+        {
+          "row": 7,
+          "col": 3,
+          "source_cell": [
+            665,
+            1552,
+            887,
+            1774
+          ],
+          "source_bounds": [
+            724,
+            1580,
+            831,
+            1758
+          ],
+          "output_bounds": [
+            65,
+            31,
+            190,
+            240
+          ]
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "src/game/full_game/art/movement/hero.png": {
+      "sha256": "5bf6922d8d6ff441f6bd5d7a2ae9e1fa4d23ac662fcd1f6e473aec8663fe0c05",
+      "size": [
+        1024,
+        2048
+      ]
+    },
+    "src/game/full_game/art/movement/主角受击.png": {
+      "sha256": "c72620449313e9331d6ac705f18aa9846b36de26ed6fa690a4d9baf26759045a",
+      "size": [
+        1024,
+        2048
+      ]
+    },
+    "src/game/full_game/art/hero.png": {
+      "sha256": "74f983264beeceb1875d0779d6233ef176a26e8b67d92fc39b0d4488f7c8edbc",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "src/game/art/billboards/hero_walk.png": {
+      "sha256": "fac5a968db00b245fb5430cf48f4f2ec135260e7515b96534227664f523bfd84",
+      "size": [
+        768,
+        512
+      ]
+    }
+  },
+  "previous_sha256": {
+    "src/game/full_game/art/movement/hero.png": "6b5e89d16f28c0dc42d762c64eb1dc26dccf588bcae8d48eb58ce3c28f95583b",
+    "src/game/full_game/art/movement/主角受击.png": "a3880871f85f5646443a91fb30a32c02a546fd19acce459a65348003a450307d",
+    "src/game/full_game/art/hero.png": "91c73d0bac314ec35db357b7303035752bae97c9a82221f8fceb302bfd89e65b",
+    "src/game/art/billboards/hero_walk.png": "259f2540c4a3d3ccad49e65c55a1cef1fa1ccf34704d417bd0380fe1c71e749c",
+    "src/game/full_game/art/movement/主角受击清单.json": "38f12abd53eda82c1c213fed8678ad8e019431251948a2e9cf92e3ff25e38119",
+    "src/game/full_game/art/movement/主角受击提示词.txt": "a6c99127724bdedbc3085c70065804022e3f15da3cf2b60fd39ef0f6ff14b585"
+  },
+  "compatibility": {
+    "static_frame": 1,
+    "six_cell_source_frames": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "six_cell_anchor": [
+      128,
+      244
+    ]
+  },
+  "acceptance": "64 frame atlas checks passed; Godot import/syntax/startup and 1361 headless/GPU checks passed; human art/mobile acceptance pending."
+}

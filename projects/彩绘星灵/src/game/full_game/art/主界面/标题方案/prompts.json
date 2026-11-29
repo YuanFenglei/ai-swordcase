@@ -1,0 +1,22 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-13",
+  "selection": "C",
+  "assets": [
+    {
+      "file": "title_A.png",
+      "transparent_background": true,
+      "prompt": "Create a polished standalone transparent Chinese game title logo reading EXACTLY “彩绘星灵”, four correct legible Simplified Chinese characters in one horizontal line. Direction A: lively hand-lettered Japanese anime adventure title, fast confident expressive brush strokes, clean flat 2D shapes, slightly slanted forward, rhythmic baseline, ample open counters so Chinese characters stay readable. Warm coral-red and apricot pigment faces with small warm ivory highlights, thin cream outer keyline and restrained dark teal shadow. Fresh youthful charming adventure game, sophisticated custom lettering, NOT thick bubbly inflated letters, NOT rainbow one-color-per-character, NO 3D bevel, NO plastic. A small flowing brush swoosh and two tiny star marks integrated closely at the right end, minimal decoration. It should feel light and energetic with beautiful silhouettes, not massive or noisy. Wide landscape approx 3:1, tightly framed around lettering with a little transparent margin. NO background, mockup, scene, panel, English, tagline or option label. Genuine transparent alpha PNG. Primary purpose is overlay at top of a pastel watercolor floating-island creature game cover, so strong readable contour at phone size."
+    },
+    {
+      "file": "title_B.png",
+      "transparent_background": true,
+      "prompt": "Create a polished standalone transparent Chinese game title logo reading EXACTLY “彩绘星灵”, four correct legible Simplified Chinese characters in one horizontal line. Direction B: refined cozy Japanese watercolor picture-book lettering. Hand-painted dark forest-teal brush characters with warm uneven ink edges, rounded friendly yet elegant stroke endings, relaxed upright rhythm, warm cream narrow sticker contour for legibility, tiny accents of coral and honey-gold paint on a few stroke tips. Keep the Chinese lettering structure beautifully legible and generous negative spaces inside characters. One small mint leaf pair and a single gold four-point star woven unobtrusively into lettering. Understated premium handcrafted illustration, matte watercolor paper grain within strokes only. NOT chunky candy bubble letters, NOT multicolored rainbow fills, NOT 3D, NOT glossy, no giant underline. It should feel calm, artistic and warm. Wide landscape approx 3:1, tightly framed with small transparent margin. NO background, mockup, scene, panel, English, tagline or option label. Genuine transparent alpha PNG. Logo designed to overlay at top of a sunny pastel watercolor floating-island creature game cover, readable at 360px phone size."
+    },
+    {
+      "file": "title_C.png",
+      "transparent_background": true,
+      "prompt": "Create a polished standalone transparent Chinese game title logo reading EXACTLY “彩绘星灵”, four correct legible Simplified Chinese characters in one horizontal line. Direction C: elegant Japanese fantasy anime game typography inspired by starlight and painted constellations. Custom medium-weight graceful brush-calligraphic Chinese lettering, crisp dramatic tapering stroke ends, beautiful balanced silhouettes, readable open counters, ivory/very pale turquoise faces with slender deep indigo outline and a second subtle pale-gold rim. A delicate curved constellation arc behind the lower part of characters with three small gold stars, restrained little cyan pigment flecks, tiny sparkling accents. Magical, poetic, airy, premium 2D illustration, sophisticated ornament, no 3D extrusion, no thick candy-bubble typography, no oversize block letters, no large glowing haze. Subtle colors, no rainbow-per-letter. Wide landscape approx 3:1, tightly framed around lettering and close ornaments with small transparent margins. NO background, mockup, scene, panel, English, tagline, option label or other text. Genuine transparent alpha PNG. It will overlay a bright pastel watercolor creature game cover, so preserve the dark outline for phone-scale clarity."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-10",
+  "head": "1bbc7967db6a27b5459df6dc6bfd124273353d5b",
+  "forms": 16,
+  "actions": 3,
+  "directions": 8,
+  "originalDirections": [
+    "up",
+    "down",
+    "right",
+    "up_right",
+    "down_right"
+  ],
+  "mirrorDirections": {
+    "left": "right",
+    "up_left": "up_right",
+    "down_left": "down_right"
+  },
+  "framesPerActionDirection": 8,
+  "totalFrames": 3072,
+  "originalFrames": 1920,
+  "mirroredFrames": 1152,
+  "reusedOriginalFrames": 384,
+  "reusedMirroredFrames": 384,
+  "newOriginalFrames": 1536,
+  "newMirroredFrames": 768,
+  "sheets": 128,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "cellSize": [
+    256,
+    256
+  ],
+  "nonemptyFrames": 3072,
+  "exactMirroredFrames": 1152,
+  "uniqueFramesPerAction": 8,
+  "noCellEdgeContact": true,
+  "transparentMargins": true,
+  "hashChecks": true,
+  "upDownIndependent": true,
+  "reusedSheetsByteIdentical": [
+    "丹羽啾_阶段01_走跑攻8帧_右.png",
+    "丹羽啾_阶段01_走跑攻8帧_左.png",
+    "丹羽啾_阶段02_走跑攻8帧_右.png",
+    "丹羽啾_阶段02_走跑攻8帧_左.png",
+    "丹羽啾_阶段03_走跑攻8帧_右.png",
+    "丹羽啾_阶段03_走跑攻8帧_左.png",
+    "丹羽啾_阶段04_走跑攻8帧_右.png",
+    "丹羽啾_阶段04_走跑攻8帧_左.png",
+    "焰尾狐_阶段01_走跑攻8帧_右.png",
+    "焰尾狐_阶段01_走跑攻8帧_左.png",
+    "焰尾狐_阶段02_走跑攻8帧_右.png",
+    "焰尾狐_阶段02_走跑攻8帧_左.png",
+    "焰尾狐_阶段03_走跑攻8帧_右.png",
+    "焰尾狐_阶段03_走跑攻8帧_左.png",
+    "焰尾狐_阶段04_走跑攻8帧_右.png",
+    "焰尾狐_阶段04_走跑攻8帧_左.png",
+    "蜜晶甲_阶段01_走跑攻8帧_右.png",
+    "蜜晶甲_阶段01_走跑攻8帧_左.png",
+    "蜜晶甲_阶段02_走跑攻8帧_右.png",
+    "蜜晶甲_阶段02_走跑攻8帧_左.png",
+    "蜜晶甲_阶段03_走跑攻8帧_右.png",
+    "蜜晶甲_阶段03_走跑攻8帧_左.png",
+    "蜜晶甲_阶段04_走跑攻8帧_右.png",
+    "蜜晶甲_阶段04_走跑攻8帧_左.png",
+    "霜团獭_阶段01_走跑攻8帧_右.png",
+    "霜团獭_阶段01_走跑攻8帧_左.png",
+    "霜团獭_阶段02_走跑攻8帧_右.png",
+    "霜团獭_阶段02_走跑攻8帧_左.png",
+    "霜团獭_阶段03_走跑攻8帧_右.png",
+    "霜团獭_阶段03_走跑攻8帧_左.png",
+    "霜团獭_阶段04_走跑攻8帧_右.png",
+    "霜团獭_阶段04_走跑攻8帧_左.png"
+  ],
+  "preservedPriorFiles": 96,
+  "priorFilesChanged": [],
+  "engineReports": [
+    "走跑攻8帧引擎验证无窗口.json",
+    "走跑攻8帧引擎验证GPU.json"
+  ],
+  "engineSequencesPerMode": 384,
+  "engineFramesPerMode": 3072,
+  "engineSourceBytesIdentical": true,
+  "gpuCaptures": 24,
+  "environmentNotes": [
+    "Godot reports Failed to read the root certificate store; local import and playback are verified separately. Main project was not imported; temporary project and portable engine were used.",
+    "Isolated editor import reported user:// directory/profile storage errors; GPU playback reported unavailable shader-cache directory. Import and playback reports still passed; no claim of error-free engine logs."
+  ],
+  "notPerformed": [
+    "gameplay scene integration",
+    "phone device validation",
+    "human art acceptance",
+    "browser interactive controls (tool access denied)"
+  ],
+  "manualArchitectureReview": "Only task atlases, SpriteFrames, manifest, provenance, previews and related documentation updated. No gameplay, save data, old atlas or unrelated configuration changes.",
+  "passed": true,
+  "browserInteraction": {
+    "performed": false,
+    "reason": "Computer Use tool denied access: Computer Use was not approved to use Google Chrome.",
+    "javascriptSyntax": "node --check passed"
+  },
+  "gpuCaptureCellsWithVisibleUnclippedSprite": 384,
+  "lint": {
+    "command": "python -B tools/lint.py",
+    "base": "1bbc7967db6a27b5459df6dc6bfd124273353d5b",
+    "mode": "default HEAD delta including staged, unstaged and untracked texts",
+    "checkedTextFiles": 496,
+    "issues": 0,
+    "exitCode": 0,
+    "codeQuality": "SKIP: src/game does not exist",
+    "report": "_local/lint/report.json"
+  },
+  "visualReview": "Inspected all generated sheets and corrected silhouette/forehead/grid defects; inspected native GPU attack captures for all16 forms in up/down/up_right/down_right. Human art acceptance remains pending."
+}

@@ -1,0 +1,6502 @@
+{
+  "version": 2,
+  "revision": "growth-v2-20261109",
+  "format": "xingling-single-facing-4x6",
+  "columns": 4,
+  "rows": 6,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "facing": "right",
+  "directionMode": "horizontal-flip",
+  "timebase": 60,
+  "alphaCutoff": 0.28,
+  "worldStageScales": [
+    0.55,
+    0.75,
+    1,
+    1.3
+  ],
+  "grounding": "per-frame silhouette bottom; runtime scale = originalBodyHeight * worldStageScale / idleBodyHeight",
+  "sprites": {
+    "01_yanwei_stage01": {
+      "file": "焰尾狐_阶段01.png",
+      "name": "焰尾狐",
+      "stage": 1,
+      "stageName": "初始",
+      "worldStageScale": 0.55,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "9dd877f3688f0d4a36f2514423917d11e8c2fba05d331255aacf737b1c831fee",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 82,
+            "minY": 132,
+            "maxX": 171,
+            "maxY": 230,
+            "width": 90,
+            "height": 99
+          },
+          "foot": 103
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 82,
+            "minY": 131,
+            "maxX": 172,
+            "maxY": 230,
+            "width": 91,
+            "height": 100
+          },
+          "foot": 103
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 82,
+            "minY": 132,
+            "maxX": 172,
+            "maxY": 230,
+            "width": 91,
+            "height": 99
+          },
+          "foot": 103
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 131,
+            "maxX": 172,
+            "maxY": 230,
+            "width": 90,
+            "height": 100
+          },
+          "foot": 103
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 82,
+            "minY": 129,
+            "maxX": 173,
+            "maxY": 225,
+            "width": 92,
+            "height": 97
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 129,
+            "maxX": 173,
+            "maxY": 225,
+            "width": 91,
+            "height": 97
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 82,
+            "minY": 129,
+            "maxX": 173,
+            "maxY": 224,
+            "width": 92,
+            "height": 96
+          },
+          "foot": 97
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 129,
+            "maxX": 173,
+            "maxY": 223,
+            "width": 91,
+            "height": 95
+          },
+          "foot": 96
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 120,
+            "maxX": 174,
+            "maxY": 213,
+            "width": 92,
+            "height": 94
+          },
+          "foot": 86
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 82,
+            "minY": 121,
+            "maxX": 174,
+            "maxY": 214,
+            "width": 93,
+            "height": 94
+          },
+          "foot": 87
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 82,
+            "minY": 120,
+            "maxX": 200,
+            "maxY": 213,
+            "width": 119,
+            "height": 94
+          },
+          "foot": 86
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 121,
+            "maxX": 174,
+            "maxY": 214,
+            "width": 92,
+            "height": 94
+          },
+          "foot": 87
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 113,
+            "maxX": 172,
+            "maxY": 209,
+            "width": 90,
+            "height": 97
+          },
+          "foot": 82
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 113,
+            "maxX": 173,
+            "maxY": 208,
+            "width": 91,
+            "height": 96
+          },
+          "foot": 81
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 82,
+            "minY": 115,
+            "maxX": 172,
+            "maxY": 209,
+            "width": 91,
+            "height": 95
+          },
+          "foot": 82
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 112,
+            "maxX": 173,
+            "maxY": 209,
+            "width": 91,
+            "height": 98
+          },
+          "foot": 82
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 108,
+            "maxX": 172,
+            "maxY": 200,
+            "width": 90,
+            "height": 93
+          },
+          "foot": 73
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 109,
+            "maxX": 174,
+            "maxY": 200,
+            "width": 92,
+            "height": 92
+          },
+          "foot": 73
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 79,
+            "minY": 122,
+            "maxX": 174,
+            "maxY": 199,
+            "width": 96,
+            "height": 78
+          },
+          "foot": 72
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 74,
+            "minY": 136,
+            "maxX": 180,
+            "maxY": 198,
+            "width": 107,
+            "height": 63
+          },
+          "foot": 71
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 103,
+            "maxX": 173,
+            "maxY": 197,
+            "width": 91,
+            "height": 95
+          },
+          "foot": 70
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 103,
+            "maxX": 174,
+            "maxY": 197,
+            "width": 92,
+            "height": 95
+          },
+          "foot": 70
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 104,
+            "maxX": 173,
+            "maxY": 197,
+            "width": 91,
+            "height": 94
+          },
+          "foot": 70
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 104,
+            "maxX": 173,
+            "maxY": 197,
+            "width": 90,
+            "height": 94
+          },
+          "foot": 70
+        }
+      ],
+      "idleBodyHeightPixels": 99
+    },
+    "01_yanwei_stage02": {
+      "file": "焰尾狐_阶段02.png",
+      "name": "焰尾狐",
+      "stage": 2,
+      "stageName": "成熟",
+      "worldStageScale": 0.75,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "8bfb98f63d0688250b8206c061a343cf6d0a429fe294eef91b71a1332fea2af2",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 106,
+            "maxX": 184,
+            "maxY": 224,
+            "width": 120,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 65,
+            "minY": 106,
+            "maxX": 184,
+            "maxY": 224,
+            "width": 120,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 65,
+            "minY": 107,
+            "maxX": 185,
+            "maxY": 224,
+            "width": 121,
+            "height": 118
+          },
+          "foot": 97
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 65,
+            "minY": 107,
+            "maxX": 186,
+            "maxY": 224,
+            "width": 122,
+            "height": 118
+          },
+          "foot": 97
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 106,
+            "maxX": 185,
+            "maxY": 224,
+            "width": 121,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 66,
+            "minY": 106,
+            "maxX": 186,
+            "maxY": 224,
+            "width": 121,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 65,
+            "minY": 106,
+            "maxX": 185,
+            "maxY": 224,
+            "width": 121,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 65,
+            "minY": 106,
+            "maxX": 186,
+            "maxY": 224,
+            "width": 122,
+            "height": 119
+          },
+          "foot": 97
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 109,
+            "maxX": 190,
+            "maxY": 224,
+            "width": 126,
+            "height": 116
+          },
+          "foot": 97
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 64,
+            "minY": 107,
+            "maxX": 193,
+            "maxY": 225,
+            "width": 130,
+            "height": 119
+          },
+          "foot": 98
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 64,
+            "minY": 106,
+            "maxX": 192,
+            "maxY": 225,
+            "width": 129,
+            "height": 120
+          },
+          "foot": 98
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 63,
+            "minY": 106,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 127,
+            "height": 120
+          },
+          "foot": 98
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 63,
+            "minY": 107,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 127,
+            "height": 119
+          },
+          "foot": 98
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 64,
+            "minY": 108,
+            "maxX": 190,
+            "maxY": 225,
+            "width": 127,
+            "height": 118
+          },
+          "foot": 98
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 63,
+            "minY": 108,
+            "maxX": 190,
+            "maxY": 225,
+            "width": 128,
+            "height": 118
+          },
+          "foot": 98
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 63,
+            "minY": 107,
+            "maxX": 188,
+            "maxY": 225,
+            "width": 126,
+            "height": 119
+          },
+          "foot": 98
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 62,
+            "minY": 105,
+            "maxX": 190,
+            "maxY": 218,
+            "width": 129,
+            "height": 114
+          },
+          "foot": 91
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 63,
+            "minY": 110,
+            "maxX": 195,
+            "maxY": 218,
+            "width": 133,
+            "height": 109
+          },
+          "foot": 91
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 60,
+            "minY": 124,
+            "maxX": 198,
+            "maxY": 218,
+            "width": 139,
+            "height": 95
+          },
+          "foot": 91
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 57,
+            "minY": 126,
+            "maxX": 198,
+            "maxY": 217,
+            "width": 142,
+            "height": 92
+          },
+          "foot": 90
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 62,
+            "minY": 103,
+            "maxX": 188,
+            "maxY": 223,
+            "width": 127,
+            "height": 121
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 62,
+            "minY": 104,
+            "maxX": 190,
+            "maxY": 223,
+            "width": 129,
+            "height": 120
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 62,
+            "minY": 104,
+            "maxX": 190,
+            "maxY": 223,
+            "width": 129,
+            "height": 120
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 63,
+            "minY": 102,
+            "maxX": 190,
+            "maxY": 222,
+            "width": 128,
+            "height": 121
+          },
+          "foot": 95
+        }
+      ],
+      "idleBodyHeightPixels": 119
+    },
+    "01_yanwei_stage03": {
+      "file": "焰尾狐_阶段03.png",
+      "name": "焰尾狐",
+      "stage": 3,
+      "stageName": "完全体",
+      "worldStageScale": 1,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "97f53dd3777e9cc9374f0abc5efeb50c2a216285b546ca65231c9706c617061c",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 48,
+            "minY": 75,
+            "maxX": 206,
+            "maxY": 223,
+            "width": 159,
+            "height": 149
+          },
+          "foot": 96
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 75,
+            "maxX": 206,
+            "maxY": 223,
+            "width": 158,
+            "height": 149
+          },
+          "foot": 96
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 75,
+            "maxX": 206,
+            "maxY": 223,
+            "width": 158,
+            "height": 149
+          },
+          "foot": 96
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 75,
+            "maxX": 206,
+            "maxY": 223,
+            "width": 158,
+            "height": 149
+          },
+          "foot": 96
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 47,
+            "minY": 56,
+            "maxX": 207,
+            "maxY": 204,
+            "width": 161,
+            "height": 149
+          },
+          "foot": 77
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 48,
+            "minY": 56,
+            "maxX": 208,
+            "maxY": 203,
+            "width": 161,
+            "height": 148
+          },
+          "foot": 76
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 56,
+            "maxX": 208,
+            "maxY": 204,
+            "width": 160,
+            "height": 149
+          },
+          "foot": 77
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 56,
+            "maxX": 208,
+            "maxY": 205,
+            "width": 160,
+            "height": 150
+          },
+          "foot": 78
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 46,
+            "minY": 62,
+            "maxX": 211,
+            "maxY": 201,
+            "width": 166,
+            "height": 140
+          },
+          "foot": 74
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 48,
+            "minY": 57,
+            "maxX": 239,
+            "maxY": 201,
+            "width": 192,
+            "height": 145
+          },
+          "foot": 74
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 47,
+            "minY": 63,
+            "maxX": 209,
+            "maxY": 200,
+            "width": 163,
+            "height": 138
+          },
+          "foot": 73
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 60,
+            "maxX": 208,
+            "maxY": 201,
+            "width": 160,
+            "height": 142
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 48,
+            "minY": 55,
+            "maxX": 207,
+            "maxY": 203,
+            "width": 160,
+            "height": 149
+          },
+          "foot": 76
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 57,
+            "maxX": 210,
+            "maxY": 203,
+            "width": 162,
+            "height": 147
+          },
+          "foot": 76
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 51,
+            "minY": 66,
+            "maxX": 210,
+            "maxY": 202,
+            "width": 160,
+            "height": 137
+          },
+          "foot": 75
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 57,
+            "maxX": 208,
+            "maxY": 203,
+            "width": 160,
+            "height": 147
+          },
+          "foot": 76
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 48,
+            "minY": 53,
+            "maxX": 207,
+            "maxY": 202,
+            "width": 160,
+            "height": 150
+          },
+          "foot": 75
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 66,
+            "maxX": 209,
+            "maxY": 201,
+            "width": 161,
+            "height": 136
+          },
+          "foot": 74
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 44,
+            "minY": 82,
+            "maxX": 209,
+            "maxY": 200,
+            "width": 166,
+            "height": 119
+          },
+          "foot": 73
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 40,
+            "minY": 93,
+            "maxX": 210,
+            "maxY": 200,
+            "width": 171,
+            "height": 108
+          },
+          "foot": 73
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 48,
+            "minY": 56,
+            "maxX": 207,
+            "maxY": 205,
+            "width": 160,
+            "height": 150
+          },
+          "foot": 78
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 48,
+            "minY": 62,
+            "maxX": 209,
+            "maxY": 205,
+            "width": 162,
+            "height": 144
+          },
+          "foot": 78
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 59,
+            "maxX": 209,
+            "maxY": 205,
+            "width": 161,
+            "height": 147
+          },
+          "foot": 78
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 58,
+            "maxX": 209,
+            "maxY": 205,
+            "width": 161,
+            "height": 148
+          },
+          "foot": 78
+        }
+      ],
+      "idleBodyHeightPixels": 149
+    },
+    "01_yanwei_stage04": {
+      "file": "焰尾狐_阶段04.png",
+      "name": "焰尾狐",
+      "stage": 4,
+      "stageName": "究极体",
+      "worldStageScale": 1.3,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "cf19f5b6a998d4aa138fddd70b609b7b76af64c254644a95360d59a150134de0",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 28,
+            "minY": 50,
+            "maxX": 220,
+            "maxY": 229,
+            "width": 193,
+            "height": 180
+          },
+          "foot": 102
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 29,
+            "minY": 50,
+            "maxX": 220,
+            "maxY": 228,
+            "width": 192,
+            "height": 179
+          },
+          "foot": 101
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 30,
+            "minY": 50,
+            "maxX": 221,
+            "maxY": 228,
+            "width": 192,
+            "height": 179
+          },
+          "foot": 101
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 30,
+            "minY": 50,
+            "maxX": 221,
+            "maxY": 229,
+            "width": 192,
+            "height": 180
+          },
+          "foot": 102
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 27,
+            "minY": 43,
+            "maxX": 225,
+            "maxY": 227,
+            "width": 199,
+            "height": 185
+          },
+          "foot": 100
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 28,
+            "minY": 43,
+            "maxX": 224,
+            "maxY": 227,
+            "width": 197,
+            "height": 185
+          },
+          "foot": 100
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 27,
+            "minY": 43,
+            "maxX": 225,
+            "maxY": 226,
+            "width": 199,
+            "height": 184
+          },
+          "foot": 99
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 27,
+            "minY": 43,
+            "maxX": 226,
+            "maxY": 227,
+            "width": 200,
+            "height": 185
+          },
+          "foot": 100
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 23,
+            "minY": 41,
+            "maxX": 225,
+            "maxY": 222,
+            "width": 203,
+            "height": 182
+          },
+          "foot": 95
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 25,
+            "minY": 43,
+            "maxX": 219,
+            "maxY": 219,
+            "width": 195,
+            "height": 177
+          },
+          "foot": 92
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 26,
+            "minY": 41,
+            "maxX": 225,
+            "maxY": 219,
+            "width": 200,
+            "height": 179
+          },
+          "foot": 92
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 26,
+            "minY": 42,
+            "maxX": 223,
+            "maxY": 223,
+            "width": 198,
+            "height": 182
+          },
+          "foot": 96
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 26,
+            "minY": 37,
+            "maxX": 220,
+            "maxY": 219,
+            "width": 195,
+            "height": 183
+          },
+          "foot": 92
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 26,
+            "minY": 37,
+            "maxX": 220,
+            "maxY": 218,
+            "width": 195,
+            "height": 182
+          },
+          "foot": 91
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 26,
+            "minY": 39,
+            "maxX": 223,
+            "maxY": 218,
+            "width": 198,
+            "height": 180
+          },
+          "foot": 91
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 28,
+            "minY": 41,
+            "maxX": 224,
+            "maxY": 219,
+            "width": 197,
+            "height": 179
+          },
+          "foot": 92
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 29,
+            "minY": 40,
+            "maxX": 223,
+            "maxY": 217,
+            "width": 195,
+            "height": 178
+          },
+          "foot": 90
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 27,
+            "minY": 42,
+            "maxX": 228,
+            "maxY": 212,
+            "width": 202,
+            "height": 171
+          },
+          "foot": 85
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 21,
+            "minY": 54,
+            "maxX": 228,
+            "maxY": 211,
+            "width": 208,
+            "height": 158
+          },
+          "foot": 84
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 23,
+            "minY": 63,
+            "maxX": 228,
+            "maxY": 211,
+            "width": 206,
+            "height": 149
+          },
+          "foot": 84
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 25,
+            "minY": 39,
+            "maxX": 222,
+            "maxY": 223,
+            "width": 198,
+            "height": 185
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 26,
+            "minY": 39,
+            "maxX": 224,
+            "maxY": 223,
+            "width": 199,
+            "height": 185
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 26,
+            "minY": 40,
+            "maxX": 224,
+            "maxY": 223,
+            "width": 199,
+            "height": 184
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 27,
+            "minY": 40,
+            "maxX": 227,
+            "maxY": 223,
+            "width": 201,
+            "height": 184
+          },
+          "foot": 96
+        }
+      ],
+      "idleBodyHeightPixels": 180
+    },
+    "02_danyu_stage01": {
+      "file": "丹羽啾_阶段01.png",
+      "name": "丹羽啾",
+      "stage": 1,
+      "stageName": "初始",
+      "worldStageScale": 0.55,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "326166304489ab23f7bf0abf1062ac1264cb2eacf1bac5d5ab4b35dc58115b24",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 84,
+            "minY": 152,
+            "maxX": 170,
+            "maxY": 247,
+            "width": 87,
+            "height": 96
+          },
+          "foot": 120
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 148,
+            "maxX": 171,
+            "maxY": 247,
+            "width": 89,
+            "height": 100
+          },
+          "foot": 120
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 152,
+            "maxX": 169,
+            "maxY": 247,
+            "width": 87,
+            "height": 96
+          },
+          "foot": 120
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 152,
+            "maxX": 170,
+            "maxY": 248,
+            "width": 87,
+            "height": 97
+          },
+          "foot": 121
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 84,
+            "minY": 146,
+            "maxX": 174,
+            "maxY": 245,
+            "width": 91,
+            "height": 100
+          },
+          "foot": 118
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 84,
+            "minY": 146,
+            "maxX": 175,
+            "maxY": 245,
+            "width": 92,
+            "height": 100
+          },
+          "foot": 118
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 85,
+            "minY": 147,
+            "maxX": 173,
+            "maxY": 245,
+            "width": 89,
+            "height": 99
+          },
+          "foot": 118
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 147,
+            "maxX": 173,
+            "maxY": 245,
+            "width": 90,
+            "height": 99
+          },
+          "foot": 118
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 86,
+            "minY": 140,
+            "maxX": 175,
+            "maxY": 243,
+            "width": 90,
+            "height": 104
+          },
+          "foot": 116
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 79,
+            "minY": 147,
+            "maxX": 178,
+            "maxY": 243,
+            "width": 100,
+            "height": 97
+          },
+          "foot": 116
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 78,
+            "minY": 161,
+            "maxX": 179,
+            "maxY": 244,
+            "width": 102,
+            "height": 84
+          },
+          "foot": 117
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 146,
+            "maxX": 174,
+            "maxY": 244,
+            "width": 91,
+            "height": 99
+          },
+          "foot": 117
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 88,
+            "minY": 128,
+            "maxX": 173,
+            "maxY": 232,
+            "width": 86,
+            "height": 105
+          },
+          "foot": 105
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 129,
+            "maxX": 174,
+            "maxY": 231,
+            "width": 92,
+            "height": 103
+          },
+          "foot": 104
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 79,
+            "minY": 149,
+            "maxX": 171,
+            "maxY": 234,
+            "width": 93,
+            "height": 86
+          },
+          "foot": 107
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 134,
+            "maxX": 172,
+            "maxY": 233,
+            "width": 89,
+            "height": 100
+          },
+          "foot": 106
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 84,
+            "minY": 131,
+            "maxX": 174,
+            "maxY": 224,
+            "width": 91,
+            "height": 94
+          },
+          "foot": 97
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 80,
+            "minY": 138,
+            "maxX": 173,
+            "maxY": 223,
+            "width": 94,
+            "height": 86
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 146,
+            "maxX": 178,
+            "maxY": 224,
+            "width": 96,
+            "height": 79
+          },
+          "foot": 97
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 77,
+            "minY": 154,
+            "maxX": 183,
+            "maxY": 223,
+            "width": 107,
+            "height": 70
+          },
+          "foot": 96
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 85,
+            "minY": 126,
+            "maxX": 173,
+            "maxY": 215,
+            "width": 89,
+            "height": 90
+          },
+          "foot": 88
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 79,
+            "minY": 124,
+            "maxX": 175,
+            "maxY": 214,
+            "width": 97,
+            "height": 91
+          },
+          "foot": 87
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 78,
+            "minY": 120,
+            "maxX": 175,
+            "maxY": 215,
+            "width": 98,
+            "height": 96
+          },
+          "foot": 88
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 82,
+            "minY": 122,
+            "maxX": 174,
+            "maxY": 215,
+            "width": 93,
+            "height": 94
+          },
+          "foot": 88
+        }
+      ],
+      "idleBodyHeightPixels": 96
+    },
+    "02_danyu_stage02": {
+      "file": "丹羽啾_阶段02.png",
+      "name": "丹羽啾",
+      "stage": 2,
+      "stageName": "成熟",
+      "worldStageScale": 0.75,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "0e90fb62e1ec87bf5826fb72598ccba931420d45cf06759421631552b9342cc6",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 97,
+            "maxX": 187,
+            "maxY": 225,
+            "width": 123,
+            "height": 129
+          },
+          "foot": 98
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 96,
+            "maxX": 189,
+            "maxY": 226,
+            "width": 123,
+            "height": 131
+          },
+          "foot": 99
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 66,
+            "minY": 97,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 124,
+            "height": 129
+          },
+          "foot": 98
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 67,
+            "minY": 97,
+            "maxX": 188,
+            "maxY": 225,
+            "width": 122,
+            "height": 129
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 67,
+            "minY": 100,
+            "maxX": 188,
+            "maxY": 225,
+            "width": 122,
+            "height": 126
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 68,
+            "minY": 99,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 122,
+            "height": 127
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 67,
+            "minY": 99,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 123,
+            "height": 127
+          },
+          "foot": 98
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 67,
+            "minY": 99,
+            "maxX": 189,
+            "maxY": 225,
+            "width": 123,
+            "height": 127
+          },
+          "foot": 98
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 63,
+            "minY": 100,
+            "maxX": 191,
+            "maxY": 223,
+            "width": 129,
+            "height": 124
+          },
+          "foot": 96
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 65,
+            "minY": 97,
+            "maxX": 194,
+            "maxY": 223,
+            "width": 130,
+            "height": 127
+          },
+          "foot": 96
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 60,
+            "minY": 102,
+            "maxX": 201,
+            "maxY": 222,
+            "width": 142,
+            "height": 121
+          },
+          "foot": 95
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 63,
+            "minY": 98,
+            "maxX": 192,
+            "maxY": 223,
+            "width": 130,
+            "height": 126
+          },
+          "foot": 96
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 66,
+            "minY": 99,
+            "maxX": 187,
+            "maxY": 224,
+            "width": 122,
+            "height": 126
+          },
+          "foot": 97
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 69,
+            "minY": 99,
+            "maxX": 187,
+            "maxY": 224,
+            "width": 119,
+            "height": 126
+          },
+          "foot": 97
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 63,
+            "minY": 106,
+            "maxX": 186,
+            "maxY": 223,
+            "width": 124,
+            "height": 118
+          },
+          "foot": 96
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 66,
+            "minY": 99,
+            "maxX": 188,
+            "maxY": 223,
+            "width": 123,
+            "height": 125
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 99,
+            "maxX": 186,
+            "maxY": 224,
+            "width": 122,
+            "height": 126
+          },
+          "foot": 97
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 65,
+            "minY": 100,
+            "maxX": 187,
+            "maxY": 223,
+            "width": 123,
+            "height": 124
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 63,
+            "minY": 105,
+            "maxX": 186,
+            "maxY": 218,
+            "width": 124,
+            "height": 114
+          },
+          "foot": 91
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 57,
+            "minY": 125,
+            "maxX": 190,
+            "maxY": 212,
+            "width": 134,
+            "height": 88
+          },
+          "foot": 85
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 65,
+            "minY": 101,
+            "maxX": 188,
+            "maxY": 224,
+            "width": 124,
+            "height": 124
+          },
+          "foot": 97
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 66,
+            "minY": 100,
+            "maxX": 190,
+            "maxY": 225,
+            "width": 125,
+            "height": 126
+          },
+          "foot": 98
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 64,
+            "minY": 97,
+            "maxX": 192,
+            "maxY": 225,
+            "width": 129,
+            "height": 129
+          },
+          "foot": 98
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 67,
+            "minY": 99,
+            "maxX": 190,
+            "maxY": 225,
+            "width": 124,
+            "height": 127
+          },
+          "foot": 98
+        }
+      ],
+      "idleBodyHeightPixels": 129
+    },
+    "02_danyu_stage03": {
+      "file": "丹羽啾_阶段03.png",
+      "name": "丹羽啾",
+      "stage": 3,
+      "stageName": "完全体",
+      "worldStageScale": 1,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "766c51460f5bad2552a6aeb44d5c3b34fb389befed19044362cf9a7902b67b22",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 90,
+            "minY": 59,
+            "maxX": 192,
+            "maxY": 226,
+            "width": 103,
+            "height": 168
+          },
+          "foot": 99
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 89,
+            "minY": 55,
+            "maxX": 197,
+            "maxY": 228,
+            "width": 109,
+            "height": 174
+          },
+          "foot": 101
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 89,
+            "minY": 59,
+            "maxX": 196,
+            "maxY": 228,
+            "width": 108,
+            "height": 170
+          },
+          "foot": 101
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 89,
+            "minY": 59,
+            "maxX": 194,
+            "maxY": 228,
+            "width": 106,
+            "height": 170
+          },
+          "foot": 101
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 48,
+            "minY": 56,
+            "maxX": 166,
+            "maxY": 221,
+            "width": 119,
+            "height": 166
+          },
+          "foot": 94
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 41,
+            "minY": 61,
+            "maxX": 172,
+            "maxY": 219,
+            "width": 132,
+            "height": 159
+          },
+          "foot": 92
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 42,
+            "minY": 64,
+            "maxX": 174,
+            "maxY": 222,
+            "width": 133,
+            "height": 159
+          },
+          "foot": 95
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 41,
+            "minY": 61,
+            "maxX": 175,
+            "maxY": 222,
+            "width": 135,
+            "height": 162
+          },
+          "foot": 95
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 40,
+            "minY": 71,
+            "maxX": 178,
+            "maxY": 219,
+            "width": 139,
+            "height": 149
+          },
+          "foot": 92
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 40,
+            "minY": 50,
+            "maxX": 173,
+            "maxY": 220,
+            "width": 134,
+            "height": 171
+          },
+          "foot": 93
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 32,
+            "minY": 79,
+            "maxX": 206,
+            "maxY": 220,
+            "width": 175,
+            "height": 142
+          },
+          "foot": 93
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 43,
+            "minY": 54,
+            "maxX": 169,
+            "maxY": 220,
+            "width": 127,
+            "height": 167
+          },
+          "foot": 93
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 49,
+            "maxX": 171,
+            "maxY": 223,
+            "width": 121,
+            "height": 175
+          },
+          "foot": 96
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 50,
+            "minY": 67,
+            "maxX": 171,
+            "maxY": 223,
+            "width": 122,
+            "height": 157
+          },
+          "foot": 96
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 41,
+            "minY": 85,
+            "maxX": 181,
+            "maxY": 222,
+            "width": 141,
+            "height": 138
+          },
+          "foot": 95
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 54,
+            "maxX": 167,
+            "maxY": 223,
+            "width": 119,
+            "height": 170
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 54,
+            "minY": 54,
+            "maxX": 173,
+            "maxY": 218,
+            "width": 120,
+            "height": 165
+          },
+          "foot": 91
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 83,
+            "maxX": 183,
+            "maxY": 215,
+            "width": 135,
+            "height": 133
+          },
+          "foot": 88
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 38,
+            "minY": 109,
+            "maxX": 201,
+            "maxY": 214,
+            "width": 164,
+            "height": 106
+          },
+          "foot": 87
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 34,
+            "minY": 136,
+            "maxX": 211,
+            "maxY": 214,
+            "width": 178,
+            "height": 79
+          },
+          "foot": 87
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 38,
+            "minY": 74,
+            "maxX": 185,
+            "maxY": 212,
+            "width": 148,
+            "height": 139
+          },
+          "foot": 85
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 40,
+            "minY": 64,
+            "maxX": 183,
+            "maxY": 212,
+            "width": 144,
+            "height": 149
+          },
+          "foot": 85
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 40,
+            "minY": 51,
+            "maxX": 168,
+            "maxY": 213,
+            "width": 129,
+            "height": 163
+          },
+          "foot": 86
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 40,
+            "minY": 55,
+            "maxX": 170,
+            "maxY": 212,
+            "width": 131,
+            "height": 158
+          },
+          "foot": 85
+        }
+      ],
+      "idleBodyHeightPixels": 168
+    },
+    "02_danyu_stage04": {
+      "file": "丹羽啾_阶段04.png",
+      "name": "丹羽啾",
+      "stage": 4,
+      "stageName": "究极体",
+      "worldStageScale": 1.3,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "2f7ab1777581b897363d2619ec1fa4b38ca407f4ba0bc130b60eecf250e1f50c",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 51,
+            "maxX": 216,
+            "maxY": 233,
+            "width": 166,
+            "height": 183
+          },
+          "foot": 106
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 44,
+            "minY": 47,
+            "maxX": 214,
+            "maxY": 232,
+            "width": 171,
+            "height": 186
+          },
+          "foot": 105
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 45,
+            "minY": 45,
+            "maxX": 213,
+            "maxY": 231,
+            "width": 169,
+            "height": 187
+          },
+          "foot": 104
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 38,
+            "minY": 46,
+            "maxX": 212,
+            "maxY": 231,
+            "width": 175,
+            "height": 186
+          },
+          "foot": 104
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 50,
+            "minY": 44,
+            "maxX": 215,
+            "maxY": 231,
+            "width": 166,
+            "height": 188
+          },
+          "foot": 104
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 41,
+            "minY": 47,
+            "maxX": 216,
+            "maxY": 230,
+            "width": 176,
+            "height": 184
+          },
+          "foot": 103
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 37,
+            "minY": 48,
+            "maxX": 221,
+            "maxY": 231,
+            "width": 185,
+            "height": 184
+          },
+          "foot": 104
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 41,
+            "minY": 47,
+            "maxX": 214,
+            "maxY": 231,
+            "width": 174,
+            "height": 185
+          },
+          "foot": 104
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 47,
+            "minY": 47,
+            "maxX": 215,
+            "maxY": 229,
+            "width": 169,
+            "height": 183
+          },
+          "foot": 102
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 45,
+            "minY": 48,
+            "maxX": 214,
+            "maxY": 227,
+            "width": 170,
+            "height": 180
+          },
+          "foot": 100
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 40,
+            "minY": 53,
+            "maxX": 214,
+            "maxY": 226,
+            "width": 175,
+            "height": 174
+          },
+          "foot": 99
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 42,
+            "minY": 47,
+            "maxX": 212,
+            "maxY": 230,
+            "width": 171,
+            "height": 184
+          },
+          "foot": 103
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 49,
+            "minY": 47,
+            "maxX": 210,
+            "maxY": 230,
+            "width": 162,
+            "height": 184
+          },
+          "foot": 103
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 45,
+            "minY": 46,
+            "maxX": 211,
+            "maxY": 228,
+            "width": 167,
+            "height": 183
+          },
+          "foot": 101
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 39,
+            "minY": 50,
+            "maxX": 215,
+            "maxY": 230,
+            "width": 177,
+            "height": 181
+          },
+          "foot": 103
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 40,
+            "minY": 50,
+            "maxX": 213,
+            "maxY": 230,
+            "width": 174,
+            "height": 181
+          },
+          "foot": 103
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 47,
+            "minY": 46,
+            "maxX": 215,
+            "maxY": 229,
+            "width": 169,
+            "height": 184
+          },
+          "foot": 102
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 44,
+            "minY": 51,
+            "maxX": 217,
+            "maxY": 223,
+            "width": 174,
+            "height": 173
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 38,
+            "minY": 66,
+            "maxX": 214,
+            "maxY": 224,
+            "width": 177,
+            "height": 159
+          },
+          "foot": 97
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 32,
+            "minY": 82,
+            "maxX": 204,
+            "maxY": 222,
+            "width": 173,
+            "height": 141
+          },
+          "foot": 95
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 50,
+            "minY": 55,
+            "maxX": 210,
+            "maxY": 227,
+            "width": 161,
+            "height": 173
+          },
+          "foot": 100
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 40,
+            "minY": 48,
+            "maxX": 214,
+            "maxY": 228,
+            "width": 175,
+            "height": 181
+          },
+          "foot": 101
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 36,
+            "minY": 43,
+            "maxX": 216,
+            "maxY": 229,
+            "width": 181,
+            "height": 187
+          },
+          "foot": 102
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 41,
+            "minY": 48,
+            "maxX": 213,
+            "maxY": 228,
+            "width": 173,
+            "height": 181
+          },
+          "foot": 101
+        }
+      ],
+      "idleBodyHeightPixels": 183
+    },
+    "04_mijing_stage01": {
+      "file": "蜜晶甲_阶段01.png",
+      "name": "蜜晶甲",
+      "stage": 1,
+      "stageName": "初始",
+      "worldStageScale": 0.55,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "dae47e21defcce3dfc9e74ff6e87cf51092d88f5ff4d4578896ae04ae775ca15",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 115,
+            "maxX": 170,
+            "maxY": 201,
+            "width": 88,
+            "height": 87
+          },
+          "foot": 74
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 112,
+            "maxX": 170,
+            "maxY": 200,
+            "width": 88,
+            "height": 89
+          },
+          "foot": 73
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 117,
+            "maxX": 170,
+            "maxY": 201,
+            "width": 88,
+            "height": 85
+          },
+          "foot": 74
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 115,
+            "maxX": 169,
+            "maxY": 201,
+            "width": 87,
+            "height": 87
+          },
+          "foot": 74
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 114,
+            "maxX": 170,
+            "maxY": 199,
+            "width": 88,
+            "height": 86
+          },
+          "foot": 72
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 110,
+            "maxX": 170,
+            "maxY": 201,
+            "width": 88,
+            "height": 92
+          },
+          "foot": 74
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 109,
+            "maxX": 171,
+            "maxY": 201,
+            "width": 89,
+            "height": 93
+          },
+          "foot": 74
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 82,
+            "minY": 112,
+            "maxX": 169,
+            "maxY": 200,
+            "width": 88,
+            "height": 89
+          },
+          "foot": 73
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 111,
+            "maxX": 171,
+            "maxY": 199,
+            "width": 89,
+            "height": 89
+          },
+          "foot": 72
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 81,
+            "minY": 112,
+            "maxX": 178,
+            "maxY": 199,
+            "width": 98,
+            "height": 88
+          },
+          "foot": 72
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 78,
+            "minY": 117,
+            "maxX": 179,
+            "maxY": 199,
+            "width": 102,
+            "height": 83
+          },
+          "foot": 72
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 84,
+            "minY": 108,
+            "maxX": 172,
+            "maxY": 199,
+            "width": 89,
+            "height": 92
+          },
+          "foot": 72
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 111,
+            "maxX": 173,
+            "maxY": 201,
+            "width": 91,
+            "height": 91
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 82,
+            "minY": 119,
+            "maxX": 175,
+            "maxY": 201,
+            "width": 94,
+            "height": 83
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 81,
+            "minY": 111,
+            "maxX": 171,
+            "maxY": 200,
+            "width": 91,
+            "height": 90
+          },
+          "foot": 73
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 112,
+            "maxX": 170,
+            "maxY": 200,
+            "width": 88,
+            "height": 89
+          },
+          "foot": 73
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 108,
+            "maxX": 172,
+            "maxY": 198,
+            "width": 90,
+            "height": 91
+          },
+          "foot": 71
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 113,
+            "maxX": 178,
+            "maxY": 196,
+            "width": 96,
+            "height": 84
+          },
+          "foot": 69
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 81,
+            "minY": 122,
+            "maxX": 177,
+            "maxY": 193,
+            "width": 97,
+            "height": 72
+          },
+          "foot": 66
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 79,
+            "minY": 134,
+            "maxX": 178,
+            "maxY": 194,
+            "width": 100,
+            "height": 61
+          },
+          "foot": 67
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 83,
+            "minY": 113,
+            "maxX": 170,
+            "maxY": 200,
+            "width": 88,
+            "height": 88
+          },
+          "foot": 73
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 83,
+            "minY": 112,
+            "maxX": 170,
+            "maxY": 200,
+            "width": 88,
+            "height": 89
+          },
+          "foot": 73
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 101,
+            "maxX": 172,
+            "maxY": 200,
+            "width": 90,
+            "height": 100
+          },
+          "foot": 73
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 83,
+            "minY": 112,
+            "maxX": 170,
+            "maxY": 199,
+            "width": 88,
+            "height": 88
+          },
+          "foot": 72
+        }
+      ],
+      "idleBodyHeightPixels": 87
+    },
+    "04_mijing_stage02": {
+      "file": "蜜晶甲_阶段02.png",
+      "name": "蜜晶甲",
+      "stage": 2,
+      "stageName": "成熟",
+      "worldStageScale": 0.75,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "2cd4fbfa83db6da7c4b461b1eb86faea4db83c44201d5bc28027ee20a203974d",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 98,
+            "maxX": 191,
+            "maxY": 217,
+            "width": 118,
+            "height": 120
+          },
+          "foot": 90
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 94,
+            "maxX": 186,
+            "maxY": 217,
+            "width": 120,
+            "height": 124
+          },
+          "foot": 90
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 58,
+            "minY": 91,
+            "maxX": 176,
+            "maxY": 218,
+            "width": 119,
+            "height": 128
+          },
+          "foot": 91
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 53,
+            "minY": 96,
+            "maxX": 168,
+            "maxY": 218,
+            "width": 116,
+            "height": 123
+          },
+          "foot": 91
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 92,
+            "maxX": 193,
+            "maxY": 207,
+            "width": 120,
+            "height": 116
+          },
+          "foot": 80
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 68,
+            "minY": 90,
+            "maxX": 187,
+            "maxY": 206,
+            "width": 120,
+            "height": 117
+          },
+          "foot": 79
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 58,
+            "minY": 96,
+            "maxX": 177,
+            "maxY": 206,
+            "width": 120,
+            "height": 111
+          },
+          "foot": 79
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 53,
+            "minY": 89,
+            "maxX": 171,
+            "maxY": 207,
+            "width": 119,
+            "height": 119
+          },
+          "foot": 80
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 85,
+            "maxX": 194,
+            "maxY": 198,
+            "width": 121,
+            "height": 114
+          },
+          "foot": 71
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 88,
+            "maxX": 193,
+            "maxY": 197,
+            "width": 127,
+            "height": 110
+          },
+          "foot": 70
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 58,
+            "minY": 97,
+            "maxX": 190,
+            "maxY": 197,
+            "width": 133,
+            "height": 101
+          },
+          "foot": 70
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 53,
+            "minY": 83,
+            "maxX": 171,
+            "maxY": 198,
+            "width": 119,
+            "height": 116
+          },
+          "foot": 71
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 75,
+            "maxX": 194,
+            "maxY": 191,
+            "width": 121,
+            "height": 117
+          },
+          "foot": 64
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 68,
+            "minY": 93,
+            "maxX": 188,
+            "maxY": 193,
+            "width": 121,
+            "height": 101
+          },
+          "foot": 66
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 59,
+            "minY": 80,
+            "maxX": 179,
+            "maxY": 192,
+            "width": 121,
+            "height": 113
+          },
+          "foot": 65
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 53,
+            "minY": 82,
+            "maxX": 167,
+            "maxY": 192,
+            "width": 115,
+            "height": 111
+          },
+          "foot": 65
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 60,
+            "maxX": 188,
+            "maxY": 175,
+            "width": 115,
+            "height": 116
+          },
+          "foot": 48
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 65,
+            "minY": 76,
+            "maxX": 189,
+            "maxY": 177,
+            "width": 125,
+            "height": 102
+          },
+          "foot": 50
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 56,
+            "minY": 91,
+            "maxX": 184,
+            "maxY": 178,
+            "width": 129,
+            "height": 88
+          },
+          "foot": 51
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 47,
+            "minY": 109,
+            "maxX": 189,
+            "maxY": 179,
+            "width": 143,
+            "height": 71
+          },
+          "foot": 52
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 74,
+            "minY": 59,
+            "maxX": 192,
+            "maxY": 173,
+            "width": 119,
+            "height": 115
+          },
+          "foot": 46
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 58,
+            "maxX": 195,
+            "maxY": 173,
+            "width": 129,
+            "height": 116
+          },
+          "foot": 46
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 58,
+            "minY": 58,
+            "maxX": 187,
+            "maxY": 173,
+            "width": 130,
+            "height": 116
+          },
+          "foot": 46
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 53,
+            "minY": 59,
+            "maxX": 182,
+            "maxY": 173,
+            "width": 130,
+            "height": 115
+          },
+          "foot": 46
+        }
+      ],
+      "idleBodyHeightPixels": 120
+    },
+    "04_mijing_stage03": {
+      "file": "蜜晶甲_阶段03.png",
+      "name": "蜜晶甲",
+      "stage": 3,
+      "stageName": "完全体",
+      "worldStageScale": 1,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "c9b1c58a447bef7135bb5dca3dd05b99b02ab3a614d664aaad95ae8ecf593be0",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 56,
+            "maxX": 201,
+            "maxY": 215,
+            "width": 151,
+            "height": 160
+          },
+          "foot": 88
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 51,
+            "minY": 54,
+            "maxX": 201,
+            "maxY": 213,
+            "width": 151,
+            "height": 160
+          },
+          "foot": 86
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 51,
+            "minY": 46,
+            "maxX": 203,
+            "maxY": 212,
+            "width": 153,
+            "height": 167
+          },
+          "foot": 85
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 55,
+            "maxX": 198,
+            "maxY": 215,
+            "width": 150,
+            "height": 161
+          },
+          "foot": 88
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 49,
+            "minY": 54,
+            "maxX": 203,
+            "maxY": 213,
+            "width": 155,
+            "height": 160
+          },
+          "foot": 86
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 55,
+            "maxX": 202,
+            "maxY": 213,
+            "width": 154,
+            "height": 159
+          },
+          "foot": 86
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 52,
+            "maxX": 205,
+            "maxY": 213,
+            "width": 157,
+            "height": 162
+          },
+          "foot": 86
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 54,
+            "maxX": 203,
+            "maxY": 213,
+            "width": 155,
+            "height": 160
+          },
+          "foot": 86
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 52,
+            "maxX": 204,
+            "maxY": 215,
+            "width": 154,
+            "height": 164
+          },
+          "foot": 88
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 50,
+            "minY": 62,
+            "maxX": 205,
+            "maxY": 215,
+            "width": 156,
+            "height": 154
+          },
+          "foot": 88
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 67,
+            "maxX": 212,
+            "maxY": 214,
+            "width": 164,
+            "height": 148
+          },
+          "foot": 87
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 49,
+            "maxX": 204,
+            "maxY": 214,
+            "width": 156,
+            "height": 166
+          },
+          "foot": 87
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 50,
+            "minY": 45,
+            "maxX": 204,
+            "maxY": 212,
+            "width": 155,
+            "height": 168
+          },
+          "foot": 85
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 67,
+            "maxX": 206,
+            "maxY": 215,
+            "width": 158,
+            "height": 149
+          },
+          "foot": 88
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 48,
+            "minY": 49,
+            "maxX": 205,
+            "maxY": 213,
+            "width": 158,
+            "height": 165
+          },
+          "foot": 86
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 49,
+            "maxX": 205,
+            "maxY": 214,
+            "width": 157,
+            "height": 166
+          },
+          "foot": 87
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 57,
+            "maxX": 204,
+            "maxY": 217,
+            "width": 154,
+            "height": 161
+          },
+          "foot": 90
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 47,
+            "minY": 72,
+            "maxX": 208,
+            "maxY": 217,
+            "width": 162,
+            "height": 146
+          },
+          "foot": 90
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 45,
+            "minY": 85,
+            "maxX": 211,
+            "maxY": 217,
+            "width": 167,
+            "height": 133
+          },
+          "foot": 90
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 44,
+            "minY": 102,
+            "maxX": 211,
+            "maxY": 217,
+            "width": 168,
+            "height": 116
+          },
+          "foot": 90
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 51,
+            "minY": 53,
+            "maxX": 205,
+            "maxY": 215,
+            "width": 155,
+            "height": 163
+          },
+          "foot": 88
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 50,
+            "minY": 54,
+            "maxX": 205,
+            "maxY": 215,
+            "width": 156,
+            "height": 162
+          },
+          "foot": 88
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 54,
+            "maxX": 203,
+            "maxY": 215,
+            "width": 155,
+            "height": 162
+          },
+          "foot": 88
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 49,
+            "minY": 53,
+            "maxX": 204,
+            "maxY": 215,
+            "width": 156,
+            "height": 163
+          },
+          "foot": 88
+        }
+      ],
+      "idleBodyHeightPixels": 160
+    },
+    "04_mijing_stage04": {
+      "file": "蜜晶甲_阶段04.png",
+      "name": "蜜晶甲",
+      "stage": 4,
+      "stageName": "究极体",
+      "worldStageScale": 1.3,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "ff54ac57111e92b0ed1e6c6ad72aa70218042d437b054760910a14baa2ae0f38",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 41,
+            "minY": 43,
+            "maxX": 229,
+            "maxY": 226,
+            "width": 189,
+            "height": 184
+          },
+          "foot": 99
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 44,
+            "minY": 43,
+            "maxX": 231,
+            "maxY": 226,
+            "width": 188,
+            "height": 184
+          },
+          "foot": 99
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 44,
+            "minY": 38,
+            "maxX": 232,
+            "maxY": 225,
+            "width": 189,
+            "height": 188
+          },
+          "foot": 98
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 41,
+            "minY": 45,
+            "maxX": 232,
+            "maxY": 226,
+            "width": 192,
+            "height": 182
+          },
+          "foot": 99
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 39,
+            "minY": 45,
+            "maxX": 231,
+            "maxY": 226,
+            "width": 193,
+            "height": 182
+          },
+          "foot": 99
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 40,
+            "minY": 44,
+            "maxX": 231,
+            "maxY": 226,
+            "width": 192,
+            "height": 183
+          },
+          "foot": 99
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 40,
+            "minY": 44,
+            "maxX": 232,
+            "maxY": 223,
+            "width": 193,
+            "height": 180
+          },
+          "foot": 96
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 40,
+            "minY": 44,
+            "maxX": 232,
+            "maxY": 222,
+            "width": 193,
+            "height": 179
+          },
+          "foot": 95
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 42,
+            "minY": 44,
+            "maxX": 231,
+            "maxY": 221,
+            "width": 190,
+            "height": 178
+          },
+          "foot": 94
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 45,
+            "minY": 44,
+            "maxX": 236,
+            "maxY": 220,
+            "width": 192,
+            "height": 177
+          },
+          "foot": 93
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 45,
+            "minY": 50,
+            "maxX": 241,
+            "maxY": 220,
+            "width": 197,
+            "height": 171
+          },
+          "foot": 93
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 43,
+            "minY": 46,
+            "maxX": 233,
+            "maxY": 219,
+            "width": 191,
+            "height": 174
+          },
+          "foot": 92
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 41,
+            "minY": 45,
+            "maxX": 228,
+            "maxY": 225,
+            "width": 188,
+            "height": 181
+          },
+          "foot": 98
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 44,
+            "minY": 48,
+            "maxX": 231,
+            "maxY": 224,
+            "width": 188,
+            "height": 177
+          },
+          "foot": 97
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 41,
+            "minY": 45,
+            "maxX": 232,
+            "maxY": 224,
+            "width": 192,
+            "height": 180
+          },
+          "foot": 97
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 41,
+            "minY": 43,
+            "maxX": 231,
+            "maxY": 224,
+            "width": 191,
+            "height": 182
+          },
+          "foot": 97
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 42,
+            "minY": 46,
+            "maxX": 231,
+            "maxY": 223,
+            "width": 190,
+            "height": 178
+          },
+          "foot": 96
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 40,
+            "minY": 50,
+            "maxX": 230,
+            "maxY": 216,
+            "width": 191,
+            "height": 167
+          },
+          "foot": 89
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 39,
+            "minY": 53,
+            "maxX": 227,
+            "maxY": 212,
+            "width": 189,
+            "height": 160
+          },
+          "foot": 85
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 28,
+            "minY": 65,
+            "maxX": 231,
+            "maxY": 208,
+            "width": 204,
+            "height": 144
+          },
+          "foot": 81
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 40,
+            "minY": 47,
+            "maxX": 231,
+            "maxY": 226,
+            "width": 192,
+            "height": 180
+          },
+          "foot": 99
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 43,
+            "minY": 46,
+            "maxX": 231,
+            "maxY": 226,
+            "width": 189,
+            "height": 181
+          },
+          "foot": 99
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 43,
+            "minY": 45,
+            "maxX": 232,
+            "maxY": 225,
+            "width": 190,
+            "height": 181
+          },
+          "foot": 98
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 43,
+            "minY": 46,
+            "maxX": 232,
+            "maxY": 226,
+            "width": 190,
+            "height": 181
+          },
+          "foot": 99
+        }
+      ],
+      "idleBodyHeightPixels": 184
+    },
+    "06_shuangtuan_stage01": {
+      "file": "霜团獭_阶段01.png",
+      "name": "霜团獭",
+      "stage": 1,
+      "stageName": "初始",
+      "worldStageScale": 0.55,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "7491cc7eda55350ac450ef1301c36b827d7b4fa2081c4c2feeddb5a4cfebf0b2",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 89,
+            "minY": 128,
+            "maxX": 180,
+            "maxY": 209,
+            "width": 92,
+            "height": 82
+          },
+          "foot": 82
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 86,
+            "minY": 125,
+            "maxX": 178,
+            "maxY": 209,
+            "width": 93,
+            "height": 85
+          },
+          "foot": 82
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 85,
+            "minY": 128,
+            "maxX": 176,
+            "maxY": 208,
+            "width": 92,
+            "height": 81
+          },
+          "foot": 81
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 85,
+            "minY": 128,
+            "maxX": 176,
+            "maxY": 208,
+            "width": 92,
+            "height": 81
+          },
+          "foot": 81
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 88,
+            "minY": 129,
+            "maxX": 178,
+            "maxY": 209,
+            "width": 91,
+            "height": 81
+          },
+          "foot": 82
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 85,
+            "minY": 129,
+            "maxX": 179,
+            "maxY": 209,
+            "width": 95,
+            "height": 81
+          },
+          "foot": 82
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 84,
+            "minY": 129,
+            "maxX": 177,
+            "maxY": 208,
+            "width": 94,
+            "height": 80
+          },
+          "foot": 81
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 85,
+            "minY": 130,
+            "maxX": 176,
+            "maxY": 208,
+            "width": 92,
+            "height": 79
+          },
+          "foot": 81
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 87,
+            "minY": 134,
+            "maxX": 181,
+            "maxY": 205,
+            "width": 95,
+            "height": 72
+          },
+          "foot": 78
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 84,
+            "minY": 134,
+            "maxX": 178,
+            "maxY": 205,
+            "width": 95,
+            "height": 72
+          },
+          "foot": 78
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 77,
+            "minY": 133,
+            "maxX": 178,
+            "maxY": 207,
+            "width": 102,
+            "height": 75
+          },
+          "foot": 80
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 82,
+            "minY": 128,
+            "maxX": 174,
+            "maxY": 207,
+            "width": 93,
+            "height": 80
+          },
+          "foot": 80
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 90,
+            "minY": 115,
+            "maxX": 175,
+            "maxY": 199,
+            "width": 86,
+            "height": 85
+          },
+          "foot": 72
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 90,
+            "minY": 108,
+            "maxX": 171,
+            "maxY": 197,
+            "width": 82,
+            "height": 90
+          },
+          "foot": 70
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 83,
+            "minY": 123,
+            "maxX": 173,
+            "maxY": 197,
+            "width": 91,
+            "height": 75
+          },
+          "foot": 70
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 86,
+            "minY": 117,
+            "maxX": 177,
+            "maxY": 198,
+            "width": 92,
+            "height": 82
+          },
+          "foot": 71
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 90,
+            "minY": 98,
+            "maxX": 177,
+            "maxY": 178,
+            "width": 88,
+            "height": 81
+          },
+          "foot": 51
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 85,
+            "minY": 104,
+            "maxX": 179,
+            "maxY": 178,
+            "width": 95,
+            "height": 75
+          },
+          "foot": 51
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 82,
+            "minY": 116,
+            "maxX": 174,
+            "maxY": 178,
+            "width": 93,
+            "height": 63
+          },
+          "foot": 51
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 80,
+            "minY": 121,
+            "maxX": 178,
+            "maxY": 178,
+            "width": 99,
+            "height": 58
+          },
+          "foot": 51
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 89,
+            "minY": 96,
+            "maxX": 178,
+            "maxY": 174,
+            "width": 90,
+            "height": 79
+          },
+          "foot": 47
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 86,
+            "minY": 97,
+            "maxX": 178,
+            "maxY": 174,
+            "width": 93,
+            "height": 78
+          },
+          "foot": 47
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 86,
+            "minY": 97,
+            "maxX": 174,
+            "maxY": 174,
+            "width": 89,
+            "height": 78
+          },
+          "foot": 47
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 87,
+            "minY": 97,
+            "maxX": 176,
+            "maxY": 174,
+            "width": 90,
+            "height": 78
+          },
+          "foot": 47
+        }
+      ],
+      "idleBodyHeightPixels": 82
+    },
+    "06_shuangtuan_stage02": {
+      "file": "霜团獭_阶段02.png",
+      "name": "霜团獭",
+      "stage": 2,
+      "stageName": "成熟",
+      "worldStageScale": 0.75,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "02b09c616af320afe5e002a952db491fc4169c9a7a6510f05c6b59921c693747",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 72,
+            "minY": 117,
+            "maxX": 179,
+            "maxY": 210,
+            "width": 108,
+            "height": 94
+          },
+          "foot": 83
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 73,
+            "minY": 115,
+            "maxX": 181,
+            "maxY": 210,
+            "width": 109,
+            "height": 96
+          },
+          "foot": 83
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 73,
+            "minY": 118,
+            "maxX": 180,
+            "maxY": 210,
+            "width": 108,
+            "height": 93
+          },
+          "foot": 83
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 73,
+            "minY": 117,
+            "maxX": 181,
+            "maxY": 210,
+            "width": 109,
+            "height": 94
+          },
+          "foot": 83
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 71,
+            "minY": 117,
+            "maxX": 182,
+            "maxY": 208,
+            "width": 112,
+            "height": 92
+          },
+          "foot": 81
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 71,
+            "minY": 119,
+            "maxX": 186,
+            "maxY": 209,
+            "width": 116,
+            "height": 91
+          },
+          "foot": 82
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 72,
+            "minY": 119,
+            "maxX": 189,
+            "maxY": 208,
+            "width": 118,
+            "height": 90
+          },
+          "foot": 81
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 72,
+            "minY": 116,
+            "maxX": 190,
+            "maxY": 208,
+            "width": 119,
+            "height": 93
+          },
+          "foot": 81
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 70,
+            "minY": 123,
+            "maxX": 190,
+            "maxY": 207,
+            "width": 121,
+            "height": 85
+          },
+          "foot": 80
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 71,
+            "minY": 116,
+            "maxX": 187,
+            "maxY": 207,
+            "width": 117,
+            "height": 92
+          },
+          "foot": 80
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 71,
+            "minY": 114,
+            "maxX": 191,
+            "maxY": 207,
+            "width": 121,
+            "height": 94
+          },
+          "foot": 80
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 72,
+            "minY": 116,
+            "maxX": 189,
+            "maxY": 207,
+            "width": 118,
+            "height": 92
+          },
+          "foot": 80
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 72,
+            "minY": 117,
+            "maxX": 180,
+            "maxY": 209,
+            "width": 109,
+            "height": 93
+          },
+          "foot": 82
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 72,
+            "minY": 123,
+            "maxX": 187,
+            "maxY": 209,
+            "width": 116,
+            "height": 87
+          },
+          "foot": 82
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 72,
+            "minY": 122,
+            "maxX": 183,
+            "maxY": 209,
+            "width": 112,
+            "height": 88
+          },
+          "foot": 82
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 72,
+            "minY": 115,
+            "maxX": 183,
+            "maxY": 209,
+            "width": 112,
+            "height": 95
+          },
+          "foot": 82
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 71,
+            "minY": 106,
+            "maxX": 182,
+            "maxY": 199,
+            "width": 112,
+            "height": 94
+          },
+          "foot": 72
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 119,
+            "maxX": 184,
+            "maxY": 194,
+            "width": 118,
+            "height": 76
+          },
+          "foot": 67
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 65,
+            "minY": 128,
+            "maxX": 188,
+            "maxY": 192,
+            "width": 124,
+            "height": 65
+          },
+          "foot": 65
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 66,
+            "minY": 135,
+            "maxX": 190,
+            "maxY": 191,
+            "width": 125,
+            "height": 57
+          },
+          "foot": 64
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 69,
+            "minY": 106,
+            "maxX": 182,
+            "maxY": 196,
+            "width": 114,
+            "height": 91
+          },
+          "foot": 69
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 67,
+            "minY": 120,
+            "maxX": 184,
+            "maxY": 195,
+            "width": 118,
+            "height": 76
+          },
+          "foot": 68
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 67,
+            "minY": 127,
+            "maxX": 194,
+            "maxY": 195,
+            "width": 128,
+            "height": 69
+          },
+          "foot": 68
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 67,
+            "minY": 124,
+            "maxX": 188,
+            "maxY": 195,
+            "width": 122,
+            "height": 72
+          },
+          "foot": 68
+        }
+      ],
+      "idleBodyHeightPixels": 94
+    },
+    "06_shuangtuan_stage03": {
+      "file": "霜团獭_阶段03.png",
+      "name": "霜团獭",
+      "stage": 3,
+      "stageName": "完全体",
+      "worldStageScale": 1,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "cb4d0c203ab0761f443314d80af7f15b6628abbb9fd292265c154bd019ed2a55",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 50,
+            "minY": 86,
+            "maxX": 210,
+            "maxY": 211,
+            "width": 161,
+            "height": 126
+          },
+          "foot": 84
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 50,
+            "minY": 79,
+            "maxX": 216,
+            "maxY": 211,
+            "width": 167,
+            "height": 133
+          },
+          "foot": 84
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 51,
+            "minY": 85,
+            "maxX": 215,
+            "maxY": 211,
+            "width": 165,
+            "height": 127
+          },
+          "foot": 84
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 51,
+            "minY": 84,
+            "maxX": 219,
+            "maxY": 211,
+            "width": 169,
+            "height": 128
+          },
+          "foot": 84
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 47,
+            "minY": 86,
+            "maxX": 213,
+            "maxY": 208,
+            "width": 167,
+            "height": 123
+          },
+          "foot": 81
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 47,
+            "minY": 84,
+            "maxX": 217,
+            "maxY": 207,
+            "width": 171,
+            "height": 124
+          },
+          "foot": 80
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 47,
+            "minY": 86,
+            "maxX": 218,
+            "maxY": 207,
+            "width": 172,
+            "height": 122
+          },
+          "foot": 80
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 48,
+            "minY": 87,
+            "maxX": 221,
+            "maxY": 208,
+            "width": 174,
+            "height": 122
+          },
+          "foot": 81
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 41,
+            "minY": 90,
+            "maxX": 216,
+            "maxY": 196,
+            "width": 176,
+            "height": 107
+          },
+          "foot": 69
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 42,
+            "minY": 88,
+            "maxX": 216,
+            "maxY": 194,
+            "width": 175,
+            "height": 107
+          },
+          "foot": 67
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 41,
+            "minY": 88,
+            "maxX": 228,
+            "maxY": 195,
+            "width": 188,
+            "height": 108
+          },
+          "foot": 68
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 44,
+            "minY": 85,
+            "maxX": 220,
+            "maxY": 195,
+            "width": 177,
+            "height": 111
+          },
+          "foot": 68
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 49,
+            "minY": 80,
+            "maxX": 211,
+            "maxY": 201,
+            "width": 163,
+            "height": 122
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 49,
+            "minY": 80,
+            "maxX": 212,
+            "maxY": 201,
+            "width": 164,
+            "height": 122
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 49,
+            "minY": 81,
+            "maxX": 214,
+            "maxY": 201,
+            "width": 166,
+            "height": 121
+          },
+          "foot": 74
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 51,
+            "minY": 81,
+            "maxX": 219,
+            "maxY": 201,
+            "width": 169,
+            "height": 121
+          },
+          "foot": 74
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 42,
+            "minY": 79,
+            "maxX": 212,
+            "maxY": 192,
+            "width": 171,
+            "height": 114
+          },
+          "foot": 65
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 43,
+            "minY": 92,
+            "maxX": 216,
+            "maxY": 191,
+            "width": 174,
+            "height": 100
+          },
+          "foot": 64
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 43,
+            "minY": 102,
+            "maxX": 215,
+            "maxY": 191,
+            "width": 173,
+            "height": 90
+          },
+          "foot": 64
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 44,
+            "minY": 116,
+            "maxX": 223,
+            "maxY": 190,
+            "width": 180,
+            "height": 75
+          },
+          "foot": 63
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 46,
+            "minY": 94,
+            "maxX": 212,
+            "maxY": 189,
+            "width": 167,
+            "height": 96
+          },
+          "foot": 62
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 45,
+            "minY": 92,
+            "maxX": 216,
+            "maxY": 189,
+            "width": 172,
+            "height": 98
+          },
+          "foot": 62
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 45,
+            "minY": 93,
+            "maxX": 215,
+            "maxY": 189,
+            "width": 171,
+            "height": 97
+          },
+          "foot": 62
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 47,
+            "minY": 92,
+            "maxX": 219,
+            "maxY": 189,
+            "width": 173,
+            "height": 98
+          },
+          "foot": 62
+        }
+      ],
+      "idleBodyHeightPixels": 126
+    },
+    "06_shuangtuan_stage04": {
+      "file": "霜团獭_阶段04.png",
+      "name": "霜团獭",
+      "stage": 4,
+      "stageName": "究极体",
+      "worldStageScale": 1.3,
+      "w": 1024,
+      "h": 1536,
+      "anims": {
+        "idle": {
+          "y": 0,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "walk": {
+          "y": 256,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "attack": {
+          "y": 512,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "hurt": {
+          "y": 768,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "faint": {
+          "y": 1024,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "charge": {
+          "y": 1280,
+          "fw": 256,
+          "fh": 256,
+          "n": 4,
+          "rows": 1,
+          "d": [
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "sha256": "b21c5debc25c95848b65bd3681106bfb7af51466803311d9f098d13947c9bb50",
+      "frameBounds": [
+        {
+          "row": 0,
+          "column": 0,
+          "bounds": {
+            "minX": 19,
+            "minY": 66,
+            "maxX": 235,
+            "maxY": 219,
+            "width": 217,
+            "height": 154
+          },
+          "foot": 92
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 65,
+            "maxX": 233,
+            "maxY": 219,
+            "width": 215,
+            "height": 155
+          },
+          "foot": 92
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "bounds": {
+            "minX": 19,
+            "minY": 69,
+            "maxX": 235,
+            "maxY": 219,
+            "width": 217,
+            "height": 151
+          },
+          "foot": 92
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "bounds": {
+            "minX": 20,
+            "minY": 66,
+            "maxX": 234,
+            "maxY": 219,
+            "width": 215,
+            "height": 154
+          },
+          "foot": 92
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "bounds": {
+            "minX": 19,
+            "minY": 70,
+            "maxX": 238,
+            "maxY": 221,
+            "width": 220,
+            "height": 152
+          },
+          "foot": 94
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 68,
+            "maxX": 237,
+            "maxY": 220,
+            "width": 219,
+            "height": 153
+          },
+          "foot": 93
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "bounds": {
+            "minX": 19,
+            "minY": 68,
+            "maxX": 238,
+            "maxY": 217,
+            "width": 220,
+            "height": 150
+          },
+          "foot": 90
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "bounds": {
+            "minX": 19,
+            "minY": 68,
+            "maxX": 237,
+            "maxY": 220,
+            "width": 219,
+            "height": 153
+          },
+          "foot": 93
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "bounds": {
+            "minX": 19,
+            "minY": 75,
+            "maxX": 238,
+            "maxY": 216,
+            "width": 220,
+            "height": 142
+          },
+          "foot": 89
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 74,
+            "maxX": 239,
+            "maxY": 215,
+            "width": 221,
+            "height": 142
+          },
+          "foot": 88
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "bounds": {
+            "minX": 19,
+            "minY": 74,
+            "maxX": 239,
+            "maxY": 215,
+            "width": 221,
+            "height": 142
+          },
+          "foot": 88
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "bounds": {
+            "minX": 20,
+            "minY": 73,
+            "maxX": 236,
+            "maxY": 215,
+            "width": 217,
+            "height": 143
+          },
+          "foot": 88
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "bounds": {
+            "minX": 20,
+            "minY": 64,
+            "maxX": 236,
+            "maxY": 219,
+            "width": 217,
+            "height": 156
+          },
+          "foot": 92
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 75,
+            "maxX": 232,
+            "maxY": 218,
+            "width": 214,
+            "height": 144
+          },
+          "foot": 91
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "bounds": {
+            "minX": 20,
+            "minY": 74,
+            "maxX": 235,
+            "maxY": 218,
+            "width": 216,
+            "height": 145
+          },
+          "foot": 91
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "bounds": {
+            "minX": 20,
+            "minY": 64,
+            "maxX": 235,
+            "maxY": 219,
+            "width": 216,
+            "height": 156
+          },
+          "foot": 92
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "bounds": {
+            "minX": 20,
+            "minY": 75,
+            "maxX": 236,
+            "maxY": 214,
+            "width": 217,
+            "height": 140
+          },
+          "foot": 87
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 77,
+            "maxX": 238,
+            "maxY": 208,
+            "width": 220,
+            "height": 132
+          },
+          "foot": 81
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "bounds": {
+            "minX": 17,
+            "minY": 78,
+            "maxX": 235,
+            "maxY": 208,
+            "width": 219,
+            "height": 131
+          },
+          "foot": 81
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "bounds": {
+            "minX": 17,
+            "minY": 77,
+            "maxX": 235,
+            "maxY": 208,
+            "width": 219,
+            "height": 132
+          },
+          "foot": 81
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "bounds": {
+            "minX": 20,
+            "minY": 76,
+            "maxX": 239,
+            "maxY": 213,
+            "width": 220,
+            "height": 138
+          },
+          "foot": 86
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "bounds": {
+            "minX": 19,
+            "minY": 76,
+            "maxX": 239,
+            "maxY": 213,
+            "width": 221,
+            "height": 138
+          },
+          "foot": 86
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "bounds": {
+            "minX": 18,
+            "minY": 76,
+            "maxX": 238,
+            "maxY": 212,
+            "width": 221,
+            "height": 137
+          },
+          "foot": 85
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "bounds": {
+            "minX": 18,
+            "minY": 76,
+            "maxX": 238,
+            "maxY": 213,
+            "width": 221,
+            "height": 138
+          },
+          "foot": 86
+        }
+      ],
+      "idleBodyHeightPixels": 154
+    }
+  }
+}

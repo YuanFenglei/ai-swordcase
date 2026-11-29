@@ -1,0 +1,63 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-13",
+  "model": "Tool did not expose model selection; user accepted current built-in tool.",
+  "selected_concept": "C / 星轨之门",
+  "assets": [
+    {
+      "file": "cover.png",
+      "transparent_background": false,
+      "prompt": "Use case: precise-object-edit. Asset type: final production portrait game main-menu background, 9:16. Input image is the EDIT TARGET, chosen concept C. Remove ONLY all typography and UI: remove the entire top Chinese logo and its associated logo underline/flourishes; remove all three bottom rectangular buttons, borders and their Chinese text. Inpaint these regions naturally with the surrounding deep blue starfield. Keep the illustration faithful: golden circular celestial gate at center, floating garden planet and ivory castle, ancient arches and floral vines at side edges, red fox blue otter golden beetle and red bird on foreground ledge. Keep all these positions, scale, colors, composition and delicate Japanese 2D anime painted art. Top 15% remains dark starry space for a separate logo overlay; bottom 28% is quiet dark navy starfield for live menu controls. Keep landscape detail and companions above bottom controls. No words, no lettering, no watermark, no UI, no frames for buttons. This is the background-only layer of exactly this approved image."
+    },
+    {
+      "file": "title.png",
+      "transparent_background": true,
+      "prompt": "Use case: logo-brand. Create a pristine production transparent title PNG for the approved game concept shown in reference. Exact Chinese text ONLY: 彩绘星灵. Recreate the TOP logo lettering from reference: elegant, thin yet readable flowing calligraphic tapered Chinese strokes, one wide horizontal line with ivory-white to very pale icy cyan fill. Add only two exceptionally thin sweeping orbital lines and two tiny four-point stars. Transparent alpha background, clean solid strokes with clean smooth anti-aliased boundaries. CRITICAL: no glow whatsoever, no bloom, no halo, no shadow, no outline, no sparkles or dust surrounding letters, no particles, no texture or noise, no white mist, no background-colored remnants. These are flat clean graphic letterforms floating on transparency, suitable for layering over a dark blue scene. Only title and delicate thin flourishes, no other illustration elements. Use wide 3:1 composition with tight but safe padding. Preserve exact four characters."
+    }
+  ],
+  "buttons": {
+    "implementation": "Native Godot StyleBoxFlat in main_menu.gd",
+    "style": "Ivory/navy primary, thin ivory border/navy translucent secondary, chamfered corners, no texture"
+  },
+  "historical_assets": [
+    "button_start.png",
+    "button_codex.png",
+    "button_settings.png",
+    "标题方案/"
+  ],
+  "notes": "Selected full-menu concept C supersedes earlier title-only C. Background and title separately generated.",
+  "historical_prompts": {
+    "generator": "built-in image_gen",
+    "date": "2026-11-13",
+    "model": "Tool did not expose model selection; user accepted current built-in tool.",
+    "assets": [
+      {
+        "file": "cover.png",
+        "transparent_background": false,
+        "prompt": "Create a finished premium 2D Japanese cartoon / anime storybook game cover illustration for a cozy painting-and-creature-collecting fantasy game called 彩绘星灵, but WITHOUT ANY TEXT. Vertical portrait composition, 2:3 or 9:16. A beautiful small floating spherical garden world in a luminous pastel sky, winding creamy paths, tiny cream cottages with teal roofs, a whimsical little tower, green trees, colorful paint ribbons wrapping around the world, subtle stars and drifting paint petals. Four charming small mascots in the central illustration: a coral-red fox cub with cream cheeks and flame-shaped ear tips; a round coral-red baby bird with cream belly and golden eyes; a blue otter cub with white cheeks, three waterdrop forehead markings and rounded ears; a tiny honey-gold round beetle with amber shell, antennae and a small hexagonal forehead jewel. Faithful cute animal anatomy, expressive big eyes, charming hand-drawn contours, refined cel shading with light watercolor grain, warm sunlight, mint/turquoise/coral/honey palette, polished Japanese game key art, not 3D. Central characters and planet concentrated between 22% and 60% of image height, clustered inside middle 75% width so portrait cropping keeps them. Top 20% airy softly lit sky reserved for separately overlaid logo. Bottom 35% transitions to quiet turquoise/teal atmospheric sky and soft cloud layers, intentionally low detail and relatively dark enough behind later buttons. Art goes edge to edge. NO text, letters, title, typography, UI, borders, buttons or watermarks. This is the standalone cover background asset, not a screenshot or UI mockup."
+      },
+      {
+        "file": "title.png",
+        "transparent_background": true,
+        "prompt": "Create a polished standalone transparent Chinese game title logo reading EXACTLY “彩绘星灵”, four correct legible Simplified Chinese characters in one horizontal line. Direction C: elegant Japanese fantasy anime game typography inspired by starlight and painted constellations. Custom medium-weight graceful brush-calligraphic Chinese lettering, crisp dramatic tapering stroke ends, beautiful balanced silhouettes, readable open counters, ivory/very pale turquoise faces with slender deep indigo outline and a second subtle pale-gold rim. A delicate curved constellation arc behind the lower part of characters with three small gold stars, restrained little cyan pigment flecks, tiny sparkling accents. Magical, poetic, airy, premium 2D illustration, sophisticated ornament, no 3D extrusion, no thick candy-bubble typography, no oversize block letters, no large glowing haze. Subtle colors, no rainbow-per-letter. Wide landscape approx 3:1, tightly framed around lettering and close ornaments with small transparent margins. NO background, mockup, scene, panel, English, tagline, option label or other text. Genuine transparent alpha PNG. It will overlay a bright pastel watercolor creature game cover, so preserve the dark outline for phone-scale clarity.",
+        "selected_variant": "C"
+      },
+      {
+        "file": "button_start.png",
+        "transparent_background": true,
+        "prompt": "Generate one finished standalone UI button graphic for a premium 2D Japanese hand-painted fantasy creature game. A very wide horizontal softly rounded hand-painted plaque, width to height approx 4.6:1, entire graphic centered and tightly framed with only 3% transparent padding. Main action palette luminous honey-gold/peach gradient with warm cream central highlight, thin ivory inset line, refined dark-teal edge and small deep-teal offset shadow. Organic gently imperfect brush contour, subtle watercolor paper grain, elegant and readable not busy. At far left a small cream four-point paint-star emblem inset into the plaque; a tiny coral paint fleck at far right. Keep middle 70% completely clear and relatively light for dark Chinese label added later in the game. Premium charming anime game UI matching mint/coral/cream floating island key art. One single button only. No text, letters, numbers, caption, sample page, alternative states or mockup. Genuine transparent alpha outside silhouette; no rectangular background or checkerboard. Asset should use a wide landscape canvas and fill it."
+      },
+      {
+        "file": "button_codex.png",
+        "transparent_background": true,
+        "prompt": "Generate one finished standalone UI button graphic for a premium 2D Japanese hand-painted fantasy creature game. A very wide horizontal softly rounded hand-painted plaque, width to height approx 4.6:1, entire graphic centered and tightly framed with only 3% transparent padding. Secondary action palette luminous mint/aqua with warm cream central highlight, thin ivory inset line, refined dark-teal edge and small deep-teal offset shadow. Organic gently imperfect brush contour, subtle watercolor paper grain, elegant and readable not busy. At far left a small cream open illustrated field-guide book emblem inset into the plaque; a tiny honey-gold paint fleck at far right. Keep middle 70% completely clear and relatively light for dark Chinese label added later in the game. Premium charming anime game UI matching mint/coral/cream floating island key art. One single button only. No text, letters, numbers, caption, sample page, alternative states or mockup. Genuine transparent alpha outside silhouette; no rectangular background or checkerboard. Asset should use a wide landscape canvas and fill it."
+      },
+      {
+        "file": "button_settings.png",
+        "transparent_background": true,
+        "prompt": "Generate one finished standalone UI button graphic for a premium 2D Japanese hand-painted fantasy creature game. A very wide horizontal softly rounded hand-painted plaque, width to height approx 4.6:1, entire graphic centered and tightly framed with only 3% transparent padding. Secondary action palette soft sky-blue/periwinkle with warm cream central highlight, thin ivory inset line, refined dark-teal edge and small deep-teal offset shadow. Organic gently imperfect brush contour, subtle watercolor paper grain, elegant and readable not busy. At far left a small cream simple rounded six-tooth settings gear emblem inset into the plaque; a tiny mint paint fleck at far right. Keep middle 70% completely clear and relatively light for dark Chinese label added later in the game. Premium charming anime game UI matching mint/coral/cream floating island key art. One single button only. No text, letters, numbers, caption, sample page, alternative states or mockup. Genuine transparent alpha outside silhouette; no rectangular background or checkerboard. Asset should use a wide landscape canvas and fill it."
+      }
+    ]
+  },
+  "approved_concept_prompt": "Create ONE finished portrait 9:16 complete main-menu concept image for original Japanese 2D anime mobile game “彩绘星灵”. High-end anime key art, refined clean lines, atmospheric hand-painted backgrounds. ONLY visible text: exact title “彩绘星灵” near top and EXACTLY three menu labels “开始游戏”, “图鉴”, “设置” near bottom. No English subtitles, other text, extra controls, watermark, device frame or HUD. Elegant pale ivory/cyan brush-calligraphic Chinese title, slender dark-blue keyline and tiny star ornament, accurate four characters. Title at 7–20% height, central illustration 24–65%, three controls stacked at 73–92%. Buttons MUST be very simple FLAT clean rectangles, subtly cut corners, hairline outlines, modern medium-weight Chinese sans-serif labels, no large icons, no thick outlines, no raised effects, no gradients or watercolor paper inside buttons. Primary light fill and dark text; secondary transparent dark fill, thin light outline and light text. Quiet dark area behind controls. Premium restrained Japanese anime fantasy mobile UI, NOT childish bubbly or storybook sticker UI. No 3D. Four existing small animal companions may appear as subtle midground accents: coral flame-eared fox, coral bird, blue round-eared otter with waterdrop markings, golden jewel-forehead beetle. No human characters. This is a single full title-screen concept, not an asset sheet. C / indigo constellation gate: deep ink blue and ultramarine starry cosmos with delicate antique-gold accents. A spectacular slender luminous circular constellation gate/orbit surrounds a small emerald garden planet at center, tiny distant planets and fine stardust create expansive space. Planet has ivory tower, warm lights and subtle colorful painted magic. Fine gold orbital arcs are scenic elements, never busy HUD lines. Four tiny existing companions on lower midground floating ledge gaze up at the planet, modest scale. Strong vertical cinematic Japanese 2D anime composition, mysterious sophisticated celestial journey. Lower 30% quiet deep indigo. Muted ivory flat main button with thin gold edge, dark translucent indigo secondary buttons with hairline champagne borders. No raised or cartoon button surfaces."
+}

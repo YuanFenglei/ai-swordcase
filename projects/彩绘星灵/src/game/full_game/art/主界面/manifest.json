@@ -1,0 +1,106 @@
+{
+  "generated_on": "2026-11-13",
+  "generator": "built-in image_gen",
+  "selected_concept": "C / 星轨之门",
+  "current_cover": {
+    "file": "云丘放风筝.png",
+    "generated_on": "2026-11-19",
+    "generator": "built-in image_gen",
+    "references": ["修订版花树写生封面", "title.png"],
+    "prompt": "Use case illustration-story. Create a brand new complete full-bleed 9:16 portrait cover illustration for the same mobile game as Image 1. Image 1 supplies the identity of the hero and three starter spirits, the updated hair, visual medium, and current monochrome logo. Redesign all scene geometry, poses and point of view for this specific concept. Image 2 is the legacy reference for the actual title's original calligraphic stroke shapes and delicate orbit motif only.\nWhite-haired young painter boy from Image 1, same amber eyes, same short maple-pattern red cape, white rolled-sleeve top, brown cuffed shorts, red sneakers and sage green sketchbook. Match his hair exactly in design: predominantly snow-white/silver, the original distinct maple-red lock over his viewer-left forehead, a single slim yellow lock beside it in a different strand and one slim medium powder-blue lock near his viewer-right fringe. Make blue and yellow separate clear locks and keep white as the dominant color. Include all three cute actual starters from Image 1 with their base-stage phenotype: one vermilion fox cub with flame ears and fat curled tail, one sunny-yellow armored baby pangolin with layered back scales and amber forehead gem, and one blue otter cub with white muzzle and light-blue forehead teardrops. Match their distinctive eyes and animal anatomy without making them look like different creatures. Make the animals interact differently from one another, readable at actual phone size. Child and animals are part of the illustration, grounded in the environment. If a watercolor brush is visible, it is one wooden shaft with one blunt bare wood end and one small ferruled bristle tip ONLY. A brush held vertically over the book has the blunt wooden end up and its tip down towards the page.\nArt direction: premium traditional Japanese 2D watercolor storybook cartoon, soft graphite/ink lines, occasional dry brush on cold pressed paper, translucent color pooling, soft distant glazing, beautiful light daylight, fresh nuanced color that feels elegant and light with selective stronger red, yellow and blue accents on the cast, airy upper sky or light wash, contrast and texture quieter around the logo and lower fifth. Avoid gaudy saturation covering the whole canvas, dark mood, digital shine, 3D-rendered plastic or sticker outlines. No crowded background, graphic frame, borders, controls, panels, buttons, watermark or text besides the title.\nLogo: the only text “彩绘星灵” exactly, four Simplified Chinese characters in one line 彩 / 绘 / 星 / 灵. Use the same refined brush calligraphy, gently tapered sweeping strokes, thin orbital arc and tiny 4-point stars as Image 1, in a single muted dark slate-indigo watercolor ink. Match the size/strength to the illustration and reserve an open light space behind. All parts of the logo, stars and arc must be the same blue-gray indigo pigment (about #344c62), with natural slight density variation. No rainbow, gradient between hues, glow, outlines, decals, shadows or metallic colors. Position centered in the upper fifth to upper quarter with generous safe margins. Preserve open lower space that still belongs to the landscape. No buttons or other UI.\nArt direction C, “云丘放风筝”. A breezy and sunlit sloping sky meadow on the color planet with distant little islands of clouds and sweeping contours of green terraces dropping into a sea of ivory cloud. Warm yellow and pale lavender wildflowers rim the gentle slope. Unique wide profile composition: in the main tableau, the painter walks lightly and looks toward the three playful companions, one hand holding a small kite reel, the sage green sketchbook held securely under his other arm. A small diamond-shaped painted paper kite and its delicate ribbon trail float to the side, well away from the logo, with a traceable thin line connecting to the reel. The vermilion fox skips forward, the yellow pangolin watches with nose tipped up, the blue otter trundles after them through the bright plant tufts. The cape and grasses lean the same direction in the soft breeze. Use a clear curved hillside and powder-blue high cloud haze behind the dark-wordmark area with a warm pale overall feeling. A few soft drifting leaves help suggest motion, with clean breathing room. Painter and all three companions are large enough to recognize on a phone."
+  },
+  "images": [
+    {
+      "file": "button_codex.png",
+      "width": 2122,
+      "height": 741,
+      "mode": "RGBA",
+      "sha256": "f0d6c1a0e7a9963d3c2ea058a94f8fe2eaa04c67bcf0e53bc8266277c3733d6b",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "visible_bounds_alpha64": [
+        4,
+        104,
+        2114,
+        626
+      ],
+      "runtime_used": false
+    },
+    {
+      "file": "button_settings.png",
+      "width": 2167,
+      "height": 726,
+      "mode": "RGBA",
+      "sha256": "044d771d1b22e24d174e154d3568545c6f3d3cecc7579c62f215778c0f19a64c",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "visible_bounds_alpha64": [
+        10,
+        117,
+        2152,
+        576
+      ],
+      "runtime_used": false
+    },
+    {
+      "file": "button_start.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "7c8778b2f479bc1e5648fc649a0f2309bbdf2d7f5623e41b9334fea599529ab0",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "visible_bounds_alpha64": [
+        7,
+        109,
+        2164,
+        603
+      ],
+      "runtime_used": false
+    },
+    {
+      "file": "cover.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "sha256": "ec756792d12c2f9691fff5ec5f6edf9015b3845a6224971efe94f6fa5680765c",
+      "alpha_extrema": null,
+      "visible_bounds_alpha64": null,
+      "runtime_used": false
+    },
+    {
+      "file": "title.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "0c34c5158434c8a0452280bd72b2ae22e60db6f4882445436dab41ad9dbf324c",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "visible_bounds_alpha64": [
+        102,
+        64,
+        2077,
+        651
+      ],
+      "runtime_used": false
+    },
+    {
+      "file": "云丘放风筝.png",
+      "width": 941,
+      "height": 1672,
+      "mode": "RGB",
+      "sha256": "fb504eff1725295d3ff9bbd22542cc126377a99acc6e9bdc77f7c200e1acb42b",
+      "alpha_extrema": null,
+      "visible_bounds_alpha64": null,
+      "runtime_used": true
+    }
+  ]
+}

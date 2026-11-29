@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-11",
+  "source": "Original deterministic native Godot mesh authoring; generate_assets.gd",
+  "external_sources": [],
+  "generator": "Godot 4.7.2 ArrayMesh / ResourceSaver",
+  "license_note": "Project-authored procedural geometry; no third-party art imported",
+  "units": "metres",
+  "mesh_format": "Godot ArrayMesh tres",
+  "axis": "+Y",
+  "textures": [],
+  "colliders": "none; simulation owns contact geometry",
+  "lod": "Single low-poly mesh per role; visual instance count reduced at low effects",
+  "assets": [
+    {"file": "颜料弹体.tres", "triangles": 352, "pivot": "center"},
+    {"file": "爆裂核心.tres", "triangles": 624, "pivot": "center"},
+    {"file": "喷溅瓣.tres", "triangles": 352, "pivot": "stem"},
+    {"file": "液滴.tres", "triangles": 352, "pivot": "center"}
+  ],
+  "approval": {"geometry": "verified", "desktop_gpu": "verified", "human_art_review": "pending", "mobile": "not tested"}
+}

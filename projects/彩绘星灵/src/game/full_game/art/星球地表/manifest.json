@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-16",
+  "status": "candidate_integrated_pending_user_review",
+  "generator": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Asset type: production albedo-only full planet surface texture for a cute 2.5D Godot game. Generate ONE flat rectangular 2:1 equirectangular world texture, ideally 4096x2048 pixels, NOT a picture of a planet or a perspective landscape. Full-bleed flat overhead orthographic ground art. World sphere diameter is 100 metres, circumference 314.159 metres. This entire image width wraps around those 314 metres, image height covers pole-to-pole 157.08 metres. At 4096 width density is 13.04 pixels per metre at equator. Hero height 1.8m; existing 3D trees height 2.8m and crown width 1.64m (21 pixels at equator); do NOT draw the trees themselves in this ground-only texture. Keep all small vegetation and ground details appropriately tiny relative to the full world.\nTheme: spring meadow and shallow winding streams, soft paper cutout / hand painted storybook cartoon compatible with sticker animals and small rounded houses. Pale sage and light yellow-green grassy meadows cover roughly 85-90 percent. Broad subtle organic variations over 8-20 metre patches, fine restrained paper grain. A sparse connected network of beautiful narrow winding pale turquoise shallow creeks, REAL intended width only 1.5 to 2.5 metres (20-33 pixels at equator), tiny beige irregular banks 0.3-0.6m wide. A few small 5-8m shallow ponds; NO seas, no giant lakes or continents. Small sparse warm beige dirt footpaths only 1.2-1.8m wide (16-23px), some flat stepping stones 0.3-0.5m wide. Quiet flower clusters and grass tufts 0.15-0.35m each, sparse and low contrast, tiny pebble speckles. Leave ample open grass for combat and randomly placed buildings.\nLayout: distributed over the ENTIRE rectangular world, not a centered island or framed composition. There should be a creek bend approximately around x=23% y=49%, and a quiet grassy open clearing centered at x=25% y=50% at least 12 metres across, useful as the spawn area. Do not make a dominant broad river. Details must be SMALL because this is a whole 100-metre planet, not a close-up terrain tile. Horizontal edges should match seamlessly, top and bottom 6% should gradually simplify to quiet continuous grass to avoid polar pinching. Keep equal equirectangular angular spacing; no graticule grid.\nAlbedo flat soft colours only: no baked directional lighting, no shadows from absent objects, no shiny water specular. Do not draw trees, tree crowns, houses, fences, buildings, mountains, characters, borders, sky, stars, text, labels, interface, diagrams, scale bars, legend or watermarks. Opaque RGB background. A finished ground texture, not a concept sheet.",
+  "files": [
+    {
+      "path": "春季草原溪流.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGB",
+      "use": "source and decoration classification",
+      "processing": "Copied original bytes; no upscaling or pixel editing",
+      "sha256": "8dd7829d271da6a6b43dba8def8f125c5806369029e0b1a888af966db9c2141c",
+      "bytes": 2550049
+    },
+    {
+      "path": "春季草原溪流-4096.png",
+      "date": "2026-11-19",
+      "width": 4096,
+      "height": 2048,
+      "mode": "RGB",
+      "use": "spherical_ground_albedo",
+      "derived_from": "春季草原溪流.png",
+      "processing": "Original equirectangular layout with new mask-guided grass, water and path strokes, multi-scale paper grain and minor edge sharpening; lossless Godot import with mipmaps",
+      "equatorial_pixels_per_m": 13.037972938088066,
+      "sha256": "f90793c8dbccc8a7041e0ff59ce6eb0fb4771a1e7e671c773c3e2def9535ce93",
+      "bytes": 11305730
+    },
+    {
+      "path": "春季草原溪流-8192.png",
+      "date": "2026-11-19",
+      "width": 8192,
+      "height": 4096,
+      "mode": "RGB",
+      "use": "spherical_ground_albedo_on_bptc_desktop",
+      "derived_from": "春季草原溪流-4096.png",
+      "processing": "Longitude-wrapped resampling followed by new masked grass, water and soil strokes, two scales of paper fibre and restrained edge sharpening; BPTC BC7 import with mipmaps",
+      "detail_seed": 26111908,
+      "marks": {"grass": 17087, "water": 418, "path": 515},
+      "equatorial_pixels_per_m": 26.07594587617613,
+      "sha256": "394e4d59c83db76ae5d01caee5ad4d97244b134aa264b77a4431afce49c6a0e3",
+      "bytes": 42981617
+    }
+  ],
+  "world": {
+    "radius_m": 50,
+    "hero_height_m": 1.8,
+    "tree_height_m": 2.8,
+    "tree_crown_width_m": 1.640434,
+    "house_height_m": 3,
+    "creek_width_target_m": [
+      1.5,
+      2.5
+    ],
+    "footpath_width_target_m": [
+      1.2,
+      1.8
+    ],
+    "equatorial_pixels_per_m": 5.646817380900447,
+    "memory_rgba8_with_mipmaps_mib": 8.003428141276041
+  },
+  "rights": {
+    "source": "Generated in this conversation using built-in image_gen; no downloaded reference images",
+    "release_clearance": "Not assessed in this candidate preview"
+  },
+  "limitations": [
+    "Generated marks are not exact metric geometry",
+    "Near-ground source detail is soft and some grass/flowers are oversized",
+    "Flat visual creeks have no water physics or collision",
+    "Random buildings do not avoid texture creeks",
+    "One shared candidate across current planet themes"
+  ]
+}

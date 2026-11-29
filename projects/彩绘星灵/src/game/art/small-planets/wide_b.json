@@ -1,0 +1,26 @@
+{
+  "actors": {
+    "enemy_height_m": 1.6,
+    "hero_height_m": 1.8
+  },
+  "camera": {
+    "distance_m": 12.0,
+    "focus_height_m": 1.8,
+    "follow_speed": 12.0,
+    "fov_degrees": 50.0,
+    "pitch_degrees": 20.0
+  },
+  "environment": "original",
+  "expected_radius_m": 50.0,
+  "hide_top_ui": true,
+  "id": "wide_b",
+  "scene": "res://art/small-planets/scale_b.tscn",
+  "speed_mps": 5.24,
+  "title": "B · 均衡比例 · 开阔镜头",
+  "wide_camera": {
+    "horizontal_fov_degrees": 44.0,
+    "pitch_degrees": 64.0,
+    "distance_m": 16.0,
+    "hero_screen_y": 0.65
+  }
+}

@@ -1,0 +1,20 @@
+{
+	"captures": [
+		"res://full_game/art/颜料攻击/正式场景_bucket.png",
+		"res://full_game/art/颜料攻击/正式场景_horizontal.png",
+		"res://full_game/art/颜料攻击/正式场景_ring.png",
+		"res://full_game/art/颜料攻击/正式场景_circle.png",
+		"res://full_game/art/颜料攻击/正式场景_triple.png",
+		"res://full_game/art/颜料攻击/正式场景_vertical.png",
+		"res://full_game/art/颜料攻击/扇面_起泼.png",
+		"res://full_game/art/颜料攻击/扇面_飞溅.png",
+		"res://full_game/art/颜料攻击/扇面_留色.png",
+		"res://full_game/art/颜料攻击/圆形_飞行.png",
+		"res://full_game/art/颜料攻击/窄屏_主动_低特效.png"
+	],
+	"checks": 455,
+	"display": "Windows",
+	"failures": [],
+	"passed": true,
+	"scope": "Formal scene fixtures, real paint/damage/save clocks. Human and mobile acceptance not performed."
+}

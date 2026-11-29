@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "pools": {
+    "bucket": [
+      "R1C5",
+      "R2C4",
+      "R2C5"
+    ],
+    "horizontal": [
+      "R3C1",
+      "R1C1",
+      "R4C1",
+      "R2C2"
+    ],
+    "ring": [
+      "R5C1",
+      "R5C2",
+      "R5C4"
+    ],
+    "circle": [
+      "R1C4",
+      "R5C3"
+    ],
+    "triple": [
+      "R1C4",
+      "R5C3"
+    ],
+    "vertical": [
+      "jet"
+    ]
+  },
+  "assets": {
+    "R1C5": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.705,
+        0.175
+      ],
+      "rotation_degrees": 135,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R1C5_尖头飞溅.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.03181980515339466,
+        -0.20859650045003159,
+        0.6421413456650333,
+        0.15048116187126218
+      ],
+      "sha256": "60a5d50a287c34af3f69d5807ae9198ac4217fc7b38872305b6fadf568d5f872",
+      "source_sha256": "608d6ff7d067ad53d38fc05d08bb62512b02db44758dd5d10730946d57d1a576",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "21a4c476791eee40519df581f2963b38b8296e8f2bd0177693694b5d4817dc80",
+        "59d346811a6cb48d714abf0047f6130dc59c01c23a4311a3dcf5cdabf725de75",
+        "5e21b5a793867a0d5190315fcc27d0ef62fc056d6299e40435ddd72b14ffab92",
+        "19d8fee58f403a23b6dd1b2b814e77df3655553d56937f07b700b5ef9ec0c963",
+        "b44cb3c3705a28bdcc4bc663dec803413c0a8a783d5a1efc0206c239a70dbb58",
+        "6fb6e5f115401e9dc572028d42eebb6ef545c8e9444020422e467fcf685a3e35",
+        "fdf4a3751b28777831e9ea9278af5709f326e6277feab5e4b24ea049b163dc6f",
+        "bf8af1c86f0f51b217ca30d78562130a7de54a72ea1d3be5b9ef7fa8d8159f67",
+        "43d9f0089167a76ae1ce484cbe3c65034a1b8f0fe52ed853fb951f2aea0a32ff",
+        "29b6621ddecdc8739c23e772363e8b1ed6f2c58e228adad99a834897ee40c90d",
+        "710073ab67bcbb0ec893d568d20a7a068ce57e7d778eb8c8e4dcccd37e2f1b71"
+      ]
+    },
+    "R2C4": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.85
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R2C4_锯齿弧冠.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.015624999999999998,
+        -0.3984375,
+        0.44531249999999994,
+        0.375
+      ],
+      "sha256": "d5898353f4626d28e70bac7d55641a9342b2432dd1ca0d44c69dd3b03eeed74a",
+      "source_sha256": "c769c378b685a043e73b3a2208f5540d4ea55111e298c8873550bac9f9b0cb1c",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "68fc19a011a68606ec8703988722311202629efdd280f431b28d972802c1d37a",
+        "b2746dafc6095c49a894c87dedd7f069592f2f06bbd4aa8d9abaa6a89707cc9f",
+        "0c200f888b23a09ff1e4df85a90e7e614ad743ff4cfaaccd83453e91afd02fac",
+        "b94746fb3c97106767bca9d26d104f9cac3f1b4461a8666a47a043dd7bed9d3c",
+        "c0df7b5c26ae77bf82b2f2343183c3c153d2152de776ac79ac252a8e5d19d4d9",
+        "d232ea27669b7caa3f15064859317ada53111f8026e98b510a7353aa942363dd",
+        "e03adf6c03eb85f47cecd9c2088c70f020c160fc82bc9c3aeb1af8fbe51d6c28",
+        "a34c2011ef890cfda0a980b8ff73a7fe42bd7f24e61a167370cd252a49058124",
+        "d31e51e1587d7ec29eee06f70bb359efa12b81bc05e84b017b9fc27134f233fd",
+        "c92e36175f3b8a512b0a4acea0872f5bda32f4e96ddb06c01fb469b3274bb89b",
+        "60d9bf323952383d4328adcea29dfa939d81b7fe258babf0c2f6b4c4abca1d20"
+      ]
+    },
+    "R2C5": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.85
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R2C5_展开液冠.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.03906250000000002,
+        -0.46875,
+        0.44531249999999994,
+        0.4296875
+      ],
+      "sha256": "fc4ee6324ae081dbcab1e5abd8488c59cf848e7772d896e4404930c17d5f74a3",
+      "source_sha256": "f757a8d49318210896f8184b0101be8f13e348cb0d4f5569a3e2b602a19e7938",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "08332117bf1be132374130cd43bdbafbeba5a28b39411cb867a3691b3e77a8f2",
+        "cc5e922ae115bed3df3e116279e84c3617bc3712b74ddae615c841de7571ba3a",
+        "df380f93ddf2e6fdeb3962b9ac77667bc912f20f48b385f235fcba0d94ee7c84",
+        "cd37ea079e4fb59ec52a385e9bd292e4919672a1cce17053a710e92fc12e5662",
+        "c0eba92b01f8a4398ea3f25fc5c50cac29bf038d78fec9874616598845a3e0c4",
+        "043543f8c120a5756b54683cfe88b2079923d2cd2f1e74f1875b3b84cff78de0",
+        "b6ef941b63b2d4cca7808e188e8a1385261c4bef12a22f410b7593bf58055eab",
+        "c7b94c2e93aea3876b7e1262fa8bf6aaa736fb56c4462637dc0b3c29d5a94ab8",
+        "8c935f51806a5e1c458c3ffb1c3b9c39abe3a10bea00fb0029bd104f4a9a2d82",
+        "2e0b3b0376498dc4ede1e501ad876a82cb398a7f3315aa1cbf6c205618ffd9c4",
+        "2e0b3b0376498dc4ede1e501ad876a82cb398a7f3315aa1cbf6c205618ffd9c4"
+      ]
+    },
+    "R3C1": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R3C1_宽弧甩带.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.21874999999999997,
+        -0.453125,
+        0.21875,
+        0.453125
+      ],
+      "sha256": "fe8eaf91280f0fdd502505b9f92a7ca89cbcbf66388bd219db83865e37da7654",
+      "source_sha256": "29d508e1a9a9e93f3de51152f49d2858373139bafb011b7745da6f8cc5a53ab9",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "56dec04890a22b7ef990fec189aaf0834f6dae255e42bb3679ead134c3ec0ef3",
+        "ce42a64d6c259e709dfbc734a86cd28be334810e6f1611befb0b1a2279e97142",
+        "59b90474e14a74c1e2c4f93338dad9c35875b03f1e9161ca2c3dda8a2fd9b24c",
+        "5238b83cc63293cebf0a3801737a9ba0745d3b3e294a5973e9f53f2844293138",
+        "c4a4b6b713fa828d188408476c5591d4422de8b30584ae023ecf0fef95827238",
+        "09a5109d6bffd6583ac0374b3aea6813b71d1c7dc4a8b8b94866dd0ffe90f6fd",
+        "ddec8d751cadc811961aa60c966775818e3fcb6cc8db6e304e639e6069aca7b6",
+        "8128fa61d24e6ad11a9dea0df48c50566382db18f64df072368fc8db4a1fae1b",
+        "ff07d84a7db1aee260a5ba6c741de2bd9d8adcad1ace2863f629c3b0be94b8b8",
+        "750e7d83cef37e49ceba9485f391eb5da476cc0bbe751c33aa043329400c3581",
+        "d48bbfc79762ceb173f8c743f943e11afbeb05eabb8014a1f36a94a6c71ad0cd"
+      ]
+    },
+    "R1C1": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R1C1_长尾斜甩.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.15625000000000003,
+        -0.4296875,
+        0.13281250000000003,
+        0.4296875
+      ],
+      "sha256": "4f0915b440bcef009e70d0f07cc5891d37b9c70b6e68c008b151c97c32c2e551",
+      "source_sha256": "e395e408244d05707032652fa7f94ad461a21792d2820349057a778e62637005",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "a65e8880a94ab794ae09ba6cd06df202db7b258d1f83d2b7d2d70b21c3cb9275",
+        "572b0cb4f11e28020d048553b87996ad506c1898ac1a08badbda05a18d90c92c",
+        "d1b0ee76c76e8beebd6889872003ab7220848a74b3cf4a772738274a7a8f0d59",
+        "9f6293abbcd442c4903b8f9af89aafa6b5c829366ab2f52d5ef87ca9ac3644bf",
+        "6d6f530d970f69f84725291e6354a5cdb436d74c295f5c6593e9ab4caf5da996",
+        "2a7c6664e5eae0b31a9688d06b503a7bbd47c0de15d04b9ba304a0cd6d469478",
+        "7deb26bc4d2d620b3335b93e52af122536dfbb546a0cc94ea09ad03e368f7d9f",
+        "a235d015fc770bb745f609b35397c0c94f85f2ec09870263e9e3b79409ba6bea",
+        "8871a53305408cd26e0a44d77791cac4e19b1520847e2faea295b5c677535e08",
+        "69ee36a8435e64b825f5d3911bdb6dea8ec7b1a27aa1db9d9402f73553927bff",
+        "5ce205973cebace1f8e1a397060d5610be267cd98f5f98228d55f547e33f44ff"
+      ]
+    },
+    "R4C1": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R4C1_弯尾泼墨.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.24218749999999994,
+        -0.34375,
+        0.25,
+        0.359375
+      ],
+      "sha256": "348ec3e62c8b0ecf0646382ca8529571abc333832a29cbfc7129fe757a8e6ea4",
+      "source_sha256": "d05a67b84f0e2a4117363c3ebcd9e7b6acf1650b25eaa0f6157a5a4d653a885b",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "d7253c3b58449a822ceb38d240645eb285b71e3c311563753280f1655e0792c5",
+        "28985750765acfbc9f8e775595c5610b63de682d027fab285aa8fd2b5d66cd30",
+        "2d78a79b5b09af29d8473c1d7455b60aeefb8a752d5b8f9a663bd6e4b692d5fd",
+        "4deae75b58244696706f0689cc158f8729a68a8a5a97c07641c9332bcc5e8fe4",
+        "ca7bf32362371937c169ad97e9f5eff5c3ef41154005ff14292d112f540a06dd",
+        "afc1f39b7fadf5a1b22e05cc60713d80733a59fc8d6d4767e88d6e5be2939664",
+        "ba198ad9bf60287a1b11560701eb0a87aeac76ccdda681e51fbf3a6669cbab30",
+        "9b001f462d8cc5e522b2affe8bdff01ffa3d94dcbdafda435b6fcacd34510f17",
+        "afc1f39b7fadf5a1b22e05cc60713d80733a59fc8d6d4767e88d6e5be2939664",
+        "90047fd0a478f3bf8b8bd227213477f789cedaabb02f64c21be1eeb1c4c44f3e",
+        "f283f297e524e3aa089429a13243d32948558efe1a810fe2d70fa300aa3c292c"
+      ]
+    },
+    "R2C2": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": -90,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R2C2_交叉甩线.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.2421875,
+        -0.453125,
+        0.23437500000000003,
+        0.453125
+      ],
+      "sha256": "0fc3f9b5cc58efc3d7cddd23908756c42c03afce85980fbb2d5b933cfb9d2415",
+      "source_sha256": "d7bea7a0bb6aa9b683e578d74797ca999d1160eacc285d7b095b6efc3a746523",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "971f3ef651b67e04cb9e3a29f15c118b2e75820118dcf710d6893f65bb99fa52",
+        "712604c72c44f226457aca2b96a2bae2e1cd99fc3e9956161ab3846395550b0b",
+        "69cd3565dc7417a6de6bb2ec2237a08acfd1a57f65d59266f7837720f8228c8f",
+        "14dcff9d99c1412dd370fde30ff533af8af6a391bba9cf0432b964c243380d48",
+        "f33c9e4f34afc4e9f3915e778bbae81f6bb9ded9a4a9ff9e85ea3d9db1bbdefa",
+        "78efc4b2e182589a3cea676ec801d53f703d3b277cb7028b4d4dce4312d01165",
+        "4eb812c3c768b5be662c5fdcf19518c13cffc3d082e1d69e5d6aebc2771296ca",
+        "39e5d7fccd2e65a809748835e551a503dcf38cbd9e62edcf267c902800ae8070",
+        "b6f92872ba402fec06a2969b8a5f6b237aacc367ab3fd2fd1f639a046b60b2ca",
+        "55d810db128ea2e9ac9a457b9d5e37b90bb4f802f19aa58490d466db441cf40f",
+        "fb1c430b5f6a2aedf261a967a1d31caee5737b73e7fe3252561bf5c1c7865dd4"
+      ]
+    },
+    "R5C1": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R5C1_细刺空环.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.2890625,
+        -0.265625,
+        0.3203125,
+        0.24218749999999997
+      ],
+      "sha256": "873174f7042afb2b1fbcad707d979c477713fa27c394c5e0af39c070e4e1c734",
+      "source_sha256": "4ac3f6bf3aecb0b83f5ae2c83756be5c20ab766f1125097e12664e744f7756ae",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "5fc3586971985b0ac82b34381cf06e4f08721bad1dae96ee9a5946d874635e52",
+        "03f850cc3570be11b68f7905afcd29cee3f60da69170e1debf9083786e600a59",
+        "ed899cc7790afcf1b9a964002e33036b4e8b7fd95fb6d9aa0578b623f299d126",
+        "288ea2d55f807fa4c42ab075228397691c452d3fb17a6f0a9609a6c9d30f3ba6",
+        "cd5d929fd262757fc4b22d9c104b4d97555de2bebc5bdd2ee2a463c71d621a78",
+        "fc189012319d20a01583cc05cbfc8377f702b812c36e42c4f33ddd8f999cb880",
+        "fc189012319d20a01583cc05cbfc8377f702b812c36e42c4f33ddd8f999cb880",
+        "fc189012319d20a01583cc05cbfc8377f702b812c36e42c4f33ddd8f999cb880",
+        "fc189012319d20a01583cc05cbfc8377f702b812c36e42c4f33ddd8f999cb880",
+        "66574f8500a15a9b45c9b6d388077ac0fe3599547727b388a93165b09babc625",
+        "3fcec6b5c199180236e256c06d63e9d8021fd26e4a5a0571721bc256111a9bc3"
+      ]
+    },
+    "R5C2": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R5C2_碎边空环.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.28125,
+        -0.25,
+        0.296875,
+        0.21875
+      ],
+      "sha256": "e3cbd410e674ae15ac8431a93c8e066b8a84321d360622e96a8f31ae4822885b",
+      "source_sha256": "4d8874ad7470a2d8c727991970fec3e8fdac55bea7d620199ef6c5a812417ce5",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "d020ef909ce01bb16ea05c78c486a11d74bf07a4d8246df723f26c18bb64b8cb",
+        "76f9d7fcfd8365039c66210dae850126cab94a864c7083c99207c7327fab6b30",
+        "7e2ab5989251486ef9347266b8c46e9483e5aa3b7b809f7a0e9356a57cd98654",
+        "86ef081d4fd9cc0046d566afe27a49b486a1d0237b859a31451f7af5e237e612",
+        "903031b2ce3e8b7b7f51a835d816767de5c70ccd3e08725c2fb8e22460953b70",
+        "e4a0dfc27e59775eba37f07325273ad2e6057e2fabc6471d15d6208703b5b4ab",
+        "a3c7fd0d0ccd2b3214ab5d9aadee9170a0713cf085eb47480d95d1c7fef5c75c",
+        "19c1f109318ea8088f24d3ba7e2ad9162e4d0008a8822b564f4d16dc26b68874",
+        "39cf4fa4aeff5b923933b965e27d5bc798a399ea727bfd0d48fed444865a7c62",
+        "39cf4fa4aeff5b923933b965e27d5bc798a399ea727bfd0d48fed444865a7c62",
+        "39cf4fa4aeff5b923933b965e27d5bc798a399ea727bfd0d48fed444865a7c62"
+      ]
+    },
+    "R5C4": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R5C4_裂瓣空环.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.296875,
+        -0.2578125,
+        0.28125,
+        0.21875
+      ],
+      "sha256": "9829f830263ebe78211db75620df4ae6dd71c19c4e03a8b8db5247d000192623",
+      "source_sha256": "0a05715c67ab10647ff799c25c1cc6ff3361414b0c504ae08a07aef483041953",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "e848fcd1454504e880cf2e1f697c21f64fedbdac2fa53f5d02bb40edf5511501",
+        "0f7c32196c1a70aa8f8cd454007e124494aab892560ea6415ba4193dfd209898",
+        "29c56a553c8c04d88a45e0c17c9e3b709f6c65ad89a18ed888382e444fd78d12",
+        "a49ab0e97edfa72b2ca4322b97d93e2f142c650ff15e2f90552e43b5fc6361e2",
+        "6d1c9ba3518d65a57bdb2f610c7ffd7c0932e5f68b338aca450373ce085d2a0a",
+        "77cb2e26e0caf3d1ae1649ca82d09647dc0a8939b270d6c2bb8367ef8b523738",
+        "1030ade9e4c314ea0dd2e38f00c819a8dee6bf3ad59a5917a6219b7fe92ca564",
+        "65a97b7880ac6d8b66191520ab0a612f55ac42a6ca0f4b34ef714652c8542c0f",
+        "3f14aa91e318deb8bfdd84254677f54a668578c544b80ce48c6100a0a7b37fea",
+        "3f14aa91e318deb8bfdd84254677f54a668578c544b80ce48c6100a0a7b37fea",
+        "3f14aa91e318deb8bfdd84254677f54a668578c544b80ce48c6100a0a7b37fea"
+      ]
+    },
+    "R1C4": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R1C4_多团爆裂.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.3125,
+        -0.203125,
+        0.28125,
+        0.22656250000000003
+      ],
+      "sha256": "05283e2c8002a674274c419d4982bfe9529c0603381123f211ece69153a4020d",
+      "source_sha256": "b4ee8a7bce5a01d690f0305b7bf6121a95cb240f266b3cc3ea23da1e47bd9903",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "cd5174987a5c8a3bc455c48132920177673d2fd07f940b76bf05673bf7ba7dab",
+        "22530f48d19dcb9a998ca2e2147e28f2cd09c98bd295ea401f9907f2ff47f55d",
+        "7202eef8b45eab49f7301347fd4b1eaabba00434a881480eec16ac73c655d202",
+        "0d698a8c4290d851bd0edb79aa6d83793101831e1b7fd1eb0331d668d0df1b32",
+        "0875cbaec7c91b1327ca0f362a5a4937bb147bf31569e600a9ddaed61642cc0c",
+        "4f045c353e16b9ec700fbfc7581b0431be39b36d693f28f908f1c9d141216e5d",
+        "45b4aa2d2d5615908540e1aab4171bd4d4c2b065faae2b51d091eddbe5f8e498",
+        "e593d1e9c715fbc0b595b803b4562895d6d078f82736f344e47911ac8960c64c",
+        "f5b66c7bf1da52c3c4e60fdc4d7e0c1427b9725034994ebda6e86e3266dd80e0",
+        "3cc55b3ede8e8612fa4448187b6e90a98c3784a43d11cddd975a7c784ad5787a",
+        "90e79ce60bd701f7d6a13a7d088839f9f84e04cd6709f10d9a93b4a786743aaa"
+      ]
+    },
+    "R5C3": {
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "fps": 30,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 11,
+      "atlas": "res://full_game/art/颜料攻击/R5C3_偏心卷溅.png",
+      "frame_size": [
+        256,
+        160
+      ],
+      "bounds": [
+        -0.296875,
+        -0.2578125,
+        0.2890625,
+        0.2109375
+      ],
+      "sha256": "a0676b695fa05cd7379fac0821972a559d578f4e0070baa1d50025d49ad51e27",
+      "source_sha256": "4df2d9a5663e6881f247204a69aed620418e94a2ad2c57a0712bd2199b8c6001",
+      "source_frame_rgba_sha256": [
+        "297abd287a57fd8deca2acb5358ed90d69dcf3c22977771e7564a82e9f709526",
+        "15302a1bba3df5c121dcc872722505e731e524fb16dda4f47064d4369869c85d",
+        "57e9e542cf15e19e323430cc9ee6a579af22046564df5b71c49563fe9d85ce83",
+        "365fcc60a7fbbe5347a8874bb451efb74469b5019177791873f9766d577034ec",
+        "1ae1bfdd9f53b3613ec646b28ac8b4131915b676c8ea636a09e4cdf88f97ec85",
+        "05ba7628ce5263536230ba35e35ac25ab5a9273543c8317d18af5b3e67c4d502",
+        "05ba7628ce5263536230ba35e35ac25ab5a9273543c8317d18af5b3e67c4d502",
+        "05ba7628ce5263536230ba35e35ac25ab5a9273543c8317d18af5b3e67c4d502",
+        "05ba7628ce5263536230ba35e35ac25ab5a9273543c8317d18af5b3e67c4d502",
+        "d353a4276ee8506d14941e3096057e081e55c4d5b96987f42e9780ea82594e29",
+        "b5f411e85a250d773049fbae0c019ac61c737e5ab189020ed452be15bffba9a9",
+        "61138bfe23cc4f2e9a07b61ccf75625b3839c2e2d9a002248ac046b722ccebbb"
+      ]
+    },
+    "jet": {
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "fps": 30,
+      "anchor": [
+        0.0,
+        0.5
+      ],
+      "rotation_degrees": 0,
+      "end_frame": 4,
+      "atlas": "res://full_game/art/paint-jet.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "bounds": [
+        0.078125,
+        -0.0625,
+        0.9140625,
+        0.0546875
+      ],
+      "sha256": "553cae918097a423c92a8eba798a1c614ff1a2a0b2be6f3d437a08380d9e2624",
+      "source_sha256": "553cae918097a423c92a8eba798a1c614ff1a2a0b2be6f3d437a08380d9e2624",
+      "source_frame_rgba_sha256": []
+    }
+  },
+  "provenance": "第三方视频像素派生，不标作原创AI资产，源模板许可未核实。",
+  "source_url": "https://www.bilibili.com/video/BV1BQ4y1s7bj/",
+  "note": "Local formal integration authorized 2026-11-15; only used frames repacked without pixel changes."
+}

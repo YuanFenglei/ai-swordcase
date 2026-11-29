@@ -1,0 +1,135 @@
+{
+  "source": "Project-authored editable 2D polygons; no third-party images or image-generation model",
+  "task_base": "1bbc7967db6a27b5459df6dc6bfd124273353d5b",
+  "design_sources": [
+    "docs/design/战斗/三大星球首领.md",
+    "docs/design/彩绘星灵_游戏设计方案_v0.1.md#11",
+    "docs/art/场景对象二维帧表现.md",
+    "docs/art/Boss范围预警动画资产.md"
+  ],
+  "cell": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "directions": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "frames_per_action_direction": 4,
+  "palette": {
+    "ink": "#30323e",
+    "dark": "#505564",
+    "shadow": "#707583",
+    "body": "#989ca8",
+    "light": "#b7bac4",
+    "edge": "#d2d4dc"
+  },
+  "scale": "existing 80px per 1.6m; Boss multiplier 1.65 unchanged; devourer deliberately low and broad",
+  "timing": "windup/attack/recover normalized to authoritative game event; preview speed is not combat timing",
+  "collision": "none; no ground range or projectile flight baked in",
+  "bosses": {
+    "devourer": {
+      "name": "吞色巨构",
+      "theme": "草原溪流",
+      "primary": "断色碾冲",
+      "secondary": "灰印重压",
+      "combo": "连环抹痕: primary -> recover -> stamp windup/attack/recover"
+    },
+    "crown": {
+      "name": "枯冠抹影",
+      "theme": "秋季林地",
+      "primary": "扇面刮除",
+      "secondary": "灰块落印",
+      "combo": "错层抹除: primary -> recover -> fall windup/attack/recover"
+    },
+    "erosion": {
+      "name": "空环蚀核",
+      "theme": "雨林湖泊",
+      "primary": "灰团落印",
+      "secondary": "缺口灰潮",
+      "combo": "空环回响: primary -> recover -> tide windup/attack/recover"
+    }
+  },
+  "license": "Project-internal original vector assets; no new public license declaration",
+  "status": "formal-game integrated; human art acceptance pending",
+  "source_directory": "_local/worktrees/boss-anim/assets/sprites/chaos-frames",
+  "source_manifest_sha256": "18d4e300de9daf3b91e2ecf82873ce2379d653350630bb2554c14c29381dac27",
+  "runtime": "Six SVG atlases selected by authoritative action and hazard kind; no runtime worktree dependency",
+  "atlases": [
+    {
+      "file": "devourer.svg",
+      "rows": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "recover",
+        "death"
+      ],
+      "skill": "primary",
+      "sha256": "8133f3c2243da38deafb420827263939a2f85c3e20c0d4868d97d38154229fd0"
+    },
+    {
+      "file": "devourer_stamp.svg",
+      "rows": [
+        "windup",
+        "attack",
+        "recover"
+      ],
+      "skill": "stamp",
+      "sha256": "c38d844db8e97bf608099eee5b04f0c6faddcf29a0f5cdfe336ace5140da27fb"
+    },
+    {
+      "file": "crown.svg",
+      "rows": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "recover",
+        "death"
+      ],
+      "skill": "primary",
+      "sha256": "b658ecd51e5675b489c5bc31435ad1c62eef83a773e78bb9f45c6e6aee7ad794"
+    },
+    {
+      "file": "crown_fall.svg",
+      "rows": [
+        "windup",
+        "attack",
+        "recover"
+      ],
+      "skill": "fall",
+      "sha256": "57edf75ced90b1c61ba3472683dd503b47e2d0bb075c207a96dad84680776118"
+    },
+    {
+      "file": "erosion.svg",
+      "rows": [
+        "idle",
+        "walk",
+        "windup",
+        "attack",
+        "recover",
+        "death"
+      ],
+      "skill": "primary",
+      "sha256": "ea4cb70cbc91d63f72d944c27e948b4bf68df8debebf53af0c03a5253c91828a"
+    },
+    {
+      "file": "erosion_tide.svg",
+      "rows": [
+        "windup",
+        "attack",
+        "recover"
+      ],
+      "skill": "tide",
+      "sha256": "ecf199c3c5fa93f2e8c59c0e7395b0a7920ee0ff469a7a75286f3d61a66211e7"
+    }
+  ]
+}

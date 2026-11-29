@@ -1,0 +1,35 @@
+{
+	"failures": [],
+	"geometry": [
+		{
+			"asset": "颜料弹体",
+			"bounds_m": "(0.340691, 0.42, 0.34)",
+			"closed_edges": 528,
+			"triangles": 352,
+			"volume_m3": 0.0243591127849261
+		},
+		{
+			"asset": "爆裂核心",
+			"bounds_m": "(2.198616, 2.050655, 2.322137)",
+			"closed_edges": 936,
+			"triangles": 624,
+			"volume_m3": 4.13920582877472
+		},
+		{
+			"asset": "喷溅瓣",
+			"bounds_m": "(0.389365, 1.0, 0.287364)",
+			"closed_edges": 528,
+			"triangles": 352,
+			"volume_m3": 0.047159125681901
+		},
+		{
+			"asset": "液滴",
+			"bounds_m": "(0.136945, 0.24, 0.136945)",
+			"closed_edges": 528,
+			"triangles": 352,
+			"volume_m3": 0.00208244667722586
+		}
+	],
+	"gpu": true,
+	"mobile": "not tested"
+}

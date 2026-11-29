@@ -1,0 +1,42 @@
+{
+  "source": "Project-authored vector silhouettes, derived from existing enemy_visual.gd candidate shapes; no third-party art",
+  "status": "prototype; human art approval pending",
+  "cell": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    116
+  ],
+  "columns": 16,
+  "rows": 6,
+  "directions": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "actions": [
+    "idle",
+    "walk",
+    "windup",
+    "attack",
+    "recover",
+    "death"
+  ],
+  "frames_per_action_direction": 4,
+  "body_height_pixels": 80,
+  "collision": "none; existing simulation geometry remains authoritative",
+  "files": [
+    "scraper.svg",
+    "charger.svg",
+    "hollow.svg",
+    "shell.svg",
+    "crusher.svg",
+    "nest.svg",
+    "devourer.svg",
+    "crown.svg",
+    "erosion.svg"
+  ]
+}

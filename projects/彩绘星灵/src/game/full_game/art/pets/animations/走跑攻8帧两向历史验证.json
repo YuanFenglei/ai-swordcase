@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-10",
+  "head": "1bbc7967db6a27b5459df6dc6bfd124273353d5b",
+  "forms": 16,
+  "actions": 3,
+  "directions": 2,
+  "framesPerActionDirection": 8,
+  "totalFrames": 768,
+  "originalRightFrames": 384,
+  "mirroredLeftFrames": 384,
+  "sheets": 32,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "cellSize": [
+    256,
+    256
+  ],
+  "nonemptyFrames": 768,
+  "exactMirroredFrames": 384,
+  "uniqueFramesPerAction": 8,
+  "noCellEdgeContact": true,
+  "transparentMargins": true,
+  "hashChecks": true,
+  "preservedPriorFiles": 162,
+  "priorFilesChanged": [],
+  "engineReports": [
+    "走跑攻8帧引擎验证无窗口.json",
+    "走跑攻8帧引擎验证GPU.json"
+  ],
+  "engineSequencesPerMode": 96,
+  "engineFramesPerMode": 768,
+  "environmentNotes": [
+    "Initial editor profile cache location was unwritable; isolated portable editor under _local fixed cache/settings writes.",
+    "Godot reports Failed to read the root certificate store in this sandbox; local import, resource loading and playback passed; no network or online capability tested."
+  ],
+  "notPerformed": [
+    "gameplay scene integration",
+    "phone device validation",
+    "human art acceptance"
+  ],
+  "manualArchitectureReview": "Assets, manifests, SpriteFrames and preview only. Existing gameplay, timing rules, save files and old atlas remain unchanged. New SpriteFrames FPS are preview defaults only.",
+  "passed": true,
+  "lint": {
+    "command": "python -B tools/lint.py",
+    "python": "3.12.10",
+    "base": "1bbc7967db6a27b5459df6dc6bfd124273353d5b",
+    "textFiles": 399,
+    "findings": 0,
+    "exitCode": 0,
+    "codeQuality": "SKIP: src/game absent"
+  },
+  "validationScriptSha256": "8c729e036707fb9b8fceb08a4a590609292949310813a555f9b5a4151bcb4f3f",
+  "metadataLineEndings": "Godot rewrote32 pre-existing pet .import files to LF; exact baseline CRLF bytes restored and hashes rechecked.65 other generated .import/.uid files reported by lint were normalized to CRLF without changing values."
+}

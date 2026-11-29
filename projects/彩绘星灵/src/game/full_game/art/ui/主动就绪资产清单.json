@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-11-11",
+  "style": "Cream paper, charcoal outline, gold ring and mint accents; existing sticker UI",
+  "assets": [
+    {
+      "file": "大招就绪光环.svg",
+      "sha256": "918054888476042bca643727bce51e0f085f517771f1258986d84a7d5aeb1059",
+      "size": [
+        128,
+        128
+      ],
+      "alpha": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "state": "active_available",
+      "source": "Project-authored editable SVG; no external artwork",
+      "filter": "linear",
+      "mipmaps": false,
+      "collision": "none",
+      "human_approval": "pending"
+    },
+    {
+      "file": "大招就绪星芒.svg",
+      "sha256": "e59f8055753d92104e3e31a49a4c8392727b1802c068d82dd6434bf21a937337",
+      "size": [
+        128,
+        128
+      ],
+      "alpha": true,
+      "pivot": [
+        64,
+        64
+      ],
+      "state": "active_available",
+      "source": "Project-authored editable SVG; no external artwork",
+      "filter": "linear",
+      "mipmaps": false,
+      "collision": "none",
+      "human_approval": "pending"
+    }
+  ],
+  "runtime": "full_game/active_portrait.gd",
+  "animation": "gentle opacity pulse and spark rotation; static when reduce_flash or low_fx",
+  "portrait_source": "Catalog.portrait_path per species and stage; runtime alpha-threshold crop; source PNG unchanged"
+}

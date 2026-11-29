@@ -1,0 +1,10 @@
+[gd_resource type="CylinderMesh" format=3]
+
+[resource]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.0
+radial_segments = 32
+rings = 5
+cap_top = false
+cap_bottom = false

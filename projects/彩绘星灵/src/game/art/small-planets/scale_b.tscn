@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/small-planets/scale_b_planet.glb" id="1_efun4"]
+[ext_resource type="PackedScene" path="res://art/small-planets/scale_b_house.glb" id="2_6kc4w"]
+[ext_resource type="PackedScene" path="res://art/small-planets/scale_b_tree.glb" id="3_h1qs0"]
+[ext_resource type="PackedScene" path="res://art/small-planets/scale_b_tower.glb" id="4_oglp4"]
+[ext_resource type="PackedScene" path="res://art/small-planets/scale_b_core.glb" id="5_jtnca"]
+[ext_resource type="ArrayMesh" path="res://art/small-planets/scale_b_paths.res" id="6_chsyx"]
+
+[node name="scale_b" type="Node3D" unique_id=471201381]
+metadata/radius_m = 50.0
+metadata/asset_scale_baked = true
+
+[node name="Planet" type="Node3D" parent="." unique_id=1661687548 instance=ExtResource("1_efun4")]
+
+[node name="House_-1" type="Node3D" parent="." unique_id=1071602241 instance=ExtResource("2_6kc4w")]
+transform = Transform3D(0.9980364, -0.06162616, -0.011206647, 0.06263683, 0.98193264, 0.17856334, 0, -0.17891467, 0.9838646, -3.0800753, 49.076992, -8.942155)
+metadata/asset = "scale_b_house"
+
+[node name="Tree_-1" type="Node3D" parent="." unique_id=467122055 instance=ExtResource("3_h1qs0")]
+transform = Transform3D(0.9983022, -0.057828434, -0.0069689443, 0.058246836, 0.9911311, 0.11944189, 0, -0.11964503, 0.9928167, -2.890265, 49.53673, -5.9798584)
+metadata/asset = "scale_b_tree"
+
+[node name="House_1" type="Node3D" parent="." unique_id=71868511 instance=ExtResource("2_6kc4w")]
+transform = Transform3D(0.9980364, 0.06162616, 0.011206647, -0.06263683, 0.98193264, 0.17856334, 0, -0.17891467, 0.9838646, 3.0800753, 49.076992, -8.942155)
+metadata/asset = "scale_b_house"
+
+[node name="Tree_1" type="Node3D" parent="." unique_id=2038014701 instance=ExtResource("3_h1qs0")]
+transform = Transform3D(0.9983022, 0.057828434, 0.0069689443, -0.058246836, 0.9911311, 0.11944189, 0, -0.11964503, 0.9928167, 2.890265, 49.53673, -5.9798584)
+metadata/asset = "scale_b_tree"
+
+[node name="Landmark" type="Node3D" parent="." unique_id=572277107 instance=ExtResource("4_oglp4")]
+transform = Transform3D(0.997197, -0.06770704, -0.03184295, 0.074821234, 0.90238094, 0.42439416, 0, -0.42558712, 0.9049174, -3.385352, 45.11905, -21.279356)
+metadata/asset = "scale_b_tower"
+
+[node name="Core" type="Node3D" parent="." unique_id=1162296335 instance=ExtResource("5_jtnca")]
+transform = Transform3D(0.99986696, 0.015846165, 0.0038776451, -0.01631371, 0.9712112, 0.23766081, 0, -0.23769245, 0.9713405, 0.80419284, 49.288967, -12.062892)
+metadata/asset = "scale_b_core"
+
+[node name="Paths" type="MeshInstance3D" parent="." unique_id=905536901]
+mesh = ExtResource("6_chsyx")

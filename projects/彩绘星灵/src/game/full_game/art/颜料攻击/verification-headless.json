@@ -1,0 +1,32 @@
+{
+	"autonomous_species": [
+		"fox",
+		"bird",
+		"squirrel",
+		"ray"
+	],
+	"captures": [],
+	"checks": 426,
+	"discarded_layer_pixels": {
+		"candidate_points": 45,
+		"retired_cells": 14
+	},
+	"display": "headless",
+	"failures": [],
+	"passed": true,
+	"scope": "Four fully supplied core pets only; reward-pool expansion and other pet assets are outside this fixture. Real formal paint/damage/save clocks and GPU layer controls. Human and mobile acceptance not performed.",
+	"two_layer_save": {
+		"clock_tolerance": 0.000000001,
+		"elapsed_after": 11.3999999999999,
+		"elapsed_before": 11.3999999999999,
+		"ground_after": 23,
+		"ground_before": 23,
+		"layer_differences": [],
+		"layers_version_after": 1.0,
+		"layers_version_before": 1,
+		"maximum_clock_delta": 0.00000000000000177635683940025,
+		"payload_differences": [],
+		"stamp_revision_after": 48.0,
+		"stamp_revision_before": 48
+	}
+}

@@ -1,0 +1,27 @@
+{
+  "texture": "强化图标九宫格.png",
+  "columns": 3,
+  "cell_size": 418,
+  "index_by_upgrade_id": {
+    "speed": 0,
+    "near": 1,
+    "ink_cap": 2,
+    "heal": 3,
+    "heart": 3,
+    "fan_angle": 4,
+    "sweep_length": 4,
+    "width": 4,
+    "draw_speed": 4,
+    "ring_width": 5,
+    "ring": 5,
+    "spacing": 6,
+    "triple": 6,
+    "stamp_haste": 7,
+    "circle": 7,
+    "power": 8,
+    "haste": 8,
+    "color_ultimate_red": 8,
+    "color_ultimate_yellow": 8,
+    "color_ultimate_blue": 8
+  }
+}
