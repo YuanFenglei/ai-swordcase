@@ -69,12 +69,11 @@ function statusPillHtml(statusKind, statusShort, statusDetail) {
 function buildOverviewWallCards(snap) {
   const cards = [];
   const seen = new Set();
-  const livePaths = new Set((snap.recentEvents || []).filter((e) => e.live).map((e) => e.relPath));
 
   const pushCard = (card) => {
     if (!card.relPath || seen.has(card.relPath)) return;
     seen.add(card.relPath);
-    cards.push({ ...card, live: livePaths.has(card.relPath) });
+    cards.push({ ...card });
   };
 
   // 1) 本仓库功能（优先展示子看板，无子看板则落到主文档）
@@ -209,7 +208,7 @@ export function renderOverview(state) {
       <div class="section-title">
         ${ICONS.logo}
         <span>${escapeHtml(snap.repoName || '万剑匣')} · 总览</span>
-        ${renderTip('上方统计核心资产并可一键切页；卡片墙直达高频控件，实时文件变动常驻左下角「最近变动」。')}
+        ${renderTip('点击卡片弹出只读大浮窗预览，右键缩回或返回上一级；点击卡片按钮直接打开具体文档。')}
       </div>
       <div class="btn-row">
         <button class="btn" data-action="run-health">${ICONS.check} <span>巡检</span></button>
@@ -263,16 +262,15 @@ export function renderOverview(state) {
             ${filteredCards
               .map(
                 (c) => `
-              <div class="deliverable-card" data-open-file="${escapeHtml(c.relPath)}" title="${escapeHtml(c.relPath)}">
+              <div class="deliverable-card" data-preview-file="${escapeHtml(c.relPath)}" title="左键只读浮窗预览 · 点击下方按钮打开具体文档">
                 <div class="deliverable-tile tone-${escapeHtml(c.tone || 'zinc')}">
                   <span class="pixel-badge">${escapeHtml(c.badge)}</span>
-                  ${c.live ? '<span class="live-tag">刚刚变动</span>' : ''}
                   ${tileForWidget(c.widgetType)}
                 </div>
                 <div class="deliverable-body">
                   <div class="deliverable-name">${escapeHtml(c.title)}</div>
                   <div class="deliverable-path">${escapeHtml(c.sub)}</div>
-                  <button type="button" class="deliverable-cta">${escapeHtml(c.cta || '打开控件')}</button>
+                  <button type="button" class="deliverable-cta" data-open-file="${escapeHtml(c.relPath)}">${escapeHtml(c.cta || '打开控件')}</button>
                 </div>
               </div>`,
               )
@@ -1249,13 +1247,13 @@ function renderSectionedMarkdown(file, tab, { extraHeaderBadges = '', extraActio
   `;
 }
 
-export function renderOpenedFileTab(tab, state) {
+export function renderOpenedFileTab(tab, state, { readOnly = false } = {}) {
   const file = tab.file;
   if (!file) {
     return `<div class="empty-box">正在读取 ${escapeHtml(tab.relPath)} …</div>`;
   }
 
-  if (tab.mode === 'edit') {
+  if (!readOnly && tab.mode === 'edit') {
     return `
       <div class="card">
         <div class="section-header" style="margin-bottom:8px;">
@@ -1343,7 +1341,7 @@ export function renderOpenedFileTab(tab, state) {
           <div class="section-title" style="font-size:14px;">
             <span class="pixel-badge">HTML</span>
             <span>${escapeHtml(htmlTitle)}</span>
-            ${renderTip('独立 HTML 交付件；受沙箱限制不在此执行内嵌脚本，请点「跳转原文」或在编辑模式查看。')}
+            ${renderTip(readOnly ? '独立 HTML 交付件；受沙箱限制不在此执行内嵌脚本，可点「跳转原文」查看。' : '独立 HTML 交付件；受沙箱限制不在此执行内嵌脚本，请点「跳转原文」或在编辑模式查看。')}
           </div>
           <div class="section-sub" style="font-family:var(--font-mono);font-size:11px;">${escapeHtml(file.relPath)} · ${Math.max(1, Math.round(file.size / 1024))} KiB</div>
         </div>
@@ -1351,7 +1349,7 @@ export function renderOpenedFileTab(tab, state) {
           <button class="btn primary" data-action="open-in-host" data-uri="${escapeHtml(file.fileUri)}">${ICONS.external} 跳转原文</button>
         </div>
       </div>
-      <div class="empty-box">不直接堆叠 HTML 源码正文；点击右上「跳转原文」查看原文件，或切换顶栏「编辑」审阅源码。</div>
+      <div class="empty-box">${readOnly ? '只读预览不直接堆叠 HTML 源码正文；点击右上「跳转原文」查看原文件。' : '不直接堆叠 HTML 源码正文；点击右上「跳转原文」查看原文件，或切换顶栏「编辑」审阅源码。'}</div>
     `;
   }
   if (file.widgetType === 'code' || file.widgetType === 'experience-index' || file.widgetType === 'file') {
@@ -1369,7 +1367,7 @@ export function renderOpenedFileTab(tab, state) {
           <button class="btn primary" data-action="open-in-host" data-uri="${escapeHtml(file.fileUri)}">${ICONS.external} 跳转原文</button>
         </div>
       </div>
-      <div class="empty-box">代码/数据正文已精简隐藏；点击右上「跳转原文」在编辑器打开，或切换顶栏「编辑」查看。</div>
+      <div class="empty-box">${readOnly ? '只读预览已精简隐藏代码/数据正文；点击右上「跳转原文」在编辑器打开。' : '代码/数据正文已精简隐藏；点击右上「跳转原文」在编辑器打开，或切换顶栏「编辑」查看。'}</div>
     `;
   }
   return renderSectionedMarkdown(file, tab);

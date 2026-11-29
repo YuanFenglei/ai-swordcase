@@ -40,6 +40,8 @@ const state = {
   pollingInFlight: false,
   searchOpen: false,
   searchQuery: '',
+  previewStack: [], // [{ id, relPath, title, badge, file, loading, error, activeZone, boardZone, boardHorizon }]
+  previewSeq: 0,
   promptTrayText: '',
   toast: null,
   toastTimer: null,
@@ -149,6 +151,133 @@ async function openFileTab(relPath, { autoOpened = false } = {}) {
   } catch (err) {
     showToast(`无法打开 ${clean}：${err.message}`);
   }
+}
+
+let previewModalMounted = false;
+
+function buildPreviewHeaderInnerHtml(depth) {
+  return `
+    <div class="preview-modal-title-group">
+      ${
+        depth > 1
+          ? `<button type="button" class="btn preview-back-btn" data-action="pop-preview" title="返回上一级（右键）">← 返回</button>`
+          : ''
+      }
+      <span class="pixel-badge">只读</span>
+      <div class="preview-modal-crumb">
+        ${state.previewStack
+          .map((fr, idx) =>
+            idx === depth - 1
+              ? `<span class="preview-crumb-current">${escapeHtml(fr.title)}</span>`
+              : `<button type="button" class="preview-crumb-link" data-action="jump-preview-depth" data-depth="${idx}">${escapeHtml(fr.title)}</button><span class="preview-crumb-sep">/</span>`,
+          )
+          .join('')}
+      </div>
+    </div>
+    <div class="preview-modal-actions">
+      <span class="preview-hint">右键${depth > 1 ? '返回上一级' : '缩回'}</span>
+      <button type="button" class="icon-btn" title="${depth > 1 ? '关闭浮窗' : '缩回浮窗'}" data-action="close-preview-all">${ICONS.close}</button>
+    </div>
+  `;
+}
+
+function buildPreviewBodyInnerHtml(top) {
+  const previewState = {
+    ...state,
+    boardZone: top.boardZone || 'progress',
+    boardHorizon: top.boardHorizon || 'all',
+  };
+  return top.error
+    ? `<div class="empty-box">无法读取 ${escapeHtml(top.relPath)}：${escapeHtml(top.error)}</div>`
+    : renderOpenedFileTab(top, previewState, { readOnly: true });
+}
+
+function syncPreviewModalInPlace({ resetScroll = false } = {}) {
+  const depth = state.previewStack.length;
+  if (depth === 0) {
+    render();
+    return;
+  }
+  const modal = document.querySelector('.preview-modal');
+  const header = modal?.querySelector('.preview-modal-header');
+  const body = modal?.querySelector('.preview-modal-body');
+  if (!modal || !header || !body) {
+    render();
+    return;
+  }
+  const top = state.previewStack[depth - 1];
+  modal.setAttribute('aria-label', top.title);
+  header.innerHTML = buildPreviewHeaderInnerHtml(depth);
+  body.innerHTML = buildPreviewBodyInnerHtml(top);
+  if (resetScroll) body.scrollTop = 0;
+}
+
+async function pushPreviewModal(relPath, { reset = false } = {}) {
+  const clean = String(relPath || '').replace(/\\/g, '/').replace(/^\/+/, '');
+  if (!clean) return;
+  if (!reset && state.previewStack.length > 0) {
+    const currentTop = state.previewStack[state.previewStack.length - 1];
+    if (currentTop.relPath === clean) return;
+  }
+
+  const wasOpen = state.previewStack.length > 0;
+  const frame = {
+    id: ++state.previewSeq,
+    relPath: clean,
+    title: clean.split('/').pop() || clean,
+    badge: null,
+    file: null,
+    loading: true,
+    error: null,
+    activeZone: null,
+    boardZone: 'progress',
+    boardHorizon: 'all',
+  };
+
+  state.previewStack = reset ? [frame] : [...state.previewStack, frame];
+  if (wasOpen) {
+    syncPreviewModalInPlace({ resetScroll: true });
+  } else {
+    render();
+  }
+
+  try {
+    const data = await callServer('app_inspect_file', { relPath: clean });
+    const target = state.previewStack.find((item) => item.id === frame.id);
+    if (!target) return;
+    if (data.file) {
+      target.file = data.file;
+      target.badge = data.file.badge;
+      target.title = data.file.name;
+    } else {
+      target.error = '未返回文件内容';
+    }
+    target.loading = false;
+    syncPreviewModalInPlace();
+  } catch (err) {
+    const target = state.previewStack.find((item) => item.id === frame.id);
+    if (!target) return;
+    target.loading = false;
+    target.error = err.message;
+    syncPreviewModalInPlace();
+  }
+}
+
+function popPreviewModal() {
+  if (state.previewStack.length === 0) return false;
+  state.previewStack = state.previewStack.slice(0, -1);
+  if (state.previewStack.length > 0) {
+    syncPreviewModalInPlace({ resetScroll: true });
+  } else {
+    render();
+  }
+  return true;
+}
+
+function closeAllPreviewModals() {
+  if (state.previewStack.length === 0) return;
+  state.previewStack = [];
+  render();
 }
 
 async function saveActiveFile() {
@@ -560,8 +689,30 @@ function render() {
         : ''
     }
 
+    ${
+      state.previewStack.length > 0
+        ? (() => {
+            const depth = state.previewStack.length;
+            const top = state.previewStack[depth - 1];
+            const enteringClass = previewModalMounted ? '' : ' is-entering';
+            return `<div class="preview-backdrop" data-action="close-preview-bg">
+              <div class="preview-modal${enteringClass}" role="dialog" aria-modal="true" aria-label="${escapeHtml(top.title)}">
+                <header class="preview-modal-header">
+                  ${buildPreviewHeaderInnerHtml(depth)}
+                </header>
+                <div class="preview-modal-body">
+                  ${buildPreviewBodyInnerHtml(top)}
+                </div>
+              </div>
+            </div>`;
+          })()
+        : ''
+    }
+
     ${state.toast ? `<div class="toast"><span class="live-dot"></span><span>${escapeHtml(state.toast)}</span></div>` : ''}
   `;
+
+  previewModalMounted = state.previewStack.length > 0;
 
   if (state.searchOpen) {
     const inp = document.getElementById('quick-search-input');
@@ -606,8 +757,23 @@ document.addEventListener('click', (e) => {
   const openFileEl = e.target.closest('[data-open-file]');
   if (openFileEl) {
     e.preventDefault();
+    e.stopPropagation();
+    const targetRel = openFileEl.getAttribute('data-open-file');
+    if (openFileEl.closest('.preview-modal')) {
+      pushPreviewModal(targetRel, { reset: false });
+      return;
+    }
     state.searchOpen = false;
-    openFileTab(openFileEl.getAttribute('data-open-file'));
+    state.previewStack = [];
+    openFileTab(targetRel);
+    return;
+  }
+
+  const previewFileEl = e.target.closest('[data-preview-file]');
+  if (previewFileEl) {
+    e.preventDefault();
+    state.searchOpen = false;
+    pushPreviewModal(previewFileEl.getAttribute('data-preview-file'), { reset: true });
     return;
   }
 
@@ -686,14 +852,28 @@ document.addEventListener('click', (e) => {
       state.taskFilter = actionEl.getAttribute('data-val');
       render();
       break;
-    case 'set-horizon':
-      state.boardHorizon = actionEl.getAttribute('data-val');
+    case 'set-horizon': {
+      const val = actionEl.getAttribute('data-val');
+      if (actionEl.closest('.preview-modal') && state.previewStack.length > 0) {
+        state.previewStack[state.previewStack.length - 1].boardHorizon = val;
+        syncPreviewModalInPlace();
+        break;
+      }
+      state.boardHorizon = val;
       render();
       break;
-    case 'set-board-zone':
-      state.boardZone = actionEl.getAttribute('data-val');
+    }
+    case 'set-board-zone': {
+      const val = actionEl.getAttribute('data-val');
+      if (actionEl.closest('.preview-modal') && state.previewStack.length > 0) {
+        state.previewStack[state.previewStack.length - 1].boardZone = val;
+        syncPreviewModalInPlace();
+        break;
+      }
+      state.boardZone = val;
       render();
       break;
+    }
     case 'set-board-mode':
       state.featureBoardMode = actionEl.getAttribute('data-val');
       state.boardZone = 'progress';
@@ -704,9 +884,15 @@ document.addEventListener('click', (e) => {
       render();
       break;
     case 'set-tab-zone': {
+      const val = actionEl.getAttribute('data-val');
+      if (actionEl.closest('.preview-modal') && state.previewStack.length > 0) {
+        state.previewStack[state.previewStack.length - 1].activeZone = val;
+        syncPreviewModalInPlace();
+        break;
+      }
       const tab = state.openTabs.find((t) => t.id === state.activeTabId);
       if (tab) {
-        tab.activeZone = actionEl.getAttribute('data-val');
+        tab.activeZone = val;
         render();
       }
       break;
@@ -756,6 +942,25 @@ document.addEventListener('click', (e) => {
         render();
       }
       break;
+    case 'pop-preview':
+      popPreviewModal();
+      break;
+    case 'close-preview-all':
+      closeAllPreviewModals();
+      break;
+    case 'close-preview-bg':
+      if (e.target === actionEl) {
+        popPreviewModal();
+      }
+      break;
+    case 'jump-preview-depth': {
+      const depthIdx = Number(actionEl.getAttribute('data-depth'));
+      if (Number.isInteger(depthIdx) && depthIdx >= 0 && depthIdx < state.previewStack.length) {
+        state.previewStack = state.previewStack.slice(0, depthIdx + 1);
+        syncPreviewModalInPlace({ resetScroll: true });
+      }
+      break;
+    }
     case 'recopy-tray':
       if (state.promptTrayText) {
         copyTextSafe(state.promptTrayText).then((ok) => {
@@ -785,15 +990,26 @@ document.addEventListener('input', (e) => {
   }
 });
 
+document.addEventListener('contextmenu', (e) => {
+  if (state.previewStack.length > 0) {
+    e.preventDefault();
+    popPreviewModal();
+  }
+});
+
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     state.searchOpen = !state.searchOpen;
     state.searchQuery = '';
     render();
-  } else if (e.key === 'Escape' && state.searchOpen) {
-    state.searchOpen = false;
-    render();
+  } else if (e.key === 'Escape') {
+    if (state.searchOpen) {
+      state.searchOpen = false;
+      render();
+    } else if (state.previewStack.length > 0) {
+      popPreviewModal();
+    }
   }
 });
 
