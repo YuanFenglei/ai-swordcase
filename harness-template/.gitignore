@@ -1,0 +1,34 @@
+# Local Python environments and generated caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+
+# Editor and operating-system noise
+**/.idea/
+**/.vscode/
+**/Thumbs.db
+**/.DS_Store
+/NUL
+
+# Host-agent internal state
+.agents/
+.claude/
+.claudian/
+.codex/
+.copilot/
+.cursor/
+.obsidian/
+.opencode/
+.cursorignore
+
+# Local scratch, backups, and task raw logs
+_local/
+tasks/*/_local/
+临时脚本/
+临时备份/
+临时文件/
+**/*.log
+**/*.local.txt
+**/*.local.json

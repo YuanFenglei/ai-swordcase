@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>功能总纲 · 进度看板</title>
+<style>
+body{font:14px/1.6 "Microsoft YaHei","Segoe UI",sans-serif;margin:0 auto;max-width:1400px;padding:24px;color:#1f2933;background:#fafafa}
+h1{font-size:22px;margin:0 0 4px}
+.meta{color:#6b7280;font-size:12px;margin:0 0 14px}
+h2{font-size:16px;margin:24px 0 10px;border-left:4px solid #2563eb;padding-left:8px}
+.overview{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:6px 16px 12px;margin:0 0 14px;font-size:13px}
+.overview h2{margin:10px 0 6px}
+.overview p{margin:0 0 8px;color:#374151}
+.overview ul{margin:0;padding-left:20px}
+.overview li{margin:2px 0;color:#374151}
+.status{background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #2563eb;border-radius:4px;padding:8px 12px;margin:0 0 14px;font-size:13px;color:#1e3a8a}
+.status b{color:#1e40af}
+.horizon-controls{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.horizon-controls button{flex:1 1 130px;min-height:38px;border:1px solid #d1d5db;border-radius:4px;background:#fff;color:#374151;font:inherit;cursor:pointer;padding:6px 10px;text-align:center}
+.horizon-controls button:hover{border-color:#2563eb}
+.horizon-controls button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.horizon-controls button[aria-pressed="true"]{border-color:#1d4ed8;background:#eff6ff;color:#1e40af;font-weight:600}
+.horizon-controls .count{color:#6b7280;margin-left:5px;font-size:12px}
+.cols{display:flex;gap:12px;align-items:flex-start}
+.col{flex:1;min-width:0}
+.col h3{font-size:13px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.col h3 .n{color:#9ca3af;font-weight:400}
+.col-todo h3{color:#b45309}.col-doing h3{color:#2563eb}.col-done h3{color:#047857}
+.jump{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:10px 12px;color:#1f2933;margin:0 0 10px}
+.jump:hover{border-color:#93c5fd}
+.jump.missing{opacity:.9;border-style:dashed}
+.jump .ttl{font-weight:600;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start;cursor:pointer;user-select:none}
+.jump .ttl::before{content:"▸";color:#9ca3af;font-weight:400;flex:0 0 auto;margin-right:2px;transition:transform .15s}
+.jump.open .ttl::before{transform:rotate(90deg)}
+.jump .ttl-main{flex:1 1 130px;min-width:0}
+.jump .ttl-text{overflow-wrap:anywhere}
+.jump .horizon-badge{display:inline-block;vertical-align:middle;margin-left:6px;padding:1px 5px;border-radius:3px;font-size:11px;font-weight:400;white-space:nowrap;background:#f3f4f6;color:#4b5563}
+.jump .horizon-badge[data-horizon="short"]{background:#fef2f2;color:#b91c1c}
+.jump .horizon-badge[data-horizon="medium"]{background:#fff7ed;color:#9a3412}
+.jump .horizon-badge[data-horizon="long"]{background:#ecfdf5;color:#047857}
+.jump .go{color:#2563eb;font-size:12px;font-weight:400;white-space:nowrap;text-decoration:none;flex:0 0 auto;margin-left:auto}
+.jump .go:hover{text-decoration:underline}
+.jump .body{display:none;margin-top:6px}
+.jump.open .body{display:block}
+.jump .sum{color:#6b7280;font-size:12px;margin:0 0 4px}
+.jump .cnt{color:#9ca3af;font-size:11px;margin:0 0 4px}
+.jump .note{color:#374151;font-size:12px;margin:0 0 4px}
+.empty{background:#fff;border:1px dashed #e5e7eb;border-radius:6px;padding:10px 12px;color:#9ca3af;font-size:12px}
+.foot{color:#9ca3af;font-size:12px;margin-top:28px;border-top:1px solid #e5e7eb;padding-top:10px}
+@media (max-width:900px){.cols{flex-direction:column}}
+</style>
+</head>
+<body>
+<h1 id="title">功能总纲 · 进度看板</h1>
+<p class="meta" id="meta"></p>
+<div class="overview" id="overview" hidden></div>
+<div class="status" id="status" hidden></div>
+<h2>目标期限</h2>
+<div class="horizon-controls" id="horizon-controls" role="group" aria-label="按目标期限筛选"></div>
+<h2>进度</h2>
+<div class="cols" id="progress"></div>
+<p class="foot" id="foot"></p>
+<script src="看板.data.js"></script>
+<script>
+(function () {
+  var DATA = window.BOARD_DATA;
+  var esc = function (s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  if (!DATA) {
+    $("meta").textContent = "未找到数据：请先保证同目录有 看板.data.js（window.BOARD_DATA）";
+    return;
+  }
+  document.title = "功能总纲 · 进度看板";
+  var metaParts = [];
+  if (DATA.meta.updated) metaParts.push("更新：" + esc(DATA.meta.updated));
+  if (DATA.meta.source) metaParts.push(esc(DATA.meta.source));
+  $("meta").innerHTML = metaParts.join(" ｜ ");
+  $("foot").textContent = DATA.footer || "";
+
+  var ov = DATA.overview;
+  if (ov && (ov.positioning || (ov.requirements && ov.requirements.length))) {
+    var ovHtml = "";
+    if (ov.positioning) ovHtml += "<h2>功能定位</h2><p>" + esc(ov.positioning) + "</p>";
+    var reqs = ov.requirements || [];
+    if (reqs.length) {
+      ovHtml += "<h2>核心需求</h2><ul>" +
+        reqs.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
+        "</ul>";
+    }
+    $("overview").innerHTML = ovHtml;
+    $("overview").hidden = false;
+  }
+  if (DATA.meta.status) {
+    $("status").innerHTML = "<b>状态：</b>" + esc(DATA.meta.status);
+    $("status").hidden = false;
+  }
+
+  var COL = {
+    todo: {name: "待办", cls: "col-todo"},
+    doing: {name: "进行中", cls: "col-doing"},
+    done: {name: "已完成", cls: "col-done"}
+  };
+  var HORIZONS = [
+    {key: "all", label: "全部"},
+    {key: "short", label: "短期 · 3天内"},
+    {key: "medium", label: "中期 · 1～2周"},
+    {key: "long", label: "长期 · 按月"},
+    {key: "pending", label: "待定"}
+  ];
+  var features = DATA.features || [];
+  var selectedHorizon = "all";
+  var horizonRank = {short: 0, medium: 1, long: 2, pending: 3};
+
+  function horizonOf(f) {
+    return Object.prototype.hasOwnProperty.call(horizonRank, f.horizon) ? f.horizon : "pending";
+  }
+  function horizonLabel(f) {
+    var key = horizonOf(f);
+    for (var i = 0; i < HORIZONS.length; i++) {
+      if (HORIZONS[i].key === key) return HORIZONS[i].label;
+    }
+    return "待定";
+  }
+
+  function hrefOf(f) {
+    return f.board ? f.board : (f.hub || f.dir || "");
+  }
+  function goLabel(f) {
+    return f.board ? "打开看板 →" : "无看板 · 入口 →";
+  }
+  function countText(f) {
+    var c = f.counts || {};
+    if (!f.board) return "尚未建功能看板";
+    return "子看板 待办" + (c.todo || 0) +
+      " · 进行中" + (c.doing || 0) +
+      " · 已完成" + (c.done || 0);
+  }
+
+  function cardHtml(f, open) {
+    var href = hrefOf(f);
+    var cls = "jump" + (f.board ? "" : " missing") + (open ? " open" : "");
+    var body = [];
+    if (f.summary) body.push('<div class="sum">' + esc(f.summary) + "</div>");
+    if (f.note) body.push('<div class="note">' + esc(f.note) + "</div>");
+    body.push('<div class="cnt">' + esc(countText(f)) + "</div>");
+    return '<div class="' + cls + '">' +
+      '<div class="ttl"><span class="ttl-main"><span class="ttl-text">' + esc(f.title) +
+      '</span><span class="horizon-badge" data-horizon="' + esc(horizonOf(f)) + '">' +
+      esc(horizonLabel(f)) + "</span></span>" +
+      '<a class="go" href="' + esc(href) + '">' + goLabel(f) + "</a></div>" +
+      '<div class="body">' + body.join("") + "</div></div>";
+  }
+
+  $("horizon-controls").innerHTML = HORIZONS.map(function (h) {
+    var count = h.key === "all" ? features.length : features.filter(function (f) {
+      return horizonOf(f) === h.key;
+    }).length;
+    return '<button type="button" data-horizon="' + h.key + '" aria-pressed="' +
+      (h.key === selectedHorizon) + '">' + esc(h.label) +
+      '<span class="count">' + count + "</span></button>";
+  }).join("");
+
+  function renderProgress() {
+    $("progress").innerHTML = ["todo", "doing", "done"].map(function (key) {
+      var list = features.map(function (f, index) { return {f: f, index: index}; })
+        .filter(function (item) {
+          return item.f.column === key &&
+            (selectedHorizon === "all" || horizonOf(item.f) === selectedHorizon);
+        })
+        .sort(function (a, b) {
+          return horizonRank[horizonOf(a.f)] - horizonRank[horizonOf(b.f)] || a.index - b.index;
+        });
+      var open = key !== "done";
+      var inner = list.length
+        ? list.map(function (item) { return cardHtml(item.f, open); }).join("")
+        : '<div class="empty">空</div>';
+      return '<div class="col ' + COL[key].cls + '"><h3>' + COL[key].name +
+        '<span class="n">' + list.length + "</span></h3>" + inner + "</div>";
+    }).join("");
+  }
+  renderProgress();
+
+  $("horizon-controls").addEventListener("click", function (ev) {
+    var button = ev.target.closest("button[data-horizon]");
+    if (!button || !this.contains(button)) return;
+    selectedHorizon = button.getAttribute("data-horizon");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (item) {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    renderProgress();
+  });
+
+  $("progress").addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.classList && t.classList.contains("go")) return;
+    while (t && t !== this) {
+      if (t.classList && t.classList.contains("jump")) {
+        t.classList.toggle("open");
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+})();
+</script>
+</body>
+</html>
