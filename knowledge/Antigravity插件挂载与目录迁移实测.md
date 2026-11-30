@@ -1,5 +1,11 @@
 # Antigravity 本地全局插件挂载与 Windows 目录迁移实测
 
+## 同一份 MCP App 接入本地 Codex
+
+在 Windows 的 Codex CLI 0.170.0 上，插件列表显示已启用后，还需用新会话的 `mcpServerStatus/list` 检查工具是否注册。本次首次安装时列表显示已启用，但新会话没有对应服务。改用 `.codex-plugin/plugin.json` 显式引用 `./.mcp.json` 后，新会话发现 7 个工具，并通过 `mcpServer/tool/call` 和 `mcpServer/resource/read` 读到仓库数据和界面 HTML。对于从服务文件位置推导仓库根的插件，可以在本机安装时生成连接配置，直接指向原仓库里的服务，避免把插件安装缓存识别成工作目录。见[本次实测](../tasks/2026-11-30-万剑匣工作台Codex兼容/process.md)。
+
+验证 Codex 侧面板时，应分别查看空白新标签页的快捷方式列表和聊天中的应用卡片。本次桌面实测中，前者未列出万剑匣，后者提供【在标签页中打开应用】。点击后右侧出现工作台标签及仓库内容。见[桌面验收记录](../tasks/2026-11-30-万剑匣工作台Codex兼容/process.md)。
+
 > 来源记录：[会话 c19c1411](conversation://c19c1411-9f7f-4394-8f2f-7f2ea87ba6af)（Windows 11 + Antigravity 2.0 / `agy` CLI）
 
 ## 1. 本地仓库插件全局挂载（双端兼容方案）

@@ -7,6 +7,14 @@
 - **当前状态**：第一版 MVP 与零依赖单文件打包已落地，正在持续优化界面层级与交互逻辑。
 - **进度看板**：[看板.data.js](看板.data.js)（总纲见 [../Index.md](../Index.md)）
 
+## 在 Codex 中打开
+
+在本地 Codex 聊天输入「打开万剑匣工作台」。工作台卡片出现后，点击卡片标题旁的双箭头【在标签页中打开应用】，工作台就会在聊天右侧打开。此次桌面实测中，空白新标签页的【打开】与【更多工具和快捷方式】均未列出工作台。
+
+1. 首次安装或移动仓库后，在仓库根目录运行 `node .agents/plugins/wanjian-workbench/scripts/install-codex.mjs`。需要本机已安装 Node.js 和 Codex CLI。
+2. 在新的本地 Codex 聊天输入「打开万剑匣工作台」。插件连接安装时选择的仓库，两个宿主共用该仓库的服务和界面。Codex 内的【跳转原文】会打开工作台自己的文件编辑页。
+3. 更新插件源码后，在插件目录运行 `npm run build`，再开新聊天加载新版本。安装入口见[安装脚本](../../.agents/plugins/wanjian-workbench/scripts/install-codex.mjs)。
+
 ## 核心需求与验收标准
 
 1. **零硬编码、克隆即用**：服务端与前端均由 `${PLUGIN_ROOT}` 相对路径推导仓库根，打包为 `dist/server.cjs` 与 `dist/app.html`，克隆仓库后免 `npm install` 直接被 Antigravity 发现。

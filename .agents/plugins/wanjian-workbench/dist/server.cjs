@@ -36683,6 +36683,7 @@ function classifyFile(relPath) {
   if (/(^|\/)(AGENTS|CLAUDE|规则|流程|版本控制)\.md$/i.test(p)) return "harness-rule";
   if (/(^|\/)(代码地图|资料地图)\/index\.md$/i.test(p)) return "harness-map";
   if (/^projects\/[^/]+\/canon\.md$/i.test(p)) return "game-canon";
+  if (lower.endsWith(".patch") || lower.endsWith(".diff")) return "diff";
   if (lower.endsWith(".html")) return "html-deliverable";
   if (lower.endsWith(".md")) return "markdown";
   if (lower.endsWith(".json") || lower.endsWith(".js") || lower.endsWith(".mjs") || lower.endsWith(".py") || lower.endsWith(".gd") || lower.endsWith(".ts") || lower.endsWith(".tsx")) {
@@ -36702,6 +36703,7 @@ function widgetBadge(widgetType) {
     "harness-rule": { label: "\u89C4\u5219", tone: "rose" },
     "harness-map": { label: "\u5730\u56FE", tone: "teal" },
     "game-canon": { label: "CANON", tone: "amber" },
+    diff: { label: "PATCH", tone: "sky" },
     "html-deliverable": { label: "HTML", tone: "mint" },
     markdown: { label: "MD", tone: "slate" },
     code: { label: "CODE", tone: "zinc" },
@@ -36776,7 +36778,8 @@ function extractMdSummary(content, fallbackTitle = "") {
 function parseTaskProcess(content, relPath, absDir) {
   const text = String(content || "").replace(/^\uFEFF/, "");
   const lines = text.split(/\r?\n/);
-  const folderName = import_node_path.default.basename(import_node_path.default.dirname(relPath));
+  const posixRel = toPosix(relPath);
+  const folderName = import_node_path.default.basename(import_node_path.default.dirname(posixRel));
   const dateMatch = folderName.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
   let title = dateMatch ? dateMatch[2] : folderName;
   const date5 = dateMatch ? dateMatch[1] : "";
@@ -36787,17 +36790,39 @@ function parseTaskProcess(content, relPath, absDir) {
     status: "",
     statusShort: "",
     statusDetail: "",
+    statusFromStream: false,
     branch: "",
+    scope: "",
     conclusion: "",
+    conclusionSource: "",
+    risks: [],
     changedSlice: "",
     changedGroups: [],
-    nextStep: ""
+    nextStep: "",
+    nextStepFromStream: false
   };
   function splitLeadAndParen(val) {
     const s = String(val || "").trim();
     const m = s.match(/^([^（(]+?)\s*[（(](.+)[）)]\s*$/);
     if (m) return { short: m[1].trim(), detail: m[2].trim() };
     return { short: s, detail: "" };
+  }
+  function resolveRelativeRepoPath(baseRel, rawHref) {
+    const href = String(rawHref || "").trim();
+    if (!href || /^(?:https?:|mailto:|file:|#)/i.test(href)) return "";
+    const noHash = href.split("#")[0].split("?")[0].trim();
+    if (!noHash) return "";
+    let decoded = noHash;
+    try {
+      decoded = decodeURIComponent(noHash);
+    } catch {
+    }
+    const baseDir = import_node_path.default.posix.dirname(toPosix(baseRel));
+    const normalized = import_node_path.default.posix.normalize(import_node_path.default.posix.join(baseDir, decoded.replace(/\\/g, "/")));
+    if (!normalized || normalized === "." || normalized.startsWith("../") || normalized.startsWith("/")) {
+      return "";
+    }
+    return normalized;
   }
   function parseChangedSliceGroups(rawSlice) {
     const text2 = String(rawSlice || "").trim();
@@ -36828,12 +36853,86 @@ function parseTaskProcess(content, relPath, absDir) {
       return { title: head, items, note: tail };
     });
   }
-  const decisions = [];
+  function matchInlineTags(trimmedLine) {
+    const bodyWithoutBullet = trimmedLine.replace(/^(?:[-*]|\d+\.)\s*/, "");
+    const leadPrefix = bodyWithoutBullet.match(/^(【[^】]+】\s*)/);
+    let rest = leadPrefix ? bodyWithoutBullet.slice(leadPrefix[1].length) : bodyWithoutBullet;
+    const prefixText = leadPrefix ? leadPrefix[1] : "";
+    const patterns = [
+      {
+        kind: "status",
+        regex: /^(?:\*\*)?(?:\[|【)状态(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "status", label: "\u72B6\u6001", decisionId: "" })
+      },
+      {
+        kind: "next",
+        regex: /^(?:\*\*)?(?:\[|【)下一步(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "next", label: "\u4E0B\u4E00\u6B65", decisionId: "" })
+      },
+      {
+        kind: "decision",
+        regex: /^(?:\*\*)?(?:\[|【)决策(?:[-－—:\s]+([^\]】]+))?(?:\]|】)(?:\*\*)?\s*/,
+        build: (m) => {
+          const id = (m[1] || "").trim();
+          return { kind: "decision", label: id ? `\u51B3\u7B56-${id}` : "\u51B3\u7B56", decisionId: id };
+        }
+      },
+      {
+        kind: "legacy",
+        regex: /^(?:\*\*)?(?:\[|【)拍板\/纠偏(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "legacy", label: "\u62CD\u677F/\u7EA0\u504F", decisionId: "" })
+      },
+      {
+        kind: "correction",
+        regex: /^(?:\*\*)?(?:\[|【)纠偏(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "correction", label: "\u7EA0\u504F", decisionId: "" })
+      },
+      {
+        kind: "rootcause",
+        regex: /^(?:\*\*)?(?:\[|【)(?:根因(?:实测|\/踩坑)?|踩坑)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "rootcause", label: "\u6839\u56E0", decisionId: "" })
+      },
+      {
+        kind: "acceptance",
+        regex: /^(?:\*\*)?(?:\[|【)(?:验收|验证(?:\/验收)?)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "acceptance", label: "\u9A8C\u6536", decisionId: "" })
+      },
+      {
+        kind: "risk",
+        regex: /^(?:\*\*)?(?:\[|【)(?:风险(?:\/阻塞)?|阻塞)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: "risk", label: "\u98CE\u9669", decisionId: "" })
+      }
+    ];
+    const matchedTags = [];
+    while (true) {
+      let hit = false;
+      for (const p of patterns) {
+        const m = rest.match(p.regex);
+        if (m) {
+          matchedTags.push(p.build(m));
+          rest = rest.slice(m[0].length);
+          hit = true;
+          break;
+        }
+      }
+      if (!hit) break;
+    }
+    if (matchedTags.length === 0) return null;
+    const cleaned = `${prefixText}${rest}`.trim();
+    return { tags: matchedTags, cleaned };
+  }
+  const events = [];
+  const changedFiles = [];
+  const seenChangedPaths = /* @__PURE__ */ new Set();
   let inTopSection = true;
+  let currentH2 = "";
   let activeSnapshotField = null;
   let activeSnapshotItems = [];
-  let activeDecision = null;
-  let activeDecisionItems = [];
+  let activeEvent = null;
+  let activeEventItems = [];
+  let lastStreamStatus = "";
+  let lastStreamNextStep = "";
+  let lastTimelineItem = "";
   function assignSnapshotField(field, val) {
     const v = String(val || "").trim();
     if (!v) return;
@@ -36849,8 +36948,11 @@ function parseTaskProcess(content, relPath, absDir) {
       snapshot.statusDetail = sp.detail;
     } else if (field === "branch") {
       snapshot.branch = v;
+    } else if (field === "scope") {
+      snapshot.scope = v;
     } else if (field === "conclusion") {
       snapshot.conclusion = v;
+      snapshot.conclusionSource = "top";
     } else if (field === "changedSlice") {
       snapshot.changedSlice = v;
       snapshot.changedGroups = parseChangedSliceGroups(v);
@@ -36865,23 +36967,24 @@ function parseTaskProcess(content, relPath, absDir) {
     activeSnapshotField = null;
     activeSnapshotItems = [];
   }
-  function flushDecision() {
-    if (activeDecision && activeDecisionItems.length > 0) {
-      const joined = activeDecisionItems.join("\uFF1B");
-      const combined = activeDecision.raw ? `${activeDecision.raw} ${joined}` : joined;
+  function flushEvent() {
+    if (activeEvent && activeEventItems.length > 0) {
+      const joined = activeEventItems.join("\uFF1B");
+      const combined = activeEvent.raw ? `${activeEvent.raw} ${joined}` : joined;
       const parts = combined.split(/\s*→\s*/);
-      activeDecision.raw = combined;
-      activeDecision.from = parts[0] || combined;
-      activeDecision.to = parts[1] || "";
-      activeDecision.reason = parts.slice(2).join(" \u2192 ") || "";
+      activeEvent.raw = combined;
+      activeEvent.from = parts[0] || combined;
+      activeEvent.to = parts[1] || "";
+      activeEvent.reason = parts.slice(2).join(" \u2192 ") || "";
     }
-    activeDecision = null;
-    activeDecisionItems = [];
+    activeEvent = null;
+    activeEventItems = [];
   }
   function detectSnapshotField(key) {
     if (key.includes("\u5F52\u5C5E")) return "owner";
     if (key.includes("\u72B6\u6001")) return "status";
     if (key.includes("\u5206\u652F") || key.includes("\u5DE5\u4F5C\u526F\u672C")) return "branch";
+    if (key.includes("\u8303\u56F4")) return "scope";
     if (key.includes("\u7ED3\u8BBA") || key.includes("\u8FB9\u754C")) return "conclusion";
     if (key.includes("\u6539\u52A8") || key.includes("\u5207\u7247")) return "changedSlice";
     if (key.includes("\u4E0B\u4E00\u6B65") || key.includes("\u4E0B\u6B21\u4F7F\u7528")) return "nextStep";
@@ -36893,14 +36996,16 @@ function parseTaskProcess(content, relPath, absDir) {
     if (!line) continue;
     if (line.startsWith("# ")) {
       flushSnapshotField();
-      flushDecision();
-      title = line.slice(2).replace(/^任务[:：]\s*/, "").trim();
+      flushEvent();
+      title = line.slice(2).replace(/^任务(?:留痕)?[:：]\s*/, "").trim();
       continue;
     }
     if (line.startsWith("## ")) {
       flushSnapshotField();
-      flushDecision();
+      flushEvent();
       inTopSection = false;
+      currentH2 = line.slice(3).trim();
+      continue;
     }
     if (inTopSection) {
       if (isIndented && activeSnapshotField) {
@@ -36927,34 +37032,128 @@ function parseTaskProcess(content, relPath, absDir) {
       }
       flushSnapshotField();
     }
-    if (isIndented && activeDecision) {
+    if (/^(?:已改范围|改动范围)$/.test(currentH2)) {
+      const linkMatches = [...line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+      for (const lm of linkMatches) {
+        const resolved = resolveRelativeRepoPath(posixRel, lm[2]);
+        if (resolved && !seenChangedPaths.has(resolved)) {
+          seenChangedPaths.add(resolved);
+          changedFiles.push({
+            label: lm[1].trim(),
+            relPath: resolved,
+            rawHref: lm[2].trim()
+          });
+        }
+      }
+      continue;
+    }
+    if (isIndented && activeEvent) {
       const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, "").trim();
-      if (subItem) activeDecisionItems.push(subItem);
+      if (subItem) activeEventItems.push(subItem);
       continue;
     }
-    if (line.includes("[\u62CD\u677F/\u7EA0\u504F]") || line.includes("\u3010\u62CD\u677F/\u7EA0\u504F\u3011") || line.includes("[\u7EA0\u504F]") || line.includes("\u3010\u7EA0\u504F\u3011")) {
-      flushDecision();
-      const cleaned = line.replace(/^(?:[-*]|\d+\.)\s*/, "").replace(/\*\*\[(?:拍板\/)?纠偏\]\*\*\s*/g, "").replace(/\[(?:拍板\/)?纠偏\]\s*/g, "").replace(/【(?:拍板\/)?纠偏】\s*/g, "").trim();
-      const parts = cleaned.split(/\s*→\s*/);
-      activeDecision = {
-        raw: cleaned,
-        from: parts[0] || cleaned,
-        to: parts[1] || "",
-        reason: parts.slice(2).join(" \u2192 ") || ""
-      };
-      decisions.push(activeDecision);
+    const matched = matchInlineTags(line);
+    if (matched) {
+      flushEvent();
+      const statusTag = matched.tags.find((t) => t.kind === "status");
+      const nextTag = matched.tags.find((t) => t.kind === "next");
+      const eventTags = matched.tags.filter((t) => t.kind !== "status" && t.kind !== "next");
+      if (statusTag && matched.cleaned) {
+        lastStreamStatus = matched.cleaned;
+      }
+      if (nextTag && matched.cleaned) {
+        lastStreamNextStep = matched.cleaned;
+      }
+      if (eventTags.length > 0) {
+        const primary = eventTags[0];
+        const kinds = [...new Set(eventTags.map((t) => t.kind))];
+        const parts = matched.cleaned.split(/\s*→\s*/);
+        activeEvent = {
+          kind: primary.kind,
+          label: primary.label,
+          decisionId: primary.decisionId,
+          tags: eventTags,
+          kinds,
+          raw: matched.cleaned,
+          from: parts[0] || matched.cleaned,
+          to: parts[1] || "",
+          reason: parts.slice(2).join(" \u2192 ") || ""
+        };
+        events.push(activeEvent);
+        if (matched.cleaned) lastTimelineItem = matched.cleaned;
+      }
       continue;
     }
-    flushDecision();
+    if (!inTopSection && !isIndented && /^\d+\.\s+/.test(line)) {
+      const plain = line.replace(/^\d+\.\s+/, "").trim();
+      if (plain) lastTimelineItem = plain;
+    }
+    flushEvent();
   }
   flushSnapshotField();
-  flushDecision();
+  flushEvent();
+  if (lastStreamStatus) {
+    assignSnapshotField("status", lastStreamStatus);
+    snapshot.statusFromStream = true;
+  }
+  if (lastStreamNextStep) {
+    snapshot.nextStep = lastStreamNextStep;
+    snapshot.nextStepFromStream = true;
+  }
+  if (!snapshot.conclusion) {
+    const lastAcceptance = [...events].reverse().find((e) => e.kinds?.includes("acceptance"));
+    if (lastAcceptance?.raw) {
+      snapshot.conclusion = lastAcceptance.raw;
+      snapshot.conclusionSource = "acceptance";
+    } else if (lastTimelineItem) {
+      snapshot.conclusion = lastTimelineItem;
+      snapshot.conclusionSource = "timeline";
+    }
+  }
+  snapshot.risks = events.filter((e) => e.kinds?.includes("risk")).map((e) => e.raw).filter(Boolean);
   let statusKind = "active";
-  const st = snapshot.status;
-  if (/已完成|已关闭|done|completed/i.test(st)) statusKind = "done";
-  else if (/阻塞|暂停|blocked|失败/i.test(st)) statusKind = "blocked";
-  else if (/待|未开始|todo/i.test(st)) statusKind = "todo";
+  const st = snapshot.status.trim();
+  const stShort = snapshot.statusShort.trim();
+  if (/^设计中$/i.test(stShort) || /^设计中$/i.test(st)) {
+    statusKind = "designing";
+  } else if (/^进行中$/i.test(stShort) || /^进行中$/i.test(st)) {
+    statusKind = "active";
+  } else if (/^待验收$/i.test(stShort) || /^待验收$/i.test(st)) {
+    statusKind = "review";
+  } else if (/^(?:已阻塞|阻塞中|阻塞)$/i.test(stShort) || /^(?:已阻塞|阻塞中|阻塞)$/i.test(st)) {
+    statusKind = "blocked";
+  } else if (/^已完成$/i.test(stShort) || /^已完成$/i.test(st)) {
+    statusKind = "done";
+  } else if (/待.*(?:验收|选|体验|确认|复看)|待验收|review/i.test(st)) {
+    statusKind = "review";
+  } else if (/阻塞|暂停|blocked|失败/i.test(st)) {
+    statusKind = "blocked";
+  } else if (/设计中|规划中|构思|未开始|待开始|design|todo/i.test(st)) {
+    statusKind = "designing";
+  } else if (/已完成|已关闭|已交付|^完成|done|completed/i.test(st)) {
+    statusKind = "done";
+  }
+  const eventCounts = {
+    total: events.length,
+    decision: 0,
+    correction: 0,
+    rootcause: 0,
+    acceptance: 0,
+    risk: 0,
+    legacy: 0
+  };
+  for (const ev of events) {
+    const kinds = ev.kinds || [ev.kind];
+    for (const k of kinds) {
+      if (k in eventCounts) eventCounts[k] += 1;
+    }
+  }
+  const decisions = events.filter((e) => {
+    const kinds = e.kinds || [e.kind];
+    return kinds.some((k) => k === "decision" || k === "correction" || k === "legacy");
+  });
   const localFiles = [];
+  let draftsInfo = { baseHead: "", trackedFiles: [], drafts: [] };
   if (absDir) {
     const localDir = import_node_path.default.join(absDir, "_local");
     if (import_node_fs.default.existsSync(localDir) && import_node_fs.default.statSync(localDir).isDirectory()) {
@@ -36964,7 +37163,7 @@ function parseTaskProcess(content, relPath, absDir) {
           const stat = import_node_fs.default.statSync(full);
           localFiles.push({
             name,
-            relPath: toPosix(import_node_path.default.join(import_node_path.default.dirname(relPath), "_local", name)),
+            relPath: toPosix(import_node_path.default.join(import_node_path.default.dirname(posixRel), "_local", name)),
             isDir: stat.isDirectory(),
             size: stat.size,
             mtimeMs: stat.mtimeMs
@@ -36972,16 +37171,46 @@ function parseTaskProcess(content, relPath, absDir) {
         }
       } catch {
       }
+      const manifestAbs = import_node_path.default.join(localDir, "drafts", "manifest.json");
+      if (import_node_fs.default.existsSync(manifestAbs) && import_node_fs.default.statSync(manifestAbs).isFile()) {
+        try {
+          const mf = JSON.parse(import_node_fs.default.readFileSync(manifestAbs, "utf8"));
+          const taskBaseRel = toPosix(import_node_path.default.dirname(posixRel));
+          draftsInfo = {
+            baseHead: String(mf.baseHead || ""),
+            trackedFiles: Array.isArray(mf.trackedFiles) ? mf.trackedFiles : [],
+            drafts: Array.isArray(mf.drafts) ? mf.drafts.map((d) => ({
+              id: String(d.id || ""),
+              createdAt: String(d.createdAt || ""),
+              note: String(d.note || ""),
+              autoBackup: !!d.autoBackup,
+              baseHead: String(d.baseHead || ""),
+              treeSha: String(d.treeSha || ""),
+              treeRef: String(d.treeRef || ""),
+              patchRelPath: d.patchFile ? toPosix(import_node_path.default.posix.join(taskBaseRel, "_local", "drafts", String(d.patchFile))) : "",
+              files: Array.isArray(d.files) ? d.files.filter((f) => f && f.status !== "X").map((f) => ({ path: String(f.path || ""), status: String(f.status || "M") })) : [],
+              skippedCount: Array.isArray(d.skippedFiles) ? d.skippedFiles.length : 0,
+              stats: d.stats || {}
+            })) : []
+          };
+        } catch {
+        }
+      }
     }
   }
   return {
-    relPath: toPosix(relPath),
+    relPath: posixRel,
+    taskDirRel: toPosix(import_node_path.default.dirname(posixRel)),
     folderName,
     date: date5,
     title,
     statusKind,
     snapshot,
+    events,
+    eventCounts,
     decisions,
+    changedFiles,
+    draftsInfo,
     localFiles,
     raw: text
   };
@@ -37593,7 +37822,7 @@ function collectHarnessBlueprint() {
     { key: "rules", name: "\u89C4\u5219\u8FB9\u754C\u603B\u7EBF", path: "harness-template/\u89C4\u5219.md", desc: "\u4EFB\u52A1\u7559\u75D5\u5224\u5B9A\u8868\u3001Skill \u6FC0\u6D3B\u95E8\u7981\u3001\u901A\u7528\u9A8C\u6536\u53E3\u5F84", badge: "RULES" },
     { key: "process", name: "\u5DE5\u4F5C\u6D41\u6B63\u6587", path: "harness-template/\u6D41\u7A0B.md", desc: "\u7ECF\u9A8C\u91C7\u7EB3\u534F\u8BAE\u3001\u5355\u6587\u4EF6 process.md\u3001\u529F\u80FD\u5148\u884C\u3001\u770B\u677F\u56DE\u5199", badge: "FLOW" },
     { key: "features", name: "\u529F\u80FD\u603B\u7EB2\u4E0E\u770B\u677F", path: "harness-template/\u529F\u80FD/Index.md", desc: "\u8DE8 task \u590D\u6742\u529F\u80FD\u603B\u7EB2\u3001ADR \u51B3\u7B56\u4E0E\u4E09\u680F\u8FDB\u5EA6\u770B\u677F", badge: "BOARD" },
-    { key: "tasks", name: "\u5355\u6587\u4EF6 Task \u7559\u75D5", path: "harness-template/tasks/README.md", desc: "\u52A8\u5DE5\u8FB9\u754C\u61D2\u5EFA process.md + \u6D3B\u5FEB\u7167 + [\u62CD\u677F/\u7EA0\u504F] + _local/", badge: "TASK" },
+    { key: "tasks", name: "\u5355\u6587\u4EF6 Task \u7559\u75D5", path: "harness-template/tasks/README.md", desc: "\u52A8\u5DE5\u8FB9\u754C\u61D2\u5EFA process.md + \u6D3B\u5FEB\u7167 + \u51B3\u7B56/\u7EA0\u504F/\u6839\u56E0/\u9A8C\u6536/\u98CE\u9669 + \u672B\u5C3E\u5DF2\u6539\u8303\u56F4 + _local/", badge: "TASK" },
     { key: "exp", name: "\u591A\u7EF4\u7ECF\u9A8C\u5E93", path: "harness-template/\u7ECF\u9A8C/index.md", desc: "\u5206\u7C7B\u51C6\u5165\u7ECF\u9A8C + search.py \u96F6\u4F9D\u8D56\u591A\u7EF4\u6E10\u8FDB\u68C0\u7D22", badge: "EXP" },
     { key: "maps", name: "\u4EE3\u7801\u4E0E\u8D44\u6599\u5730\u56FE", path: "harness-template/\u4EE3\u7801\u5730\u56FE/index.md", desc: "\u7B26\u53F7\u5165\u53E3\u8868\u4E0E\u8D44\u6599\u5BFC\u822A\u8868\uFF0C\u907F\u514D\u5168\u4ED3\u626B\u63CF", badge: "MAP" },
     { key: "vcs", name: "\u7248\u672C\u63A7\u5236\u62A4\u680F", path: "harness-template/\u7248\u672C\u63A7\u5236.md", desc: "Git/SVN \u8BFB\u5199\u5B89\u5168\u8FB9\u754C\u3001\u63D0\u4EA4\u6388\u6743\u4E0E\u51ED\u636E\u7EA2\u7EBF", badge: "VCS" }
@@ -37692,6 +37921,98 @@ function getWorkspaceSnapshot() {
     }
   };
 }
+var cachedGitBin = null;
+function resolveGitBinary() {
+  if (cachedGitBin) return cachedGitBin;
+  const binName = process.platform === "win32" ? "git.exe" : "git";
+  const dirs = String(process.env.PATH || process.env.Path || "").split(import_node_path2.default.delimiter).map((d) => d.trim().replace(/^"|"$/g, "")).filter(Boolean);
+  for (const dir of dirs) {
+    const candidate = import_node_path2.default.join(dir, binName);
+    if (import_node_fs2.default.existsSync(candidate)) {
+      cachedGitBin = candidate;
+      return cachedGitBin;
+    }
+  }
+  cachedGitBin = "git";
+  return cachedGitBin;
+}
+function collectTaskGitCommits(taskDirRel, limit = 12) {
+  const cleanDir = toPosix(taskDirRel).replace(/\/+$/, "");
+  if (!cleanDir) return [];
+  const folderName = import_node_path2.default.posix.basename(cleanDir);
+  const FMT = "__COMMIT__%H%x1f%h%x1f%ad%x1f%an%x1f%s";
+  const gitBin = resolveGitBinary();
+  const runReadOnlyGit = (args) => {
+    try {
+      return (0, import_node_child_process.execFileSync)(gitBin, ["-C", REPO_ROOT, "-c", "core.quotepath=false", ...args], {
+        encoding: "utf8",
+        timeout: 3e3,
+        windowsHide: true,
+        stdio: ["ignore", "pipe", "ignore"]
+      });
+    } catch {
+      return "";
+    }
+  };
+  const parseLogOutput = (raw, matchBy) => {
+    const out = [];
+    if (!raw) return out;
+    const chunks = raw.split("__COMMIT__").filter((c) => c.trim());
+    for (const chunk of chunks) {
+      const lines = chunk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+      const fields = lines[0].split("");
+      if (fields.length < 5) continue;
+      const statLine = lines.slice(1).find((l) => /\d+\s+file/.test(l)) || "";
+      out.push({
+        sha: fields[0],
+        shortSha: fields[1],
+        date: fields[2],
+        author: fields[3],
+        subject: fields.slice(4).join(" "),
+        stat: statLine,
+        matchBy
+      });
+    }
+    return out;
+  };
+  const byTrailer = parseLogOutput(
+    runReadOnlyGit([
+      "log",
+      "-n",
+      String(limit),
+      "--date=format:%Y-%m-%d %H:%M",
+      "--fixed-strings",
+      `--grep=${folderName}`,
+      `--format=${FMT}`,
+      "--shortstat"
+    ]),
+    "trailer"
+  );
+  const byPath = parseLogOutput(
+    runReadOnlyGit([
+      "log",
+      "-n",
+      String(limit),
+      "--date=format:%Y-%m-%d %H:%M",
+      `--format=${FMT}`,
+      "--shortstat",
+      "--",
+      cleanDir
+    ]),
+    "path"
+  );
+  const merged = /* @__PURE__ */ new Map();
+  for (const item of [...byTrailer, ...byPath]) {
+    const existing = merged.get(item.sha);
+    if (!existing) {
+      merged.set(item.sha, item);
+    } else if (existing.matchBy !== item.matchBy) {
+      existing.matchBy = "both";
+    }
+  }
+  return [...merged.values()].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, limit);
+}
 function inspectFile(relPath) {
   const { abs, rel } = resolveRepoFile(relPath);
   if (!import_node_fs2.default.existsSync(abs) || !import_node_fs2.default.statSync(abs).isFile()) {
@@ -37707,6 +38028,7 @@ function inspectFile(relPath) {
   let structured = null;
   if (widgetType === "task-process") {
     structured = parseTaskProcess(raw, rel, import_node_path2.default.dirname(abs));
+    structured.gitCommits = collectTaskGitCommits(structured.taskDirRel || import_node_path2.default.posix.dirname(rel));
   } else if (widgetType === "feature-board") {
     structured = parseBoardDataJs(raw, rel);
   } else if (widgetType === "feature-index" || widgetType === "harness-map") {
@@ -37895,6 +38217,9 @@ server.registerTool(
     _meta: {
       ui: {
         resourceUri: APP_URI
+      },
+      "openai/ui": {
+        entrypoints: [{ type: "thread" }]
       },
       "com.google.antigravity/ui": {
         entrypoints: [

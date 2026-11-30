@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFile } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
 import {
   classifyFile,
@@ -512,7 +512,7 @@ function collectHarnessBlueprint() {
     { key: 'rules', name: '规则边界总线', path: 'harness-template/规则.md', desc: '任务留痕判定表、Skill 激活门禁、通用验收口径', badge: 'RULES' },
     { key: 'process', name: '工作流正文', path: 'harness-template/流程.md', desc: '经验采纳协议、单文件 process.md、功能先行、看板回写', badge: 'FLOW' },
     { key: 'features', name: '功能总纲与看板', path: 'harness-template/功能/Index.md', desc: '跨 task 复杂功能总纲、ADR 决策与三栏进度看板', badge: 'BOARD' },
-    { key: 'tasks', name: '单文件 Task 留痕', path: 'harness-template/tasks/README.md', desc: '动工边界懒建 process.md + 活快照 + [拍板/纠偏] + _local/', badge: 'TASK' },
+    { key: 'tasks', name: '单文件 Task 留痕', path: 'harness-template/tasks/README.md', desc: '动工边界懒建 process.md + 活快照 + 决策/纠偏/根因/验收/风险 + 末尾已改范围 + _local/', badge: 'TASK' },
     { key: 'exp', name: '多维经验库', path: 'harness-template/经验/index.md', desc: '分类准入经验 + search.py 零依赖多维渐进检索', badge: 'EXP' },
     { key: 'maps', name: '代码与资料地图', path: 'harness-template/代码地图/index.md', desc: '符号入口表与资料导航表，避免全仓扫描', badge: 'MAP' },
     { key: 'vcs', name: '版本控制护栏', path: 'harness-template/版本控制.md', desc: 'Git/SVN 读写安全边界、提交授权与凭据红线', badge: 'VCS' },
@@ -624,6 +624,115 @@ export function getWorkspaceSnapshot() {
   };
 }
 
+let cachedGitBin = null;
+function resolveGitBinary() {
+  if (cachedGitBin) return cachedGitBin;
+  const binName = process.platform === 'win32' ? 'git.exe' : 'git';
+  const dirs = String(process.env.PATH || process.env.Path || '')
+    .split(path.delimiter)
+    .map((d) => d.trim().replace(/^"|"$/g, ''))
+    .filter(Boolean);
+  for (const dir of dirs) {
+    const candidate = path.join(dir, binName);
+    if (fs.existsSync(candidate)) {
+      cachedGitBin = candidate;
+      return cachedGitBin;
+    }
+  }
+  cachedGitBin = 'git';
+  return cachedGitBin;
+}
+
+/**
+ * Read-only Git commit association for a task: matches commits referencing the task folder
+ * in their commit message (e.g., "Task: tasks/...") OR modifying files under the task directory.
+ */
+export function collectTaskGitCommits(taskDirRel, limit = 12) {
+  const cleanDir = toPosix(taskDirRel).replace(/\/+$/, '');
+  if (!cleanDir) return [];
+  const folderName = path.posix.basename(cleanDir);
+  const FMT = '__COMMIT__%H%x1f%h%x1f%ad%x1f%an%x1f%s';
+  const gitBin = resolveGitBinary();
+
+  const runReadOnlyGit = (args) => {
+    try {
+      return execFileSync(gitBin, ['-C', REPO_ROOT, '-c', 'core.quotepath=false', ...args], {
+        encoding: 'utf8',
+        timeout: 3000,
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
+    } catch {
+      return '';
+    }
+  };
+
+  const parseLogOutput = (raw, matchBy) => {
+    const out = [];
+    if (!raw) return out;
+    const chunks = raw.split('__COMMIT__').filter((c) => c.trim());
+    for (const chunk of chunks) {
+      const lines = chunk.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) continue;
+      const fields = lines[0].split('\x1f');
+      if (fields.length < 5) continue;
+      const statLine = lines.slice(1).find((l) => /\d+\s+file/.test(l)) || '';
+      out.push({
+        sha: fields[0],
+        shortSha: fields[1],
+        date: fields[2],
+        author: fields[3],
+        subject: fields.slice(4).join(' '),
+        stat: statLine,
+        matchBy,
+      });
+    }
+    return out;
+  };
+
+  const byTrailer = parseLogOutput(
+    runReadOnlyGit([
+      'log',
+      '-n',
+      String(limit),
+      '--date=format:%Y-%m-%d %H:%M',
+      '--fixed-strings',
+      `--grep=${folderName}`,
+      `--format=${FMT}`,
+      '--shortstat',
+    ]),
+    'trailer',
+  );
+
+  const byPath = parseLogOutput(
+    runReadOnlyGit([
+      'log',
+      '-n',
+      String(limit),
+      '--date=format:%Y-%m-%d %H:%M',
+      `--format=${FMT}`,
+      '--shortstat',
+      '--',
+      cleanDir,
+    ]),
+    'path',
+  );
+
+  const merged = new Map();
+  for (const item of [...byTrailer, ...byPath]) {
+    const existing = merged.get(item.sha);
+    if (!existing) {
+      merged.set(item.sha, item);
+    } else if (existing.matchBy !== item.matchBy) {
+      existing.matchBy = 'both';
+    }
+  }
+
+  return [...merged.values()]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    .slice(0, limit);
+}
+
 /**
  * Open any repo-relative file and return both raw content and dedicated structured widget payload.
  */
@@ -643,6 +752,7 @@ export function inspectFile(relPath) {
   let structured = null;
   if (widgetType === 'task-process') {
     structured = parseTaskProcess(raw, rel, path.dirname(abs));
+    structured.gitCommits = collectTaskGitCommits(structured.taskDirRel || path.posix.dirname(rel));
   } else if (widgetType === 'feature-board') {
     structured = parseBoardDataJs(raw, rel);
   } else if (widgetType === 'feature-index' || widgetType === 'harness-map') {

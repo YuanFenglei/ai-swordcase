@@ -88,6 +88,9 @@ server.registerTool(
       ui: {
         resourceUri: APP_URI,
       },
+      'openai/ui': {
+        entrypoints: [{ type: 'thread' }],
+      },
       'com.google.antigravity/ui': {
         entrypoints: [
           { type: 'aux_pane', title: '万剑匣工作台' },

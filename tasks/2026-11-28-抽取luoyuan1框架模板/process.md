@@ -1,30 +1,54 @@
 # 任务：抽取 luoyuan1 Harness 框架为独立可复用模板
 
-1. **归属**：无（工作台通用基础设施）
-2. **状态**：已完成（36 个文件全部就绪，4 项脚本验收 + 脱敏扫描 + 链接锚点检查全部 0 错误）
-3. **当前结论与未测边界**：
-    1. 已将 `luoyuan1` 框架去个性化、去业务/公司/图谱耦合后抽入 `harness-template/`，复制改名即可作为独立项目工作区被 AI 启用。
-    2. 尚未在实际新建项目中做一次跨多轮长任务的端到端演练。
-4. **改动切片**：新建 `harness-template/`（36 个文件，覆盖入口 `AGENTS.md`/`CLAUDE.md`/`README.md`/`index.md`、治理 `规则.md`/`流程.md`/`版本控制.md`、`tasks/`、`功能/`、`经验/`、`代码地图/`、`资料地图/`、`工具/board_data.py` 与 4 个框架通用 Skill）。
-5. **下一步**：
-    1. 用户按需复制 `harness-template/` 改名为目标项目名即可启用。
-    2. 如需微调默认模板字段或补充项目规范再另行迭代。
+1. **归属**：无，属工作区通用基础设施。
+2. **本轮范围**：从 luoyuan1 抽取可独立复制的 Harness 模板。
 
-## 关键拍板与边界
+## 过程记录
 
-1. **[拍板/纠偏]** 抽取范围收敛：
-    1. 初版计划一并抽取 `功能/关系图谱/` 与 `skills/relation-graph/` → 彻底剔除关系图谱/知识图谱相关全部文件、引用与校验域，且非框架本身的私有 Skill 均不包含。
-    2. 只保留功能、task、经验与 `AGENTS.md` 入口体系 → 降低新项目工作区复杂度，保持模板轻快自洽。
+1. **[决策-01]** 初版计划抽取关系图谱。最终范围收敛为功能、任务、经验与 AGENTS.md 入口体系，移除关系图谱文件、引用和校验域，剔除项目私有 Skill。
+2. 在 `harness-template/` 整理 36 个文件，覆盖入口、治理规则、功能、经验、代码与资料地图、看板工具和 4 个通用 Skill。新项目可复制目录后改名启用。
+3. **[验收]** 经验检索 `--check` 与 `--facets` 均以 0 退出，空库校验零错误。功能总纲检查得到 0 张卡片、0 条漂移。
+4. **[验收]** 看板契约检查 0 FAIL，空模板缺少子看板产生 1 条预期警告。C4 渲染脚本的帮助入口以 0 退出。
+5. **[验收]** 脱敏扫描无残留，相对链接与标题锚点无断链。入口 AGENTS.md 与 CLAUDE.md 字节一致，已清理模板内的 Python 缓存。
+6. **[风险]** 当时未在新项目上演练跨多轮长任务。
+7. **[状态]** 已完成
 
-## 验收结果
+## 已改范围
 
-1. `python 经验/检索/search.py --check` / `--facets`：exit 0，`checked: 0, errors: []`。
-2. `python skills/feature-overview/scripts/校验并同步总纲.py --check`：exit 0，总纲卡片 0 张，漂移 0 条。
-3. `python skills/board-contract/scripts/校验功能数据.py`：
-    1. exit 0，全绿，0 FAIL。
-    2. 初始化无子看板仅 1 条预期 WARN。
-4. `python skills/html-deliverable/scripts/render_c4_plantuml.py --help`：exit 0。
-5. 全目录与模板卫生检查：
-    1. 全目录脱敏扫描与 Markdown 相对路径/标题锚点审计：0 残留、0 断链。
-    2. `AGENTS.md` 与 `CLAUDE.md` 字节一致。
-    3. 已清理模板内 `__pycache__`。
+- [harness-template/.gitignore](../../harness-template/.gitignore)
+- [harness-template/AGENTS.md](../../harness-template/AGENTS.md)
+- [harness-template/CLAUDE.md](../../harness-template/CLAUDE.md)
+- [harness-template/README.md](../../harness-template/README.md)
+- [harness-template/index.md](../../harness-template/index.md)
+- [harness-template/skills/board-contract/SKILL.md](../../harness-template/skills/board-contract/SKILL.md)
+- [harness-template/skills/board-contract/scripts/校验功能数据.py](../../harness-template/skills/board-contract/scripts/校验功能数据.py)
+- [harness-template/skills/c4-modeling/SKILL.md](../../harness-template/skills/c4-modeling/SKILL.md)
+- [harness-template/skills/c4-modeling/references/behavior-decision-modeling.md](../../harness-template/skills/c4-modeling/references/behavior-decision-modeling.md)
+- [harness-template/skills/feature-overview/SKILL.md](../../harness-template/skills/feature-overview/SKILL.md)
+- [harness-template/skills/feature-overview/scripts/校验并同步总纲.py](../../harness-template/skills/feature-overview/scripts/校验并同步总纲.py)
+- [harness-template/skills/html-deliverable/SKILL.md](../../harness-template/skills/html-deliverable/SKILL.md)
+- [harness-template/skills/html-deliverable/examples.md](../../harness-template/skills/html-deliverable/examples.md)
+- [harness-template/skills/html-deliverable/recipes.md](../../harness-template/skills/html-deliverable/recipes.md)
+- [harness-template/skills/html-deliverable/scripts/render_c4_plantuml.py](../../harness-template/skills/html-deliverable/scripts/render_c4_plantuml.py)
+- [harness-template/skills/html-deliverable/templates/功能看板引擎.js](../../harness-template/skills/html-deliverable/templates/功能看板引擎.js)
+- [harness-template/skills/html-deliverable/templates/功能看板数据样例.data.js](../../harness-template/skills/html-deliverable/templates/功能看板数据样例.data.js)
+- [harness-template/skills/html-deliverable/templates/功能看板模板.html](../../harness-template/skills/html-deliverable/templates/功能看板模板.html)
+- [harness-template/skills/index.md](../../harness-template/skills/index.md)
+- [harness-template/tasks/README.md](../../harness-template/tasks/README.md)
+- [harness-template/代码地图/index.md](../../harness-template/代码地图/index.md)
+- [harness-template/功能/ADR/00-ADR模板.md](../../harness-template/功能/ADR/00-ADR模板.md)
+- [harness-template/功能/AGENTS.md](../../harness-template/功能/AGENTS.md)
+- [harness-template/功能/Index.md](../../harness-template/功能/Index.md)
+- [harness-template/功能/看板.data.js](../../harness-template/功能/看板.data.js)
+- [harness-template/功能/看板.html](../../harness-template/功能/看板.html)
+- [harness-template/工具/board_data.py](../../harness-template/工具/board_data.py)
+- [harness-template/流程.md](../../harness-template/流程.md)
+- [harness-template/版本控制.md](../../harness-template/版本控制.md)
+- [harness-template/经验/index.md](../../harness-template/经验/index.md)
+- [harness-template/经验/整理状态.md](../../harness-template/经验/整理状态.md)
+- [harness-template/经验/检索/README.md](../../harness-template/经验/检索/README.md)
+- [harness-template/经验/检索/search.py](../../harness-template/经验/检索/search.py)
+- [harness-template/经验/检索/条目.json](../../harness-template/经验/检索/条目.json)
+- [harness-template/规则.md](../../harness-template/规则.md)
+- [harness-template/资料地图/index.md](../../harness-template/资料地图/index.md)
+- [任务记录](process.md)

@@ -114,7 +114,7 @@ async function loadFileTree() {
   }
 }
 
-async function openFileTab(relPath, { autoOpened = false } = {}) {
+async function openFileTab(relPath, { autoOpened = false, showSource = false } = {}) {
   const clean = String(relPath || '').replace(/\\/g, '/').replace(/^\/+/, '');
   if (!clean) return;
   const tabId = `file:${clean}`;
@@ -128,10 +128,12 @@ async function openFileTab(relPath, { autoOpened = false } = {}) {
       file: null,
       mode: 'preview',
       activeZone: null,
+      eventFilter: 'all',
       draft: null,
     };
     state.openTabs = [...state.openTabs.slice(-5), tab];
   }
+  if (showSource) tab.mode = 'edit';
   state.activeTabId = tabId;
   if (window.innerWidth < 680) state.railCollapsed = true;
   render();
@@ -230,6 +232,7 @@ async function pushPreviewModal(relPath, { reset = false } = {}) {
     loading: true,
     error: null,
     activeZone: null,
+    eventFilter: 'all',
     boardZone: 'progress',
     boardHorizon: 'all',
   };
@@ -385,8 +388,13 @@ async function copyPromptForChat({ promptText, relPath = '' }) {
   }
 }
 
-async function openInHostAuxPane(fileUri) {
+async function openInHostAuxPane(fileUri, relPath) {
   if (!fileUri) return;
+  const openSource = () => {
+    closeAllPreviewModals();
+    return openFileTab(relPath, { showSource: true });
+  };
+  if (/codex|chatgpt|openai/i.test(app.getHostVersion()?.name || '')) return openSource();
   try {
     const res = await app.request(
       {
@@ -395,11 +403,9 @@ async function openInHostAuxPane(fileUri) {
       },
       z.object({ isError: z.boolean().optional() }).passthrough(),
     );
-    if (res?.isError) {
-      showToast('当前全页模式不支持侧栏文件打开，请切换侧边栏模式');
-    }
+    if (res?.isError) return openSource();
   } catch {
-    showToast('宿主暂不支持 toggle-aux-pane 扩展');
+    return openSource();
   }
 }
 
@@ -632,7 +638,7 @@ function render() {
                     <button class="seg-btn ${activeFileTab.mode === 'edit' ? 'active' : ''}" data-action="set-file-mode" data-val="edit">${ICONS.edit} 编辑</button>
                   </div>
                   <button class="icon-btn bordered" title="复制文件引用到聊天框（不会自动发送）" data-copy-prompt-file="${escapeHtml(activeFileTab.relPath)}" data-copy-label="引用文件：${escapeHtml(activeFileTab.title)}">${ICONS.context}</button>
-                  <button class="icon-btn bordered" title="在宿主侧栏打开原文件" data-action="open-in-host" data-uri="${escapeHtml(activeFileTab.file.fileUri)}">${ICONS.external}</button>
+                  <button class="icon-btn bordered" title="打开原文件" data-action="open-in-host" data-uri="${escapeHtml(activeFileTab.file.fileUri)}" data-rel="${escapeHtml(activeFileTab.relPath)}">${ICONS.external}</button>
                 `
                 : `
                   <button class="follow-chip ${state.autoFollow ? 'on' : ''}" data-action="toggle-follow" title="检测到本地目录变更时自动切到对应专属控件">
@@ -785,6 +791,17 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  const copyTextEl = e.target.closest('[data-copy-prompt-text]');
+  if (copyTextEl) {
+    e.stopPropagation();
+    const promptText = copyTextEl.getAttribute('data-copy-prompt-text') || '';
+    const relPath = copyTextEl.getAttribute('data-copy-rel') || '';
+    if (promptText) {
+      copyPromptForChat({ promptText, relPath });
+    }
+    return;
+  }
+
   const copyFileEl = e.target.closest('[data-copy-prompt-file]');
   if (copyFileEl) {
     e.stopPropagation();
@@ -897,6 +914,20 @@ document.addEventListener('click', (e) => {
       }
       break;
     }
+    case 'set-tab-event-filter': {
+      const val = actionEl.getAttribute('data-val') || 'all';
+      if (actionEl.closest('.preview-modal') && state.previewStack.length > 0) {
+        state.previewStack[state.previewStack.length - 1].eventFilter = val;
+        syncPreviewModalInPlace();
+        break;
+      }
+      const tab = state.openTabs.find((t) => t.id === state.activeTabId);
+      if (tab) {
+        tab.eventFilter = val;
+        render();
+      }
+      break;
+    }
     case 'set-exp-tab':
       state.expTab = actionEl.getAttribute('data-val');
       render();
@@ -929,7 +960,7 @@ document.addEventListener('click', (e) => {
       saveActiveFile();
       break;
     case 'open-in-host':
-      openInHostAuxPane(actionEl.getAttribute('data-uri'));
+      openInHostAuxPane(actionEl.getAttribute('data-uri'), actionEl.getAttribute('data-rel'));
       break;
     case 'open-search':
       state.searchOpen = true;

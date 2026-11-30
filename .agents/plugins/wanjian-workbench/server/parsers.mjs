@@ -28,6 +28,7 @@ export function classifyFile(relPath) {
   if (/(^|\/)(AGENTS|CLAUDE|规则|流程|版本控制)\.md$/i.test(p)) return 'harness-rule';
   if (/(^|\/)(代码地图|资料地图)\/index\.md$/i.test(p)) return 'harness-map';
   if (/^projects\/[^/]+\/canon\.md$/i.test(p)) return 'game-canon';
+  if (lower.endsWith('.patch') || lower.endsWith('.diff')) return 'diff';
   if (lower.endsWith('.html')) return 'html-deliverable';
   if (lower.endsWith('.md')) return 'markdown';
   if (lower.endsWith('.json') || lower.endsWith('.js') || lower.endsWith('.mjs') || lower.endsWith('.py') || lower.endsWith('.gd') || lower.endsWith('.ts') || lower.endsWith('.tsx')) {
@@ -48,6 +49,7 @@ export function widgetBadge(widgetType) {
     'harness-rule': { label: '规则', tone: 'rose' },
     'harness-map': { label: '地图', tone: 'teal' },
     'game-canon': { label: 'CANON', tone: 'amber' },
+    diff: { label: 'PATCH', tone: 'sky' },
     'html-deliverable': { label: 'HTML', tone: 'mint' },
     markdown: { label: 'MD', tone: 'slate' },
     code: { label: 'CODE', tone: 'zinc' },
@@ -132,13 +134,14 @@ export function extractMdSummary(content, fallbackTitle = '') {
 }
 
 /**
- * Parse a task process.md file into structured live snapshot + [拍板/纠偏] decisions + sections.
+ * Parse a task process.md file into structured live snapshot + single-word event tags + changed files.
  */
 export function parseTaskProcess(content, relPath, absDir) {
   const text = String(content || '').replace(/^\uFEFF/, '');
   const lines = text.split(/\r?\n/);
 
-  const folderName = path.basename(path.dirname(relPath));
+  const posixRel = toPosix(relPath);
+  const folderName = path.basename(path.dirname(posixRel));
   const dateMatch = folderName.match(/^(\d{4}-\d{2}-\d{2})-(.+)$/);
   let title = dateMatch ? dateMatch[2] : folderName;
   const date = dateMatch ? dateMatch[1] : '';
@@ -150,11 +153,16 @@ export function parseTaskProcess(content, relPath, absDir) {
     status: '',
     statusShort: '',
     statusDetail: '',
+    statusFromStream: false,
     branch: '',
+    scope: '',
     conclusion: '',
+    conclusionSource: '',
+    risks: [],
     changedSlice: '',
     changedGroups: [],
     nextStep: '',
+    nextStepFromStream: false,
   };
 
   function splitLeadAndParen(val) {
@@ -162,6 +170,25 @@ export function parseTaskProcess(content, relPath, absDir) {
     const m = s.match(/^([^（(]+?)\s*[（(](.+)[）)]\s*$/);
     if (m) return { short: m[1].trim(), detail: m[2].trim() };
     return { short: s, detail: '' };
+  }
+
+  function resolveRelativeRepoPath(baseRel, rawHref) {
+    const href = String(rawHref || '').trim();
+    if (!href || /^(?:https?:|mailto:|file:|#)/i.test(href)) return '';
+    const noHash = href.split('#')[0].split('?')[0].trim();
+    if (!noHash) return '';
+    let decoded = noHash;
+    try {
+      decoded = decodeURIComponent(noHash);
+    } catch {
+      // keep raw
+    }
+    const baseDir = path.posix.dirname(toPosix(baseRel));
+    const normalized = path.posix.normalize(path.posix.join(baseDir, decoded.replace(/\\/g, '/')));
+    if (!normalized || normalized === '.' || normalized.startsWith('../') || normalized.startsWith('/')) {
+      return '';
+    }
+    return normalized;
   }
 
   function parseChangedSliceGroups(rawSlice) {
@@ -199,12 +226,90 @@ export function parseTaskProcess(content, relPath, absDir) {
     });
   }
 
-  const decisions = [];
+  function matchInlineTags(trimmedLine) {
+    const bodyWithoutBullet = trimmedLine.replace(/^(?:[-*]|\d+\.)\s*/, '');
+    const leadPrefix = bodyWithoutBullet.match(/^(【[^】]+】\s*)/);
+    let rest = leadPrefix ? bodyWithoutBullet.slice(leadPrefix[1].length) : bodyWithoutBullet;
+    const prefixText = leadPrefix ? leadPrefix[1] : '';
+
+    const patterns = [
+      {
+        kind: 'status',
+        regex: /^(?:\*\*)?(?:\[|【)状态(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'status', label: '状态', decisionId: '' }),
+      },
+      {
+        kind: 'next',
+        regex: /^(?:\*\*)?(?:\[|【)下一步(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'next', label: '下一步', decisionId: '' }),
+      },
+      {
+        kind: 'decision',
+        regex: /^(?:\*\*)?(?:\[|【)决策(?:[-－—:\s]+([^\]】]+))?(?:\]|】)(?:\*\*)?\s*/,
+        build: (m) => {
+          const id = (m[1] || '').trim();
+          return { kind: 'decision', label: id ? `决策-${id}` : '决策', decisionId: id };
+        },
+      },
+      {
+        kind: 'legacy',
+        regex: /^(?:\*\*)?(?:\[|【)拍板\/纠偏(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'legacy', label: '拍板/纠偏', decisionId: '' }),
+      },
+      {
+        kind: 'correction',
+        regex: /^(?:\*\*)?(?:\[|【)纠偏(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'correction', label: '纠偏', decisionId: '' }),
+      },
+      {
+        kind: 'rootcause',
+        regex: /^(?:\*\*)?(?:\[|【)(?:根因(?:实测|\/踩坑)?|踩坑)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'rootcause', label: '根因', decisionId: '' }),
+      },
+      {
+        kind: 'acceptance',
+        regex: /^(?:\*\*)?(?:\[|【)(?:验收|验证(?:\/验收)?)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'acceptance', label: '验收', decisionId: '' }),
+      },
+      {
+        kind: 'risk',
+        regex: /^(?:\*\*)?(?:\[|【)(?:风险(?:\/阻塞)?|阻塞)(?:\]|】)(?:\*\*)?\s*/,
+        build: () => ({ kind: 'risk', label: '风险', decisionId: '' }),
+      },
+    ];
+
+    const matchedTags = [];
+    while (true) {
+      let hit = false;
+      for (const p of patterns) {
+        const m = rest.match(p.regex);
+        if (m) {
+          matchedTags.push(p.build(m));
+          rest = rest.slice(m[0].length);
+          hit = true;
+          break;
+        }
+      }
+      if (!hit) break;
+    }
+
+    if (matchedTags.length === 0) return null;
+    const cleaned = `${prefixText}${rest}`.trim();
+    return { tags: matchedTags, cleaned };
+  }
+
+  const events = [];
+  const changedFiles = [];
+  const seenChangedPaths = new Set();
   let inTopSection = true;
+  let currentH2 = '';
   let activeSnapshotField = null;
   let activeSnapshotItems = [];
-  let activeDecision = null;
-  let activeDecisionItems = [];
+  let activeEvent = null;
+  let activeEventItems = [];
+  let lastStreamStatus = '';
+  let lastStreamNextStep = '';
+  let lastTimelineItem = '';
 
   function assignSnapshotField(field, val) {
     const v = String(val || '').trim();
@@ -221,8 +326,11 @@ export function parseTaskProcess(content, relPath, absDir) {
       snapshot.statusDetail = sp.detail;
     } else if (field === 'branch') {
       snapshot.branch = v;
+    } else if (field === 'scope') {
+      snapshot.scope = v;
     } else if (field === 'conclusion') {
       snapshot.conclusion = v;
+      snapshot.conclusionSource = 'top';
     } else if (field === 'changedSlice') {
       snapshot.changedSlice = v;
       snapshot.changedGroups = parseChangedSliceGroups(v);
@@ -239,24 +347,25 @@ export function parseTaskProcess(content, relPath, absDir) {
     activeSnapshotItems = [];
   }
 
-  function flushDecision() {
-    if (activeDecision && activeDecisionItems.length > 0) {
-      const joined = activeDecisionItems.join('；');
-      const combined = activeDecision.raw ? `${activeDecision.raw} ${joined}` : joined;
+  function flushEvent() {
+    if (activeEvent && activeEventItems.length > 0) {
+      const joined = activeEventItems.join('；');
+      const combined = activeEvent.raw ? `${activeEvent.raw} ${joined}` : joined;
       const parts = combined.split(/\s*→\s*/);
-      activeDecision.raw = combined;
-      activeDecision.from = parts[0] || combined;
-      activeDecision.to = parts[1] || '';
-      activeDecision.reason = parts.slice(2).join(' → ') || '';
+      activeEvent.raw = combined;
+      activeEvent.from = parts[0] || combined;
+      activeEvent.to = parts[1] || '';
+      activeEvent.reason = parts.slice(2).join(' → ') || '';
     }
-    activeDecision = null;
-    activeDecisionItems = [];
+    activeEvent = null;
+    activeEventItems = [];
   }
 
   function detectSnapshotField(key) {
     if (key.includes('归属')) return 'owner';
     if (key.includes('状态')) return 'status';
     if (key.includes('分支') || key.includes('工作副本')) return 'branch';
+    if (key.includes('范围')) return 'scope';
     if (key.includes('结论') || key.includes('边界')) return 'conclusion';
     if (key.includes('改动') || key.includes('切片')) return 'changedSlice';
     if (key.includes('下一步') || key.includes('下次使用')) return 'nextStep';
@@ -270,14 +379,16 @@ export function parseTaskProcess(content, relPath, absDir) {
 
     if (line.startsWith('# ')) {
       flushSnapshotField();
-      flushDecision();
-      title = line.slice(2).replace(/^任务[:：]\s*/, '').trim();
+      flushEvent();
+      title = line.slice(2).replace(/^任务(?:留痕)?[:：]\s*/, '').trim();
       continue;
     }
     if (line.startsWith('## ')) {
       flushSnapshotField();
-      flushDecision();
+      flushEvent();
       inTopSection = false;
+      currentH2 = line.slice(3).trim();
+      continue;
     }
 
     if (inTopSection) {
@@ -307,50 +418,145 @@ export function parseTaskProcess(content, relPath, absDir) {
       flushSnapshotField();
     }
 
-    if (isIndented && activeDecision) {
+    // Trailing "## 已改范围" file link list
+    if (/^(?:已改范围|改动范围)$/.test(currentH2)) {
+      const linkMatches = [...line.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+      for (const lm of linkMatches) {
+        const resolved = resolveRelativeRepoPath(posixRel, lm[2]);
+        if (resolved && !seenChangedPaths.has(resolved)) {
+          seenChangedPaths.add(resolved);
+          changedFiles.push({
+            label: lm[1].trim(),
+            relPath: resolved,
+            rawHref: lm[2].trim(),
+          });
+        }
+      }
+      continue;
+    }
+
+    if (isIndented && activeEvent) {
       const subItem = line.replace(/^(?:[-*]|\d+\.)\s*/, '').trim();
-      if (subItem) activeDecisionItems.push(subItem);
+      if (subItem) activeEventItems.push(subItem);
       continue;
     }
 
-    if (
-      line.includes('[拍板/纠偏]') ||
-      line.includes('【拍板/纠偏】') ||
-      line.includes('[纠偏]') ||
-      line.includes('【纠偏】')
-    ) {
-      flushDecision();
-      const cleaned = line
-        .replace(/^(?:[-*]|\d+\.)\s*/, '')
-        .replace(/\*\*\[(?:拍板\/)?纠偏\]\*\*\s*/g, '')
-        .replace(/\[(?:拍板\/)?纠偏\]\s*/g, '')
-        .replace(/【(?:拍板\/)?纠偏】\s*/g, '')
-        .trim();
-      const parts = cleaned.split(/\s*→\s*/);
-      activeDecision = {
-        raw: cleaned,
-        from: parts[0] || cleaned,
-        to: parts[1] || '',
-        reason: parts.slice(2).join(' → ') || '',
-      };
-      decisions.push(activeDecision);
+    const matched = matchInlineTags(line);
+    if (matched) {
+      flushEvent();
+      const statusTag = matched.tags.find((t) => t.kind === 'status');
+      const nextTag = matched.tags.find((t) => t.kind === 'next');
+      const eventTags = matched.tags.filter((t) => t.kind !== 'status' && t.kind !== 'next');
+
+      if (statusTag && matched.cleaned) {
+        lastStreamStatus = matched.cleaned;
+      }
+      if (nextTag && matched.cleaned) {
+        lastStreamNextStep = matched.cleaned;
+      }
+
+      if (eventTags.length > 0) {
+        const primary = eventTags[0];
+        const kinds = [...new Set(eventTags.map((t) => t.kind))];
+        const parts = matched.cleaned.split(/\s*→\s*/);
+        activeEvent = {
+          kind: primary.kind,
+          label: primary.label,
+          decisionId: primary.decisionId,
+          tags: eventTags,
+          kinds,
+          raw: matched.cleaned,
+          from: parts[0] || matched.cleaned,
+          to: parts[1] || '',
+          reason: parts.slice(2).join(' → ') || '',
+        };
+        events.push(activeEvent);
+        if (matched.cleaned) lastTimelineItem = matched.cleaned;
+      }
       continue;
     }
 
-    flushDecision();
+    if (!inTopSection && !isIndented && /^\d+\.\s+/.test(line)) {
+      const plain = line.replace(/^\d+\.\s+/, '').trim();
+      if (plain) lastTimelineItem = plain;
+    }
+
+    flushEvent();
   }
 
   flushSnapshotField();
-  flushDecision();
+  flushEvent();
 
+  // Derive live snapshot from append-only stream when present (backward compatible with top snapshot)
+  if (lastStreamStatus) {
+    assignSnapshotField('status', lastStreamStatus);
+    snapshot.statusFromStream = true;
+  }
+  if (lastStreamNextStep) {
+    snapshot.nextStep = lastStreamNextStep;
+    snapshot.nextStepFromStream = true;
+  }
+  if (!snapshot.conclusion) {
+    const lastAcceptance = [...events].reverse().find((e) => e.kinds?.includes('acceptance'));
+    if (lastAcceptance?.raw) {
+      snapshot.conclusion = lastAcceptance.raw;
+      snapshot.conclusionSource = 'acceptance';
+    } else if (lastTimelineItem) {
+      snapshot.conclusion = lastTimelineItem;
+      snapshot.conclusionSource = 'timeline';
+    }
+  }
+  snapshot.risks = events.filter((e) => e.kinds?.includes('risk')).map((e) => e.raw).filter(Boolean);
+
+  // Canonical 5-state classification: 设计中 / 进行中 / 待验收 / 已阻塞 / 已完成
   let statusKind = 'active';
-  const st = snapshot.status;
-  if (/已完成|已关闭|done|completed/i.test(st)) statusKind = 'done';
-  else if (/阻塞|暂停|blocked|失败/i.test(st)) statusKind = 'blocked';
-  else if (/待|未开始|todo/i.test(st)) statusKind = 'todo';
+  const st = snapshot.status.trim();
+  const stShort = snapshot.statusShort.trim();
+  if (/^设计中$/i.test(stShort) || /^设计中$/i.test(st)) {
+    statusKind = 'designing';
+  } else if (/^进行中$/i.test(stShort) || /^进行中$/i.test(st)) {
+    statusKind = 'active';
+  } else if (/^待验收$/i.test(stShort) || /^待验收$/i.test(st)) {
+    statusKind = 'review';
+  } else if (/^(?:已阻塞|阻塞中|阻塞)$/i.test(stShort) || /^(?:已阻塞|阻塞中|阻塞)$/i.test(st)) {
+    statusKind = 'blocked';
+  } else if (/^已完成$/i.test(stShort) || /^已完成$/i.test(st)) {
+    statusKind = 'done';
+  } else if (/待.*(?:验收|选|体验|确认|复看)|待验收|review/i.test(st)) {
+    statusKind = 'review';
+  } else if (/阻塞|暂停|blocked|失败/i.test(st)) {
+    statusKind = 'blocked';
+  } else if (/设计中|规划中|构思|未开始|待开始|design|todo/i.test(st)) {
+    statusKind = 'designing';
+  } else if (/已完成|已关闭|已交付|^完成|done|completed/i.test(st)) {
+    statusKind = 'done';
+  }
 
-  // List sibling _local/ files if present
+  const eventCounts = {
+    total: events.length,
+    decision: 0,
+    correction: 0,
+    rootcause: 0,
+    acceptance: 0,
+    risk: 0,
+    legacy: 0,
+  };
+  for (const ev of events) {
+    const kinds = ev.kinds || [ev.kind];
+    for (const k of kinds) {
+      if (k in eventCounts) eventCounts[k] += 1;
+    }
+  }
+
+  // Keep `decisions` populated for backward compatibility with existing callers/tests
+  const decisions = events.filter((e) => {
+    const kinds = e.kinds || [e.kind];
+    return kinds.some((k) => k === 'decision' || k === 'correction' || k === 'legacy');
+  });
+
+  // List sibling _local/ files and optional Carrier-B drafts manifest if present
   const localFiles = [];
+  let draftsInfo = { baseHead: '', trackedFiles: [], drafts: [] };
   if (absDir) {
     const localDir = path.join(absDir, '_local');
     if (fs.existsSync(localDir) && fs.statSync(localDir).isDirectory()) {
@@ -360,7 +566,7 @@ export function parseTaskProcess(content, relPath, absDir) {
           const stat = fs.statSync(full);
           localFiles.push({
             name,
-            relPath: toPosix(path.join(path.dirname(relPath), '_local', name)),
+            relPath: toPosix(path.join(path.dirname(posixRel), '_local', name)),
             isDir: stat.isDirectory(),
             size: stat.size,
             mtimeMs: stat.mtimeMs,
@@ -369,17 +575,57 @@ export function parseTaskProcess(content, relPath, absDir) {
       } catch {
         // ignore
       }
+
+      const manifestAbs = path.join(localDir, 'drafts', 'manifest.json');
+      if (fs.existsSync(manifestAbs) && fs.statSync(manifestAbs).isFile()) {
+        try {
+          const mf = JSON.parse(fs.readFileSync(manifestAbs, 'utf8'));
+          const taskBaseRel = toPosix(path.dirname(posixRel));
+          draftsInfo = {
+            baseHead: String(mf.baseHead || ''),
+            trackedFiles: Array.isArray(mf.trackedFiles) ? mf.trackedFiles : [],
+            drafts: Array.isArray(mf.drafts)
+              ? mf.drafts.map((d) => ({
+                  id: String(d.id || ''),
+                  createdAt: String(d.createdAt || ''),
+                  note: String(d.note || ''),
+                  autoBackup: !!d.autoBackup,
+                  baseHead: String(d.baseHead || ''),
+                  treeSha: String(d.treeSha || ''),
+                  treeRef: String(d.treeRef || ''),
+                  patchRelPath: d.patchFile
+                    ? toPosix(path.posix.join(taskBaseRel, '_local', 'drafts', String(d.patchFile)))
+                    : '',
+                  files: Array.isArray(d.files)
+                    ? d.files
+                        .filter((f) => f && f.status !== 'X')
+                        .map((f) => ({ path: String(f.path || ''), status: String(f.status || 'M') }))
+                    : [],
+                  skippedCount: Array.isArray(d.skippedFiles) ? d.skippedFiles.length : 0,
+                  stats: d.stats || {},
+                }))
+              : [],
+          };
+        } catch {
+          // ignore malformed manifest
+        }
+      }
     }
   }
 
   return {
-    relPath: toPosix(relPath),
+    relPath: posixRel,
+    taskDirRel: toPosix(path.dirname(posixRel)),
     folderName,
     date,
     title,
     statusKind,
     snapshot,
+    events,
+    eventCounts,
     decisions,
+    changedFiles,
+    draftsInfo,
     localFiles,
     raw: text,
   };

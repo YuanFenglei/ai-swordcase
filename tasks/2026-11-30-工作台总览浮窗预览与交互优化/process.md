@@ -1,20 +1,23 @@
 # 任务：万剑匣工作台总览浮窗预览与交互优化
 
-1. **归属**：[功能/万剑匣工作台/](../../功能/万剑匣工作台/README.md)（`.agents/plugins/wanjian-workbench/`）
-2. **状态**：已完成实现、单文件打包与脚本验证，待用户在工作台实机体验
-3. **当前结论与未测边界**：
-    1. 总览卡片点击已改为弹出 `84vw × 84vh`（约 70.6% 面积）的只读大浮窗，支持浮窗内链接继续压栈、右键返回上一级/缩回及各层分区状态独立保存。
-    2. 卡片按钮改为直达文档标签页。
-    3. 默认移除右上角「刚刚变动」提示。
-    4. 已完成 `npm run build`（`dist/app.html` 773.8 KiB）与单元/产物断言（`_local/verify_bundle.mjs` 全绿），待用户在 Antigravity 工作台实机验证右键手感与视觉观感。
-4. **改动切片**：`.agents/plugins/wanjian-workbench/web/{widgets.js,app.js,styles.css}`、重新打包 `.agents/plugins/wanjian-workbench/dist/{app.html,server.cjs}`、新增验收脚本 `tasks/2026-11-30-工作台总览浮窗预览与交互优化/_local/verify_bundle.mjs`。
-5. **下一步**：用户在 Antigravity 中重新打开「万剑匣工作台」验收浮窗堆栈与右键返回体验。
+1. **归属**：[万剑匣工作台](../../功能/万剑匣工作台/README.md)
+2. **本轮范围**：调整总览卡片、只读预览浮窗和右键返回交互。
 
-## 关键拍板与边界
+## 过程记录
 
-1. **[拍板/纠偏]** 总览卡片与浮窗交互：
-    1. 总览卡片点击改为弹出遮盖约 70% 面积的只读大浮窗（不支持编辑），右键缩回。
-    2. 浮窗内链接点击继续压栈弹出同尺寸浮窗，右键返回上一级（维护堆栈）。
-    3. 卡片按钮则负责直接跳转打开具体文档标签页。
-2. **[拍板/纠偏]** 默认去掉总览卡片右上角「刚刚变动」提示（当前 live 状态无消退机制，导致部分卡片长期显示）。
-3. **[拍板/纠偏]** 浮窗内点链接重绘整页会重复播放入场缩放动画，观感像「弹窗里接弹窗」 → 改为固定单个浮窗容器，仅在首次打开时入场，后续点链接、切分区与右键返回全部在浮窗内原地切换内容（`syncPreviewModalInPlace`），同步精简顶栏层级角标。
+1. **[决策-01]** 点击总览卡片打开约占页面 70% 面积的只读浮窗。窗内链接逐层压栈，右键返回上一层或收起，卡片按钮直接打开文档标签页。
+2. **[决策-02]** 总览卡片默认移除「刚刚变动」。原有 live 状态没有消退机制，部分卡片长期常亮。
+3. 浮窗尺寸定为 `84vw × 84vh`，约占面积 70.6%，各层独立保存分区状态。
+4. **[纠偏]** 初版在窗内点链接会重绘整页并重播缩放动画，像「弹窗里接弹窗」。改为固定容器，仅首次打开时播放动画。`syncPreviewModalInPlace` 原地更新链接、分区和右键返回的内容，顶栏层级角标同步精简。
+5. **[验收]** 单文件构建生成 773.8 KiB 的 `dist/app.html` 与 `dist/server.cjs`。原任务的 `_local/verify_bundle.mjs` 单元与产物断言通过。
+6. **[下一步]** 在 Antigravity 中复核浮窗堆栈、原地切换及右键返回的手感和视觉效果。
+7. **[状态]** 待验收
+
+## 已改范围
+
+- [.agents/plugins/wanjian-workbench/web/widgets.js](../../.agents/plugins/wanjian-workbench/web/widgets.js)
+- [.agents/plugins/wanjian-workbench/web/app.js](../../.agents/plugins/wanjian-workbench/web/app.js)
+- [.agents/plugins/wanjian-workbench/web/styles.css](../../.agents/plugins/wanjian-workbench/web/styles.css)
+- [.agents/plugins/wanjian-workbench/dist/app.html](../../.agents/plugins/wanjian-workbench/dist/app.html)
+- [.agents/plugins/wanjian-workbench/dist/server.cjs](../../.agents/plugins/wanjian-workbench/dist/server.cjs)
+- [任务记录](process.md)

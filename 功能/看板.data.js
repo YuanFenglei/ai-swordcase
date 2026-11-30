@@ -5,7 +5,7 @@ window.BOARD_DATA = {
   meta: {
     feature: "万剑匣 · 功能总纲",
     status: "已登记 1 个持续演进功能（万剑匣工作台）",
-    updated: "2026-11-29",
+    updated: "2026-11-30",
     source: "权威清单：功能/Index.md；counts 与各功能子看板保持一致"
   },
   overview: {
@@ -26,8 +26,8 @@ window.BOARD_DATA = {
       board: "万剑匣工作台/看板.data.js",
       hub: "万剑匣工作台/README.md",
       summary: "Antigravity 工作区级 MCP App 插件：实时监听本地目录，以卡片墙与专属控件可视化呈现功能、Task、经验、Skill、Harness 模板与独立游戏世界书。",
-      note: "MVP、单文件打包与首页卡片墙/功能统计优化已完成，后续随实机体验迭代。",
-      counts: { todo: 2, doing: 0, done: 6 }
+      note: "任务草稿快照（载体 B）、.patch 差异预览与 Git 提交关联联动已完成打包验证，待实机复核。",
+      counts: { todo: 2, doing: 0, done: 8 }
     }
   ],
   footer: "本页展示万剑匣仓库功能清单级进度；子功能与 bug 细项见各功能子目录 看板.data.js。"

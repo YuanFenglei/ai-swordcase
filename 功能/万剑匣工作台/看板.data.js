@@ -4,8 +4,8 @@
 window.BOARD_DATA = {
   meta: {
     feature: "万剑匣工作台",
-    status: "MVP 已落地，持续优化首页卡片墙与功能统计逻辑",
-    updated: "2026-11-29",
+    status: "MVP 已落地，任务草稿快照（载体 B）与工作台草稿/Git 关联联动均已完成打包验收",
+    updated: "2026-11-30",
     source: "进度口径：本文件为唯一权威；主文档见 功能/万剑匣工作台/README.md"
   },
   overview: {
@@ -32,6 +32,18 @@ window.BOARD_DATA = {
     ],
     doing: [],
     done: [
+      {
+        title: "工作台 Task 详情页新增【草稿快照】分区、.patch 差异预览与 Git Task 提交关联",
+        date: "2026-11-30",
+        task: "tasks/2026-11-30-工作台草稿快照分区与Git提交关联/",
+        note: "只读解析 _local/drafts/manifest.json 与 git log，提供复制恢复/回基线/存档指令，绝不自动执行"
+      },
+      {
+        title: "任务草稿快照工具 工具/task_draft.py（载体 B：.patch 预览 + 本地私有 refs/drafts/ 树指针零冲突恢复）",
+        date: "2026-11-30",
+        task: "tasks/2026-11-30-任务草稿快照脚本与看板登记/",
+        note: "零第三方依赖，同步落盘至 harness-template/工具/，独立临时 Git 仓库 7 类高危场景实测全通"
+      },
       {
         title: "界面逻辑优化：恢复核心资产卡片墙与 Skill 卡片墙、移除总览多余最近变动、首页 KPI 新增功能统计",
         date: "2026-11-29",
