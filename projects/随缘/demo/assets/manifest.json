@@ -1,0 +1,132 @@
+{
+  "ally_berserker": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\units.png",
+    "note": "Extracted from FE Pixel units.png row 0",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "ally_sniper": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\units.png",
+    "note": "Extracted from FE Pixel units.png row 2",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "ally_mage": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\units.png",
+    "note": "Extracted from FE Pixel units.png row 3",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "enemy_berserker": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\enemies.png",
+    "note": "Extracted from FE Pixel enemies.png row 0",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "enemy_armored": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\enemies.png",
+    "note": "Extracted from FE Pixel enemies.png row 1",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "enemy_sniper": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\enemies.png",
+    "note": "Extracted from FE Pixel enemies.png row 2",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 30,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "enemy_mage": {
+    "source": "I:\\怀旧服主干\\Sword3-products\\trunk\\项目大脑\\用户\\luoyuan1\\游戏\\火焰纹章万紫千红像素版\\assets\\enemies.png",
+    "note": "Extracted from FE Pixel enemies.png row 3",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "ally_cavalry": {
+    "source": "ally_cavalry_raw.png",
+    "note": "Generated 16-bit 4-pose mounted lancer",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 32,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "ally_cleric": {
+    "source": "ally_cleric_raw.png",
+    "note": "Generated 16-bit 4-pose battlefield cleric",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 32,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  "enemy_assassin": {
+    "source": "enemy_assassin_raw.png",
+    "note": "Generated 16-bit 4-pose shadow assassin",
+    "size": [
+      256,
+      64
+    ],
+    "colors": 31,
+    "alpha": [
+      0,
+      255
+    ]
+  }
+}
