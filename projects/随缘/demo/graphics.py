@@ -51,6 +51,7 @@ class Art:
         self.fonts: dict[int, pg.font.Font] = {}
         self.tiles: dict[tuple, pg.Surface] = {}
         self.sprites: dict[tuple, pg.Surface] = {}
+        self.sprite_masks: dict[tuple, pg.mask.Mask] = {}
         self.atlases: dict[str, pg.Surface] = {}
         self.sounds: dict[str, pg.mixer.Sound] = {}
         self.muted = False
@@ -155,11 +156,28 @@ class Art:
                 pg.draw.line(screen, tint, (x, y), (x + sx * length, y), w)
                 pg.draw.line(screen, tint, (x, y), (x, y + sy * length), w)
 
-    def bar(self, screen: pg.Surface, rect, current: int, maximum: int, color=GREEN) -> None:
+    def bar(
+        self,
+        screen: pg.Surface,
+        rect,
+        current: float,
+        maximum: float,
+        color=GREEN,
+        trail: float | None = None,
+        trail_color=(250, 224, 128),
+    ) -> None:
         rect = pg.Rect(rect)
         pg.draw.rect(screen, (10, 18, 25), rect, border_radius=3)
+        denom = max(1.0, float(maximum))
+        cur_ratio = max(0.0, min(1.0, float(current) / denom))
+        if trail is not None and trail > current:
+            trail_ratio = max(cur_ratio, min(1.0, float(trail) / denom))
+            trail_fill = pg.Rect(rect)
+            trail_fill.width = max(0, int(round(rect.width * trail_ratio)))
+            if trail_fill.width:
+                pg.draw.rect(screen, trail_color, trail_fill, border_radius=3)
         fill = pg.Rect(rect)
-        fill.width = max(0, int(fill.width * current / max(1, maximum)))
+        fill.width = max(0, int(round(rect.width * cur_ratio)))
         if fill.width:
             pg.draw.rect(screen, color, fill, border_radius=3)
         if rect.width >= 30:
@@ -187,6 +205,34 @@ class Art:
                 img = pg.transform.flip(img, True, False)
             self.sprites[key] = img
         return self.sprites[key]
+
+    def sprite_flash(
+        self,
+        sprite_key: str,
+        frame: int = 0,
+        size: int = 64,
+        flip: bool = False,
+        color: tuple[int, int, int] = (255, 255, 255),
+        intensity: float = 0.0,
+        alpha_scale: float = 1.0,
+    ) -> pg.Surface:
+        """Return sprite with pixel-masked silhouette flash (strictly zero bleed into transparent pixels)."""
+        base = self.sprite(sprite_key, frame, size, flip=flip)
+        if intensity <= 0.01 and alpha_scale >= 0.99:
+            return base
+        img = base.copy()
+        if intensity > 0.01:
+            mask_key = (sprite_key, frame % 4, size, flip)
+            mask = self.sprite_masks.get(mask_key)
+            if mask is None:
+                mask = pg.mask.from_surface(base, threshold=127)
+                self.sprite_masks[mask_key] = mask
+            flash_alpha = max(0, min(255, int(round(240 * min(1.0, intensity)))))
+            overlay = mask.to_surface(setcolor=(color[0], color[1], color[2], flash_alpha), unsetcolor=(0, 0, 0, 0))
+            img.blit(overlay, (0, 0))
+        if alpha_scale < 0.99:
+            img.set_alpha(max(0, min(255, int(round(255 * max(0.0, alpha_scale))))))
+        return img
 
     def tile(self, code: str, x: int, y: int, tick: int = 0, is_frozen: bool = False) -> pg.Surface:
         wave = tick % 4 if code in ("~", "M", "G") else 0

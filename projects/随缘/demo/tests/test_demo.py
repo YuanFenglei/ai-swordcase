@@ -368,6 +368,125 @@ class DemoEngineTests(unittest.TestCase):
         finally:
             pg.quit()
 
+    def test_attack_impact_sync_hit_react_hp_trail_and_hitstop(self):
+        import pygame as pg
+        from main import Game
+
+        game = Game(headless=True)
+        try:
+            game.load_stage(0)
+            game.start_auto()
+            p0 = game.battle.unit("p0")
+            e0 = game.battle.unit("e0")
+            start_hp = e0.hp
+            dmg = 9
+            after_hp = max(0, start_hp - dmg)
+            # Simulate engine already having resolved logic HP while animation plays
+            e0.hp = after_hp
+            game.visual_pos["p0"] = (float(e0.x - 1), float(e0.y))
+            game.visual_pos["e0"] = (float(e0.x), float(e0.y))
+            game.selected_uid = "e0"
+            game.animations = [
+                {"kind": "unit_activate", "uid": "p0"},
+                {
+                    "kind": "attack",
+                    "uid": "p0",
+                    "target": "e0",
+                    "damage": dmg,
+                    "crit": False,
+                    "hit_chance": 95,
+                    "hp": after_hp,
+                    "dmg_type": "phys",
+                },
+            ]
+
+            # 1) Windup phase (before impact): no early HP drop, no hit react, no callout, no hitstop
+            game.update(0.08)
+            self.assertEqual(game.current_anim["kind"], "attack")
+            self.assertFalse(game.anim_impacted)
+            self.assertEqual(game.visual_hp["e0"], start_hp)
+            self.assertEqual(game.hp_trails["e0"], float(start_hp))
+            self.assertNotIn("e0", game.hit_reacts)
+            self.assertEqual(len(game.callouts), 0)
+            self.assertEqual(game.hitstop_timer, 0.0)
+
+            # 2) Reach impact moment: HP drop + trail + hit react + callout + hitstop + VFX trigger in sync
+            game.update(0.07)  # 0.08 + 0.07 = 0.15 >= ATTACK_HIT_TIME (0.14)
+            self.assertTrue(game.anim_impacted)
+            self.assertEqual(game.visual_hp["e0"], after_hp)
+            self.assertEqual(game.hp_trails["e0"], float(start_hp))
+            self.assertIn("e0", game.hit_reacts)
+            self.assertGreater(game.hitstop_timer, 0.0)
+            self.assertTrue(any(f"-{dmg}" in c["text"] for c in game.callouts))
+            self.assertGreater(len(game.hit_vfx), 0)
+
+            off_x, off_y, flash_int, _, _ = game.unit_hit_feedback("e0")
+            self.assertGreater(abs(off_x) + abs(off_y), 0.5)
+            self.assertGreater(flash_int, 0.5)
+
+            # Silhouette flash must NOT bleed into transparent corners (no white rectangle)
+            base_spr = game.art.sprite(e0.sprite_key, 0, 64, flip=True)
+            flash_spr = game.art.sprite_flash(e0.sprite_key, 0, 64, flip=True, color=(255, 255, 255), intensity=1.0)
+            self.assertEqual(base_spr.get_at((0, 0)).a, 0)
+            self.assertEqual(flash_spr.get_at((0, 0)).a, 0)
+
+            # Hitstop freezes anim_time progression while active
+            frozen_t = game.anim_time
+            game.update(0.02)
+            self.assertEqual(game.anim_time, frozen_t)
+
+            # 3) Advance through animation and trail convergence -> visual HP and trail match logic HP
+            for _ in range(45):
+                game.update(0.04)
+            self.assertIsNone(game.current_anim)
+            self.assertEqual(game.visual_hp["e0"], e0.hp)
+            self.assertAlmostEqual(game.hp_trails["e0"], float(e0.hp), places=2)
+            self.assertNotIn("e0", game.hit_reacts)
+        finally:
+            pg.quit()
+
+    def test_dodge_miss_and_crit_hitstop_speed_scaling(self):
+        import pygame as pg
+        from main import Game
+
+        game = Game(headless=True)
+        try:
+            game.load_stage(0)
+            game.start_auto()
+            e0 = game.battle.unit("e0")
+            hp_before = e0.hp
+            game.animations = [
+                {"kind": "dodge", "uid": "e0", "attacker": "p0", "hit_chance": 60},
+            ]
+            # Before trigger
+            game.update(0.05)
+            self.assertEqual(len(game.callouts), 0)
+            self.assertNotIn("e0", game.hit_reacts)
+
+            # At dodge trigger: sidestep + MISS callout, no HP drop, no flash, no heavy hitstop
+            game.update(0.09)
+            self.assertEqual(game.visual_hp["e0"], hp_before)
+            self.assertEqual(game.hitstop_timer, 0.0)
+            self.assertTrue(any("MISS" in c["text"] for c in game.callouts))
+            self.assertIn("e0", game.hit_reacts)
+            self.assertEqual(game.hit_reacts["e0"]["kind"], "dodge")
+            _, _, flash_int, _, _ = game.unit_hit_feedback("e0")
+            self.assertEqual(flash_int, 0.0)
+
+            # Crit hitstop > normal hitstop, and higher game speed shortens real-time hitstop
+            game.speed = 1
+            hs_norm_1x = game._hitstop_duration(False)
+            hs_crit_1x = game._hitstop_duration(True)
+            self.assertGreater(hs_crit_1x, hs_norm_1x)
+            self.assertGreaterEqual(hs_norm_1x, 0.05)
+            self.assertLessEqual(hs_norm_1x, 0.07)
+            self.assertGreaterEqual(hs_crit_1x, 0.09)
+            self.assertLessEqual(hs_crit_1x, 0.12)
+            game.speed = 4
+            self.assertLess(game._hitstop_duration(True), hs_crit_1x)
+        finally:
+            pg.quit()
+
 
 if __name__ == "__main__":
     unittest.main()

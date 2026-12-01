@@ -38,6 +38,18 @@ from graphics import (
 
 
 class Game:
+    ATTACK_DUR = 0.44
+    ATTACK_HIT_TIME = 0.14
+    DODGE_DUR = 0.38
+    DODGE_TRIGGER_TIME = 0.12
+    HEAL_DUR = 0.40
+    HEAL_TRIGGER_TIME = 0.14
+    STUN_DUR = 0.48
+    STUN_TRIGGER_TIME = 0.10
+    HITSTOP_NORMAL = 0.06
+    HITSTOP_CRIT = 0.105
+    HP_TRAIL_HOLD = 0.24
+
     def __init__(self, headless: bool = False):
         pg.display.init()
         pg.font.init()
@@ -74,9 +86,18 @@ class Game:
         self.animations: list[dict] = []
         self.current_anim: dict | None = None
         self.anim_time = 0.0
+        self.anim_impacted = False
         self.elapsed = 0.0
         self.visual_hp: dict[str, int] = {}
+        self.hp_trails: dict[str, float] = {}
+        self.hp_trail_hold: dict[str, float] = {}
         self.visual_pos: dict[str, tuple[float, float]] = {}
+        self.hit_reacts: dict[str, dict] = {}
+        self.hit_vfx: list[dict] = []
+        self.hitstop_timer = 0.0
+        self.shake_timer = 0.0
+        self.shake_duration = 0.0
+        self.shake_amp = 0.0
         self.callouts: list[dict] = []
         self.paused = False
         self.speed = 1
@@ -137,11 +158,291 @@ class Game:
                     "growths": dict(u.stat_growths),
                 }
 
+    def _clear_combat_fx(self) -> None:
+        self.anim_impacted = False
+        self.hit_reacts.clear()
+        self.hit_vfx.clear()
+        self.hitstop_timer = 0.0
+        self.shake_timer = 0.0
+        self.shake_duration = 0.0
+        self.shake_amp = 0.0
+
+    def _set_visual_hp_immediate(self, uid: str, hp: int) -> None:
+        self.visual_hp[uid] = hp
+        self.hp_trails[uid] = float(hp)
+        self.hp_trail_hold[uid] = 0.0
+
+    def _apply_visual_hp(self, uid: str, new_hp: int) -> None:
+        old_hp = self.visual_hp.get(uid, new_hp)
+        self.visual_hp[uid] = new_hp
+        if new_hp < old_hp:
+            self.hp_trails[uid] = max(self.hp_trails.get(uid, float(old_hp)), float(old_hp))
+            self.hp_trail_hold[uid] = self.HP_TRAIL_HOLD
+        else:
+            self.hp_trails[uid] = float(new_hp)
+            self.hp_trail_hold[uid] = 0.0
+
+    def _hitstop_duration(self, crit: bool) -> float:
+        base = self.HITSTOP_CRIT if crit else self.HITSTOP_NORMAL
+        return base / (float(max(1, self.speed)) ** 0.65)
+
+    def _trigger_shake(self, amp: float, duration: float) -> None:
+        if amp >= self.shake_amp or self.shake_timer <= 0.0:
+            self.shake_amp = amp
+        self.shake_duration = max(self.shake_duration, duration)
+        self.shake_timer = max(self.shake_timer, duration)
+
+    def _attack_direction(self, attacker_uid: str | None, target_uid: str) -> tuple[float, float]:
+        assert self.battle is not None
+        t_u = self.battle.unit(target_uid)
+        tx, ty = self.visual_pos.get(target_uid, (float(t_u.x), float(t_u.y)))
+        if attacker_uid:
+            a_u = self.battle.unit(attacker_uid)
+            ax, ay = self.visual_pos.get(attacker_uid, (float(a_u.x), float(a_u.y)))
+            dx, dy = tx - ax, ty - ay
+            norm = math.hypot(dx, dy)
+            if norm > 1e-5:
+                return dx / norm, dy / norm
+        return (1.0 if t_u.team == "enemy" else -1.0), 0.0
+
+    def _trigger_hit_react(self, target_uid: str, attacker_uid: str | None, crit: bool = False, kind: str = "hit") -> None:
+        dx, dy = self._attack_direction(attacker_uid, target_uid)
+        if kind == "dodge":
+            # Light sidestep perpendicular/back from the strike without flash or heavy knockback
+            side_x, side_y = (-dy * 0.75 + dx * 0.45), (dx * 0.75 + dy * 0.45)
+            norm = math.hypot(side_x, side_y) or 1.0
+            self.hit_reacts[target_uid] = {
+                "kind": "dodge",
+                "elapsed": 0.0,
+                "duration": 0.24,
+                "flash_dur": 0.0,
+                "dir_x": side_x / norm,
+                "dir_y": side_y / norm,
+                "knock_px": 11.0,
+                "shake_px": 0.0,
+                "crit": False,
+            }
+            return
+
+        self.hit_reacts[target_uid] = {
+            "kind": "hit",
+            "elapsed": 0.0,
+            "duration": 0.34 if crit else 0.26,
+            "flash_dur": 0.19 if crit else 0.13,
+            "dir_x": dx,
+            "dir_y": dy,
+            "knock_px": 15.0 if crit else 10.0,
+            "shake_px": 5.5 if crit else 3.2,
+            "crit": crit,
+        }
+
+    def _spawn_hit_vfx(self, gx: float, gy: float, dx: float, dy: float, dmg_type: str = "phys", crit: bool = False, kind: str = "hit") -> None:
+        base_ang = math.atan2(dy, dx)
+        sparks = []
+        if kind == "hit":
+            count = 14 if crit else 8
+            for i in range(count):
+                spread = ((i / max(1, count - 1)) - 0.5) * (2.6 if crit else 2.0)
+                ang = base_ang + spread + (0.18 if i % 2 else -0.14)
+                spd = (135.0 if crit else 92.0) * (0.68 + 0.48 * ((i * 7) % 5) / 4.0)
+                if dmg_type == "mag":
+                    col = (245, 225, 255) if i % 2 == 0 else PURPLE
+                elif crit:
+                    col = (255, 248, 210) if i % 3 == 0 else ((255, 195, 95) if i % 3 == 1 else (255, 115, 105))
+                else:
+                    col = (255, 248, 220) if i % 2 == 0 else GOLD
+                sparks.append({"ang": ang, "spd": spd, "len": 9 if crit else 6, "color": col})
+        elif kind == "heal":
+            for i in range(8):
+                ang = -math.pi / 2 + ((i / 7.0) - 0.5) * 1.6
+                sparks.append({"ang": ang, "spd": 48.0 + (i % 3) * 16.0, "len": 4, "color": GREEN})
+
+        self.hit_vfx.append(
+            {
+                "kind": kind,
+                "dmg_type": dmg_type,
+                "crit": crit,
+                "x": gx,
+                "y": gy,
+                "dx": dx,
+                "dy": dy,
+                "elapsed": 0.0,
+                "duration": 0.32 if crit else 0.24,
+                "sparks": sparks,
+            }
+        )
+
+    def _trigger_anim_impact(self, ev: dict) -> None:
+        assert self.battle is not None
+        k = ev["kind"]
+        if k == "attack":
+            crit = bool(ev.get("crit"))
+            t_u = self.battle.unit(ev["target"])
+            tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
+            dx, dy = self._attack_direction(ev.get("uid"), t_u.uid)
+            self.art.sound("crit" if crit else "hit")
+            txt = ("必杀! " if crit else "") + f"-{ev['damage']}"
+            self.callouts.append(
+                {
+                    "x": tx,
+                    "y": ty,
+                    "text": txt,
+                    "color": "gold" if crit else "red",
+                    "ttl": 1.25 if crit else 1.1,
+                    "max_ttl": 1.25 if crit else 1.1,
+                    "size": 20 if crit else 16,
+                }
+            )
+            self._apply_visual_hp(t_u.uid, ev["hp"])
+            self._trigger_hit_react(t_u.uid, ev.get("uid"), crit=crit, kind="hit")
+            self._spawn_hit_vfx(tx, ty, dx, dy, dmg_type=ev.get("dmg_type", "phys"), crit=crit, kind="hit")
+            self.hitstop_timer = max(self.hitstop_timer, self._hitstop_duration(crit))
+            self._trigger_shake(6.5 if crit else 3.2, 0.18 if crit else 0.12)
+        elif k == "dodge":
+            t_u = self.battle.unit(ev["uid"])
+            tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
+            self.art.sound("dodge")
+            self.callouts.append(
+                {
+                    "x": tx,
+                    "y": ty,
+                    "text": "MISS",
+                    "color": "blue",
+                    "ttl": 1.05,
+                    "max_ttl": 1.05,
+                    "size": 16,
+                }
+            )
+            self._trigger_hit_react(t_u.uid, ev.get("attacker"), crit=False, kind="dodge")
+        elif k == "heal":
+            t_u = self.battle.unit(ev["target"])
+            tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
+            self.art.sound("heal")
+            self.callouts.append(
+                {
+                    "x": tx,
+                    "y": ty,
+                    "text": f"+{ev['amount']}",
+                    "color": "green",
+                    "ttl": 1.1,
+                    "max_ttl": 1.1,
+                    "size": 16,
+                }
+            )
+            self._apply_visual_hp(t_u.uid, ev["hp"])
+            self._spawn_hit_vfx(tx, ty, 0.0, -1.0, dmg_type="heal", crit=False, kind="heal")
+        elif k == "stun":
+            t_u = self.battle.unit(ev["uid"])
+            tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
+            self.art.sound("stun")
+            self.callouts.append(
+                {
+                    "x": tx,
+                    "y": ty,
+                    "text": f"撞墙眩晕! -{ev['damage']}",
+                    "color": "gold",
+                    "ttl": 1.4,
+                    "max_ttl": 1.4,
+                    "size": 17,
+                }
+            )
+            self._apply_visual_hp(t_u.uid, ev["hp"])
+            self._trigger_hit_react(t_u.uid, None, crit=False, kind="hit")
+            self._trigger_shake(4.2, 0.14)
+
+    def _advance_combat_fx(self, dt: float) -> None:
+        if dt <= 0.0:
+            return
+        for c in list(self.callouts):
+            c["ttl"] -= dt
+            if c["ttl"] <= 0:
+                self.callouts.remove(c)
+
+        for uid in list(self.hit_reacts):
+            hr = self.hit_reacts[uid]
+            hr["elapsed"] += dt
+            if hr["elapsed"] >= hr["duration"]:
+                del self.hit_reacts[uid]
+
+        for fx in list(self.hit_vfx):
+            fx["elapsed"] += dt
+            if fx["elapsed"] >= fx["duration"]:
+                self.hit_vfx.remove(fx)
+
+        if self.battle:
+            trail_dt = dt * max(1.0, self.speed * 0.75)
+            for u in self.battle.units:
+                uid = u.uid
+                cur_hp = float(self.visual_hp.get(uid, u.hp))
+                trail_hp = self.hp_trails.get(uid, cur_hp)
+                if trail_hp <= cur_hp:
+                    self.hp_trails[uid] = cur_hp
+                    self.hp_trail_hold[uid] = 0.0
+                    continue
+                hold = self.hp_trail_hold.get(uid, 0.0)
+                if hold > 0.0:
+                    self.hp_trail_hold[uid] = max(0.0, hold - trail_dt)
+                else:
+                    drain_rate = max(u.max_hp * 0.85, 14.0)
+                    self.hp_trails[uid] = max(cur_hp, trail_hp - drain_rate * trail_dt)
+
+    def unit_hit_feedback(self, uid: str) -> tuple[float, float, float, tuple[int, int, int], float]:
+        """Return (off_x, off_y, flash_intensity, flash_color, alpha_scale) for procedural hit/dodge reaction."""
+        hr = self.hit_reacts.get(uid)
+        if not hr:
+            return 0.0, 0.0, 0.0, (255, 255, 255), 1.0
+        elapsed = hr["elapsed"]
+        dur = max(1e-4, hr["duration"])
+        u = min(1.0, elapsed / dur)
+        dx, dy = hr["dir_x"], hr["dir_y"]
+
+        if hr["kind"] == "dodge":
+            slide = math.sin(u * math.pi) * hr["knock_px"]
+            alpha = 0.74 + 0.26 * abs(1.0 - 2.0 * u)
+            return dx * slide, dy * slide, 0.0, (255, 255, 255), alpha
+
+        # Hit knockback + elastic return (immediate impulse at elapsed == 0 for crisp hitstop freeze)
+        if u < 0.22:
+            t = u / 0.22
+            knock = hr["knock_px"] * (0.68 + 0.32 * (1.0 - (1.0 - t) ** 2))
+        else:
+            t = (u - 0.22) / 0.78
+            knock = hr["knock_px"] * ((1.0 - t) ** 2) * math.cos(t * math.pi * 0.65)
+
+        shake_x = 0.0
+        shake_y = 0.0
+        if u < 0.72:
+            decay = 1.0 - u / 0.72
+            osc = math.cos(elapsed * 115.0) * hr["shake_px"] * decay
+            # Orthogonal jitter + slight horizontal rattle
+            shake_x = (-dy * 0.7 + 0.45) * osc
+            shake_y = (dx * 0.7) * osc
+
+        flash_dur = hr["flash_dur"]
+        flash_int = 0.0
+        flash_col = (255, 255, 255)
+        if flash_dur > 0.0 and elapsed < flash_dur:
+            fu = elapsed / flash_dur
+            flash_int = max(0.0, 1.0 - fu * fu)
+            if hr["crit"]:
+                flash_col = (255, 246, 206) if fu < 0.42 else (255, 136, 108)
+
+        return dx * knock + shake_x, dy * knock + shake_y, flash_int, flash_col, 1.0
+
+    def board_shake_offset(self) -> tuple[int, int]:
+        if self.shake_timer <= 0.0 or self.shake_duration <= 0.0:
+            return 0, 0
+        ratio = max(0.0, min(1.0, self.shake_timer / self.shake_duration))
+        amp = self.shake_amp * ratio
+        sx = int(round(math.cos(self.elapsed * 92.0) * amp))
+        sy = int(round(math.sin(self.elapsed * 118.0) * amp * 0.7))
+        return sx, sy
+
     def _open_levelup_modal(self, ev: dict) -> None:
         if not self.battle:
             return
         uid = ev["uid"]
-        self.visual_hp[uid] = ev.get("hp", self.battle.unit(uid).hp)
+        self._set_visual_hp_immediate(uid, ev.get("hp", self.battle.unit(uid).hp))
         self.levelup_modal = {
             "uid": uid,
             "old_level": ev.get("old_level", max(1, ev.get("level", 2) - 1)),
@@ -166,6 +467,7 @@ class Game:
         self.levelup_modal = None
         self.animations.clear()
         self.current_anim = None
+        self._clear_combat_fx()
         self.callouts.clear()
         self.active_uid = None
         self.selected_uid = "p0"
@@ -184,7 +486,10 @@ class Game:
             unit_progress=self.roster_progress,
         )
         self.visual_hp = {u.uid: u.hp for u in self.battle.units}
+        self.hp_trails = {u.uid: float(u.hp) for u in self.battle.units}
+        self.hp_trail_hold = {u.uid: 0.0 for u in self.battle.units}
         self.visual_pos = {u.uid: (float(u.x), float(u.y)) for u in self.battle.units}
+        self._clear_combat_fx()
         self.preview_data = self.battle.preview_first_round()
 
     def reset_formation(self) -> None:
@@ -196,6 +501,7 @@ class Game:
         self.levelup_modal = None
         self.animations.clear()
         self.current_anim = None
+        self._clear_combat_fx()
         self.active_uid = None
         self.rebuild_battle()
         self.msg("已重置为初始阵型")
@@ -207,6 +513,7 @@ class Game:
         self.levelup_modal = None
         self.animations.clear()
         self.current_anim = None
+        self._clear_combat_fx()
         self.callouts.clear()
         self.active_uid = None
         self.rebuild_battle()
@@ -372,15 +679,13 @@ class Game:
     def update(self, dt: float) -> None:
         self.elapsed += dt
         self.notice_time = max(0.0, self.notice_time - dt)
-        for c in list(self.callouts):
-            c["ttl"] -= dt
-            if c["ttl"] <= 0:
-                self.callouts.remove(c)
 
         if self.scene != "battle" or not self.battle:
+            self._advance_combat_fx(dt)
             return
 
         if self.submode == "prep":
+            self._advance_combat_fx(dt)
             if self.drag_uid and not self.drag_active and pg.mouse.get_pressed()[0]:
                 self.drag_hold_time += dt
                 if self.drag_hold_time >= 0.14:
@@ -390,6 +695,19 @@ class Game:
         if self.levelup_modal is not None:
             return
 
+        if self.shake_timer > 0.0:
+            self.shake_timer = max(0.0, self.shake_timer - dt)
+
+        # Hitstop freezes combat animation & trail/reaction playback at the impact frame
+        if self.hitstop_timer > 0.0:
+            if dt < self.hitstop_timer:
+                self.hitstop_timer -= dt
+                return
+            dt -= self.hitstop_timer
+            self.hitstop_timer = 0.0
+
+        self._advance_combat_fx(dt)
+
         while self.current_anim is None and self.animations:
             ev = self.animations.pop(0)
             k = ev["kind"]
@@ -397,15 +715,18 @@ class Game:
                 self.active_uid = ev["uid"]
                 continue
             if k == "callout":
-                self.callouts.append({"x": ev["x"], "y": ev["y"], "text": ev["text"], "color": ev["color"], "ttl": 1.3})
+                self.callouts.append({"x": ev["x"], "y": ev["y"], "text": ev["text"], "color": ev["color"], "ttl": 1.3, "max_ttl": 1.3, "size": 16})
                 continue
             if k == "hp_sync":
-                self.visual_hp[ev["uid"]] = ev["hp"]
+                old_hp = self.visual_hp.get(ev["uid"], ev["hp"])
+                self._apply_visual_hp(ev["uid"], ev["hp"])
+                if ev["hp"] < old_hp:
+                    self._trigger_hit_react(ev["uid"], None, crit=False, kind="hit")
                 continue
             if k == "exp_gain":
                 u = self.battle.unit(ev["uid"])
                 vx, vy = self.visual_pos.get(ev["uid"], (u.x, u.y))
-                self.callouts.append({"x": vx, "y": vy, "text": f"EXP+{ev['amount']}", "color": "blue", "ttl": 0.9})
+                self.callouts.append({"x": vx, "y": vy, "text": f"EXP+{ev['amount']}", "color": "blue", "ttl": 0.9, "max_ttl": 0.9, "size": 15})
                 continue
             if k in ("terrain_change", "ko"):
                 continue
@@ -413,34 +734,14 @@ class Game:
                 self.art.sound("levelup")
                 u = self.battle.unit(ev["uid"])
                 vx, vy = self.visual_pos.get(ev["uid"], (u.x, u.y))
-                self.callouts.append({"x": vx, "y": vy, "text": "LEVEL UP!", "color": "gold", "ttl": 1.4})
+                self.callouts.append({"x": vx, "y": vy, "text": "LEVEL UP!", "color": "gold", "ttl": 1.4, "max_ttl": 1.4, "size": 17})
                 self._open_levelup_modal(ev)
                 return
 
             self.current_anim = ev
             self.anim_time = 0.0
-            if k == "attack":
-                self.art.sound("crit" if ev.get("crit") else "hit")
-                t_u = self.battle.unit(ev["target"])
-                tx, ty = self.visual_pos.get(t_u.uid, (t_u.x, t_u.y))
-                txt = ("必杀!" if ev.get("crit") else "") + f"-{ev['damage']}"
-                self.callouts.append({"x": tx, "y": ty, "text": txt, "color": "gold" if ev.get("crit") else "red", "ttl": 1.1})
-            elif k == "dodge":
-                self.art.sound("dodge")
-                t_u = self.battle.unit(ev["uid"])
-                tx, ty = self.visual_pos.get(t_u.uid, (t_u.x, t_u.y))
-                self.callouts.append({"x": tx, "y": ty, "text": "闪避!", "color": "blue", "ttl": 1.1})
-            elif k == "heal":
-                self.art.sound("heal")
-                t_u = self.battle.unit(ev["target"])
-                tx, ty = self.visual_pos.get(t_u.uid, (t_u.x, t_u.y))
-                self.callouts.append({"x": tx, "y": ty, "text": f"+{ev['amount']}", "color": "green", "ttl": 1.1})
-            elif k == "stun":
-                self.art.sound("stun")
-                t_u = self.battle.unit(ev["uid"])
-                tx, ty = self.visual_pos.get(t_u.uid, (t_u.x, t_u.y))
-                self.callouts.append({"x": tx, "y": ty, "text": f"撞墙眩晕! -{ev['damage']}", "color": "gold", "ttl": 1.4})
-            elif k == "skill":
+            self.anim_impacted = False
+            if k == "skill":
                 self.art.sound("freeze")
             elif k == "battle_end":
                 if ev["result"] == "victory":
@@ -450,24 +751,52 @@ class Game:
             break
 
         if self.current_anim:
-            self.anim_time += dt * self.speed
             ev = self.current_anim
+            k = ev["kind"]
             durs = {
                 "move": max(0.18, (len(ev.get("path", [])) - 1) * 0.18),
-                "attack": 0.44,
-                "heal": 0.40,
-                "dodge": 0.35,
+                "attack": self.ATTACK_DUR,
+                "heal": self.HEAL_DUR,
+                "dodge": self.DODGE_DUR,
                 "skill": 0.52,
-                "stun": 0.48,
+                "stun": self.STUN_DUR,
                 "knockback": 0.25,
                 "reaction": 0.35,
                 "swap": 0.35,
                 "round_start": 0.45,
                 "battle_end": 0.30,
             }
-            dur = durs.get(ev["kind"], 0.3)
+            triggers = {
+                "attack": self.ATTACK_HIT_TIME,
+                "dodge": self.DODGE_TRIGGER_TIME,
+                "heal": self.HEAL_TRIGGER_TIME,
+                "stun": self.STUN_TRIGGER_TIME,
+            }
+            dur = durs.get(k, 0.3)
+            trigger_t = triggers.get(k)
+            next_time = self.anim_time + dt * self.speed
+
+            if trigger_t is not None and not self.anim_impacted and next_time >= trigger_t:
+                self.anim_time = trigger_t
+                self.anim_impacted = True
+                self._trigger_anim_impact(ev)
+                if self.hitstop_timer > 0.0:
+                    rem_dt = max(0.0, (next_time - trigger_t) / max(1, self.speed))
+                    if rem_dt < self.hitstop_timer:
+                        self.hitstop_timer -= rem_dt
+                        return
+                    rem_dt -= self.hitstop_timer
+                    self.hitstop_timer = 0.0
+                    self._advance_combat_fx(rem_dt)
+                    next_time = trigger_t + rem_dt * self.speed
+                self.anim_time = next_time
+            else:
+                self.anim_time = next_time
+
             if self.anim_time >= dur:
-                k = ev["kind"]
+                if trigger_t is not None and not self.anim_impacted:
+                    self.anim_impacted = True
+                    self._trigger_anim_impact(ev)
                 if k == "move":
                     end_p = ev["path"][-1]
                     self.visual_pos[ev["uid"]] = (float(end_p[0]), float(end_p[1]))
@@ -479,14 +808,18 @@ class Game:
                     self.visual_pos[ev["uid_b"]] = (float(ev["pos_b"][0]), float(ev["pos_b"][1]))
                 elif k in ("attack", "stun", "heal"):
                     tid = ev.get("target") or ev.get("uid")
-                    self.visual_hp[tid] = ev["hp"]
+                    if self.visual_hp.get(tid) != ev["hp"]:
+                        self._apply_visual_hp(tid, ev["hp"])
                 elif k == "battle_end" and ev["result"] == "victory":
                     self._commit_battle_progress()
                     self.cleared_stages.add(LEVELS[self.stage_idx]["id"])
                 self.current_anim = None
+                self.anim_impacted = False
             return
 
-        self.visual_hp = {u.uid: u.hp for u in self.battle.units}
+        for u in self.battle.units:
+            if self.visual_hp.get(u.uid) != u.hp:
+                self._apply_visual_hp(u.uid, u.hp)
         self.visual_pos = {u.uid: (float(u.x), float(u.y)) for u in self.battle.units}
         if not self.paused and not self.battle.result:
             self.step_wait -= dt * self.speed
@@ -545,7 +878,7 @@ class Game:
         self.button("返回标题 (ESC)", (100, 696, 220, 46), lambda: setattr(self, "scene", "title"))
 
     def unit_render_state(self, u) -> tuple[float, float, int, bool]:
-        """Return (px, py, frame, flip) using visual_pos and strictly staged Move -> Action frames."""
+        """Return (px, py, frame, flip) using visual_pos, staged Move -> Action frames, and hit/dodge offsets."""
         assert self.battle is not None
         vx, vy = self.visual_pos.get(u.uid, (float(u.x), float(u.y)))
         px = MAP_X + vx * CELL + CELL / 2
@@ -553,54 +886,86 @@ class Game:
         frame = 0
         flip = u.team == "enemy"
         ev = self.current_anim
-        if not ev:
-            return px, py, frame, flip
+        if ev:
+            k = ev["kind"]
+            if k == "move" and ev["uid"] == u.uid:
+                path = ev["path"]
+                prog = min(len(path) - 1, self.anim_time / 0.18)
+                i = min(int(prog), len(path) - 1)
+                j = min(i + 1, len(path) - 1)
+                a, c = cell_center(path[i]), cell_center(path[j])
+                t = prog - i
+                px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
+                frame = (1, 0, 3, 0)[int(self.anim_time * 10) % 4]
+                if a[0] != c[0]:
+                    flip = c[0] < a[0]
+            elif k in ("knockback", "reaction") and ev["uid"] == u.uid:
+                dur = 0.25 if k == "knockback" else 0.35
+                t = min(1.0, self.anim_time / dur)
+                a, c = cell_center(ev["from_pos"]), cell_center(ev["to_pos"])
+                px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
+                frame = 1
+            elif k == "swap" and u.uid in (ev["uid_a"], ev["uid_b"]):
+                t = min(1.0, self.anim_time / 0.35)
+                src, dst = (ev["pos_b"], ev["pos_a"]) if u.uid == ev["uid_a"] else (ev["pos_a"], ev["pos_b"])
+                a, c = cell_center(src), cell_center(dst)
+                px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
+                frame = 1
+            elif k == "attack" and ev["uid"] == u.uid:
+                p = min(1.0, self.anim_time / self.ATTACK_DUR)
+                frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
+                t_u = self.battle.unit(ev["target"])
+                tx, ty = self.visual_pos.get(ev["target"], (float(t_u.x), float(t_u.y)))
+                if tx != vx:
+                    flip = tx < vx
+                dx, dy = tx - vx, ty - vy
+                norm = math.hypot(dx, dy)
+                if norm > 1e-5:
+                    dx, dy = dx / norm, dy / norm
+                    t_cur = min(self.anim_time, self.ATTACK_DUR)
+                    if t_cur < 0.06:
+                        lunge = -4.0 * (t_cur / 0.06)
+                    elif t_cur <= self.ATTACK_HIT_TIME:
+                        u_l = (t_cur - 0.06) / max(1e-4, self.ATTACK_HIT_TIME - 0.06)
+                        lunge = -4.0 + 19.0 * (1.0 - (1.0 - u_l) ** 2)
+                    else:
+                        u_r = (t_cur - self.ATTACK_HIT_TIME) / max(1e-4, self.ATTACK_DUR - self.ATTACK_HIT_TIME)
+                        lunge = 15.0 * ((1.0 - u_r) ** 2)
+                    px += dx * lunge
+                    py += dy * lunge
+            elif k == "dodge" and ev.get("attacker") == u.uid:
+                p = min(1.0, self.anim_time / self.DODGE_DUR)
+                frame = 1 if p < 0.20 else (2 if p < 0.75 else 3)
+                t_u = self.battle.unit(ev["uid"])
+                tx, ty = self.visual_pos.get(ev["uid"], (float(t_u.x), float(t_u.y)))
+                if tx != vx:
+                    flip = tx < vx
+                dx, dy = tx - vx, ty - vy
+                norm = math.hypot(dx, dy)
+                if norm > 1e-5:
+                    dx, dy = dx / norm, dy / norm
+                    t_cur = min(self.anim_time, self.DODGE_DUR)
+                    if t_cur <= self.DODGE_TRIGGER_TIME:
+                        u_l = t_cur / max(1e-4, self.DODGE_TRIGGER_TIME)
+                        lunge = 12.0 * (1.0 - (1.0 - u_l) ** 2)
+                    else:
+                        u_r = (t_cur - self.DODGE_TRIGGER_TIME) / max(1e-4, self.DODGE_DUR - self.DODGE_TRIGGER_TIME)
+                        lunge = 12.0 * ((1.0 - u_r) ** 2)
+                    px += dx * lunge
+                    py += dy * lunge
+            elif k == "heal" and ev["uid"] == u.uid:
+                p = min(1.0, self.anim_time / self.HEAL_DUR)
+                frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
+                tx, _ = self.visual_pos.get(ev["target"], (float(self.battle.unit(ev["target"]).x), float(self.battle.unit(ev["target"]).y)))
+                if tx != vx:
+                    flip = tx < vx
+            elif k == "skill" and ev["uid"] == u.uid:
+                p = min(1.0, self.anim_time / 0.52)
+                frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
 
-        k = ev["kind"]
-        if k == "move" and ev["uid"] == u.uid:
-            path = ev["path"]
-            prog = min(len(path) - 1, self.anim_time / 0.18)
-            i = min(int(prog), len(path) - 1)
-            j = min(i + 1, len(path) - 1)
-            a, c = cell_center(path[i]), cell_center(path[j])
-            t = prog - i
-            px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
-            frame = (1, 0, 3, 0)[int(self.anim_time * 10) % 4]
-            if a[0] != c[0]:
-                flip = c[0] < a[0]
-        elif k in ("knockback", "reaction") and ev["uid"] == u.uid:
-            dur = 0.25 if k == "knockback" else 0.35
-            t = min(1.0, self.anim_time / dur)
-            a, c = cell_center(ev["from_pos"]), cell_center(ev["to_pos"])
-            px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
-            frame = 1
-        elif k == "swap" and u.uid in (ev["uid_a"], ev["uid_b"]):
-            t = min(1.0, self.anim_time / 0.35)
-            src, dst = (ev["pos_b"], ev["pos_a"]) if u.uid == ev["uid_a"] else (ev["pos_a"], ev["pos_b"])
-            a, c = cell_center(src), cell_center(dst)
-            px, py = a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t
-            frame = 1
-        elif k == "attack" and ev["uid"] == u.uid:
-            p = min(1.0, self.anim_time / 0.44)
-            frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
-            tx, ty = self.visual_pos.get(ev["target"], (float(self.battle.unit(ev["target"]).x), float(self.battle.unit(ev["target"]).y)))
-            if tx != vx:
-                flip = tx < vx
-                px += (-12 if flip else 12) * math.sin(p * math.pi)
-        elif k == "heal" and ev["uid"] == u.uid:
-            p = min(1.0, self.anim_time / 0.40)
-            frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
-            tx, _ = self.visual_pos.get(ev["target"], (float(self.battle.unit(ev["target"]).x), float(self.battle.unit(ev["target"]).y)))
-            if tx != vx:
-                flip = tx < vx
-        elif k == "skill" and ev["uid"] == u.uid:
-            p = min(1.0, self.anim_time / 0.52)
-            frame = 1 if p < 0.20 else (2 if p < 0.78 else 3)
-        elif k == "dodge" and ev["uid"] == u.uid:
-            p = min(1.0, self.anim_time / 0.35)
-            frame = 1
-            px += (10 if u.team == "enemy" else -10) * math.sin(p * math.pi)
-
+        off_x, off_y, _, _, _ = self.unit_hit_feedback(u.uid)
+        px += off_x
+        py += off_y
         return px, py, frame, flip
 
     def draw_battle(self) -> None:
@@ -631,13 +996,14 @@ class Game:
             spd_col = GOLD if b.tile(u.x, u.y) == "M" else INK
             self.art.text(self.screen, f"{spd_val}", (bx + 26, 146), 12, spd_col, True)
 
-        # Map (40, 178, 720, 288)
-        pg.draw.rect(self.screen, (58, 78, 92), (MAP_X - 3, MAP_Y - 3, MAP_W * CELL + 6, MAP_H * CELL + 6), 2)
+        # Map (40, 178, 720, 288) with subtle board-only hit shake
+        sx, sy = self.board_shake_offset()
+        pg.draw.rect(self.screen, (58, 78, 92), (MAP_X - 3 + sx, MAP_Y - 3 + sy, MAP_W * CELL + 6, MAP_H * CELL + 6), 2)
         tick = int(self.elapsed * 3)
         for y in range(MAP_H):
             for x in range(MAP_W):
                 code = b.tile(x, y)
-                self.screen.blit(self.art.tile(code, x, y, tick, is_frozen=((x, y) in b.frozen_timers)), cell_rect((x, y)))
+                self.screen.blit(self.art.tile(code, x, y, tick, is_frozen=((x, y) in b.frozen_timers)), cell_rect((x, y)).move(sx, sy))
 
         # Prep deploy zone highlight
         if self.submode == "prep":
@@ -691,24 +1057,51 @@ class Game:
                 else:
                     pg.draw.rect(self.screen, RED, hr, 2)
 
-        # Draw units (static frame 0 when idle; only active unit animates)
+        # Draw units (static frame 0 when idle; only active unit animates; procedural hit/dodge feedback)
         ev = self.current_anim
         dragged_unit = None
         for u in sorted(b.units, key=lambda unit: (self.visual_pos.get(unit.uid, (unit.x, unit.y))[1], self.visual_pos.get(unit.uid, (unit.x, unit.y))[0])):
             hp = self.visual_hp.get(u.uid, u.hp)
-            if hp <= 0:
+            trail_hp = self.hp_trails.get(u.uid, float(hp))
+            keep_for_fx = (
+                u.uid in self.hit_reacts
+                or trail_hp > 0.05
+                or (ev is not None and ev.get("target") == u.uid)
+            )
+            if hp <= 0 and not keep_for_fx:
                 continue
             if self.drag_active and self.drag_uid == u.uid:
                 dragged_unit = u
                 continue
             px, py, frame, flip = self.unit_render_state(u)
+            px += sx
+            py += sy
+            _, _, flash_int, flash_col, alpha_scale = self.unit_hit_feedback(u.uid)
+            if hp <= 0 and u.uid not in self.hit_reacts:
+                alpha_scale *= max(0.25, min(1.0, trail_hp / max(1.0, float(u.max_hp)) * 2.5))
 
             if self.submode == "auto" and u.uid == self.active_uid:
                 pg.draw.ellipse(self.screen, GOLD, (int(px) - 26, int(py) + 11, 52, 19), 2)
             pg.draw.ellipse(self.screen, (22, 34, 42), (int(px) - 22, int(py) + 14, 44, 14))
             pg.draw.ellipse(self.screen, BLUE if u.team == "player" else RED, (int(px) - 23, int(py) + 13, 46, 15), 2)
-            self.screen.blit(self.art.sprite(u.sprite_key, frame, 64, flip=flip), (int(px) - 32, int(py) - 36))
-            self.art.bar(self.screen, (int(px) - 22, int(py) + 27, 44, 5), hp, u.max_hp, GREEN if u.team == "player" else RED)
+            spr = self.art.sprite_flash(
+                u.sprite_key,
+                frame,
+                64,
+                flip=flip,
+                color=flash_col,
+                intensity=flash_int,
+                alpha_scale=alpha_scale,
+            )
+            self.screen.blit(spr, (int(px) - 32, int(py) - 36))
+            self.art.bar(
+                self.screen,
+                (int(px) - 22, int(py) + 27, 44, 6),
+                hp,
+                u.max_hp,
+                GREEN if u.team == "player" else RED,
+                trail=trail_hp,
+            )
             self.art.text(self.screen, u.short, (int(px) - 28, int(py) - 33), 12, BLUE if u.team == "player" else RED)
 
             # Status badges
@@ -726,7 +1119,7 @@ class Game:
 
             if u.uid == self.selected_uid:
                 vx, vy = self.visual_pos.get(u.uid, (float(u.x), float(u.y)))
-                pg.draw.rect(self.screen, GOLD, cell_rect((int(round(vx)), int(round(vy)))).inflate(-4, -4), 2)
+                pg.draw.rect(self.screen, GOLD, cell_rect((int(round(vx)), int(round(vy)))).move(sx, sy).inflate(-4, -4), 2)
 
         if dragged_unit is not None:
             mx, my = self.mouse()
@@ -734,38 +1127,74 @@ class Game:
             pg.draw.ellipse(self.screen, (16, 24, 32), (mx - 20, my + 12, 40, 12))
             pg.draw.ellipse(self.screen, GOLD, (mx - 22, my + 11, 44, 14), 2)
             self.screen.blit(self.art.sprite(dragged_unit.sprite_key, 0, 64, flip=False), (mx - 32, my - 46))
-            self.art.bar(self.screen, (mx - 22, my + 24, 44, 5), d_hp, dragged_unit.max_hp, GREEN)
+            self.art.bar(self.screen, (mx - 22, my + 24, 44, 6), d_hp, dragged_unit.max_hp, GREEN)
 
-        # Attack slash/magic/heal/skill VFX on board
-        if ev and ev["kind"] == "attack":
-            t_u = b.unit(ev["target"])
-            vx, vy = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
-            tx, ty = int(MAP_X + vx * CELL + CELL / 2), int(MAP_Y + vy * CELL + CELL / 2)
-            if ev.get("dmg_type") == "mag":
-                rad = int(12 + 24 * (self.anim_time / 0.44))
-                pg.draw.circle(self.screen, PURPLE, (tx, ty), rad, 3)
-            else:
-                pg.draw.line(self.screen, GOLD, (tx - 18, ty - 18), (tx + 18, ty + 18), 4)
-        elif ev and ev["kind"] == "heal":
-            t_u = b.unit(ev["target"])
-            vx, vy = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
-            tx, ty = int(MAP_X + vx * CELL + CELL / 2), int(MAP_Y + vy * CELL + CELL / 2)
-            rad = int(14 + 18 * (self.anim_time / 0.40))
-            pg.draw.circle(self.screen, GREEN, (tx, ty), rad, 2)
-        elif ev and ev["kind"] == "skill":
+        # Impact-synced slash / spark / magic / heal VFX on board
+        for fx in self.hit_vfx:
+            u_fx = min(1.0, fx["elapsed"] / max(1e-4, fx["duration"]))
+            tx = int(MAP_X + fx["x"] * CELL + CELL / 2) + sx
+            ty = int(MAP_Y + fx["y"] * CELL + CELL / 2) + sy
+            if fx["kind"] == "hit":
+                crit = fx["crit"]
+                if fx["dmg_type"] == "mag":
+                    rad = int(10 + (34 if crit else 26) * u_fx)
+                    pg.draw.circle(self.screen, PURPLE, (tx, ty), rad, max(1, int(4 * (1.0 - u_fx)) + 1))
+                    if u_fx < 0.65:
+                        pg.draw.circle(self.screen, (248, 232, 255), (tx, ty), max(4, rad - 5), 2)
+                else:
+                    # Directional slash arc + white-hot core + impact ring
+                    if u_fx < 0.72:
+                        s_scale = (26 if crit else 20) * (0.65 + 0.45 * min(1.0, u_fx / 0.25))
+                        dir_sign = 1 if fx["dx"] >= 0 else -1
+                        p1 = (int(tx - dir_sign * s_scale), int(ty - s_scale * 0.85))
+                        p2 = (int(tx + dir_sign * s_scale), int(ty + s_scale * 0.85))
+                        outer_col = (255, 132, 92) if crit else GOLD
+                        w_outer = max(2, int((9 if crit else 6) * (1.0 - u_fx * 0.7)))
+                        w_inner = max(1, int((4 if crit else 3) * (1.0 - u_fx * 0.8)))
+                        pg.draw.line(self.screen, outer_col, p1, p2, w_outer)
+                        pg.draw.line(self.screen, (255, 252, 240), p1, p2, w_inner)
+                        if crit:
+                            # Cross starburst on crit
+                            q1 = (int(tx - s_scale * 0.75), int(ty + s_scale * 0.65))
+                            q2 = (int(tx + s_scale * 0.75), int(ty - s_scale * 0.65))
+                            pg.draw.line(self.screen, GOLD, q1, q2, max(1, w_outer - 2))
+                            pg.draw.line(self.screen, (255, 255, 245), q1, q2, max(1, w_inner - 1))
+                    if u_fx < 0.55:
+                        ring_r = int(8 + (28 if crit else 18) * (u_fx / 0.55))
+                        pg.draw.circle(self.screen, (255, 230, 150) if crit else (255, 244, 210), (tx, ty), ring_r, 2)
+                # Radial sparks
+                for sp in fx["sparks"]:
+                    dist_px = 4.0 + sp["spd"] * fx["elapsed"] * (1.0 - 0.35 * u_fx)
+                    ex = tx + math.cos(sp["ang"]) * dist_px
+                    ey = ty + math.sin(sp["ang"]) * dist_px
+                    tail = max(2.0, sp["len"] * (1.0 - u_fx))
+                    bx = ex - math.cos(sp["ang"]) * tail
+                    by = ey - math.sin(sp["ang"]) * tail
+                    pg.draw.line(self.screen, sp["color"], (int(bx), int(by)), (int(ex), int(ey)), 2)
+            elif fx["kind"] == "heal":
+                rad = int(12 + 20 * u_fx)
+                pg.draw.circle(self.screen, GREEN, (tx, ty), rad, 2)
+                for sp in fx["sparks"]:
+                    dist_px = 6.0 + sp["spd"] * fx["elapsed"]
+                    ex = int(tx + math.cos(sp["ang"]) * dist_px)
+                    ey = int(ty + math.sin(sp["ang"]) * dist_px)
+                    pg.draw.circle(self.screen, sp["color"], (ex, ey), 2)
+
+        if ev and ev["kind"] == "skill":
             c_u = b.unit(ev["uid"])
             vx, vy = self.visual_pos.get(c_u.uid, (float(c_u.x), float(c_u.y)))
-            cx, cy = int(MAP_X + vx * CELL + CELL / 2), int(MAP_Y + vy * CELL + CELL / 2)
+            cx, cy = int(MAP_X + vx * CELL + CELL / 2) + sx, int(MAP_Y + vy * CELL + CELL / 2) + sy
             rad = int(16 + 22 * (self.anim_time / 0.52))
             pg.draw.circle(self.screen, GOLD, (cx, cy), rad, 3)
 
         # Floating callouts
         for c in self.callouts:
-            cx = int(MAP_X + c["x"] * CELL + CELL / 2)
-            cy = int(MAP_Y + c["y"] * CELL + CELL / 2)
+            cx = int(MAP_X + c["x"] * CELL + CELL / 2) + sx
+            cy = int(MAP_Y + c["y"] * CELL + CELL / 2) + sy
             col = {"red": RED, "gold": GOLD, "green": GREEN, "blue": BLUE}.get(c["color"], INK)
-            dy = int((1.3 - c["ttl"]) * 18)
-            self.art.text_outlined(self.screen, c["text"], (cx, cy - 34 - dy), 16, col, (12, 16, 24), True)
+            max_ttl = c.get("max_ttl", 1.3)
+            dy = int((max_ttl - c["ttl"]) * 20)
+            self.art.text_outlined(self.screen, c["text"], (cx, cy - 34 - dy), c.get("size", 16), col, (12, 16, 24), True)
 
         if self.hover and not self.levelup_modal:
             self.art.cursor(self.screen, cell_rect(self.hover), self.elapsed)
@@ -798,8 +1227,17 @@ class Game:
             self.art.text(self.screen, inspect_u.name, (898, 92), 22, BLUE if inspect_u.team == "player" else RED)
             lv_str = f"  ·  Lv.{inspect_u.level}" if inspect_u.team == "player" else ""
             self.art.text(self.screen, f"{CLASSES[inspect_u.job]['name']}  ·  {WEAPONS[inspect_u.weapon]['name']}{lv_str}", (898, 122), 15, GOLD)
-            self.art.bar(self.screen, (898, 148, 220, 10), inspect_u.hp, inspect_u.max_hp, GREEN if inspect_u.team == "player" else RED)
-            self.art.text(self.screen, f"HP {inspect_u.hp}/{inspect_u.max_hp}", (1128, 143), 14, INK)
+            disp_hp = self.visual_hp.get(inspect_u.uid, inspect_u.hp)
+            disp_trail = self.hp_trails.get(inspect_u.uid, float(disp_hp))
+            self.art.bar(
+                self.screen,
+                (898, 148, 220, 10),
+                disp_hp,
+                inspect_u.max_hp,
+                GREEN if inspect_u.team == "player" else RED,
+                trail=disp_trail,
+            )
+            self.art.text(self.screen, f"HP {disp_hp}/{inspect_u.max_hp}", (1128, 143), 14, INK)
             if inspect_u.team == "player":
                 self.art.bar(self.screen, (898, 164, 150, 6), inspect_u.exp, 100, BLUE)
                 self.art.text(self.screen, f"EXP {inspect_u.exp}/100", (1058, 159), 12, BLUE)

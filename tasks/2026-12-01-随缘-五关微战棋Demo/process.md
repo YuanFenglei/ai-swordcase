@@ -24,6 +24,16 @@
 17. **[验收]** `python -m pytest projects/随缘/demo/tests/test_demo.py -v` 全部 15 项通过（5.98s），覆盖原 12 项契约回归与火纹成长率自动跳点、无手动加点入口及过关零额外属性奖励断言，并经 `_local/levelup_fe_auto_preview.png` 目视复核排版清晰。
 18. **[下一步]** 制作人双击 `projects/随缘/demo/启动游戏.cmd` 试玩复核火纹式自动随机升级弹窗与成长曲线后确认验收。
 19. **[状态]** 待验收
+20. **[状态]** 进行中
+21. **[决策-07]** 优化战斗攻击与受击表现同步：将音效、飘字、血条扣血动画（含残影缓动且右侧详情面板同步表现层血量）、受击方程序化受击动画（受击击退抖动 + 轮廓内闪白）与命中顿帧/轻度微震统一对齐到攻击砍中瞬间，保持 `engine.py` 规则层与既有测试契约不变。
+22. **[验收]** `uv run --offline --with pygame --with pytest pytest projects/随缘/demo/tests/test_demo.py -v` 全部 17 项通过（9.14s，含原 15 项零改动契约回归 + 新增 2 项命中同步/轮廓闪白/血条残影/顿帧/MISS 回归）；已复核 `_local/hit_feedback_preview.png`，闪白严格贴合像素轮廓无白块、棋盘与右侧面板血条残影同步清晰。
+23. **[下一步]** 制作人双击 `projects/随缘/demo/启动游戏.cmd` 试玩复核攻击命中同步、受击动画与顿帧手感；同时待拍板 AI 索敌避险方案后决定是否继续迭代。
+24. **[状态]** 待验收
+25. **[状态]** 进行中
+26. **[根因]** 系统默认 Python 3.13.7 未安装 `pygame`（仅 `uv` 本地缓存存在 `pygame==2.6.1`），而 `启动游戏.cmd` 与 `启动游戏.pyw` 直接调用系统 `python main.py`，导致双击启动报 `ModuleNotFoundError: No module named 'pygame'`。
+27. **[验收]** 为 `启动游戏.cmd` 与 `启动游戏.pyw` 增加环境自动兜底（`.venv` → 全局 `python` → `uv run --offline --with pygame==2.6.1` → `uv run --with pygame==2.6.1`）；在系统 Python 无 `pygame` 环境下实测 `启动游戏.cmd --headless --stage 1 --frames 2` 与 `python 启动游戏.pyw --headless --stage 1 --frames 2` 均退出码 `0` 正常启动，且 `uv run --offline --with pygame --with pytest pytest projects/随缘/demo/tests/test_demo.py -v` 全部 17 项通过。
+28. **[下一步]** 制作人直接双击 `projects/随缘/demo/启动游戏.cmd`（或 `启动游戏.pyw`）试玩复核启动与第 1–5 关体验后确认验收。
+29. **[状态]** 待验收
 
 ## 已改范围
 
