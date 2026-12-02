@@ -1,0 +1,679 @@
+{
+  "clips": {
+    "Idle_Air": {
+      "glb_source": "assets/anims/Idle_Air.glb",
+      "builtin_source": "assets/anims/Idle_Air.glb",
+      "sample_label": "长镜盘旋",
+      "asset_status": "retargeted"
+    },
+    "Move_Approach": {
+      "glb_source": "assets/anims/Move_Approach.glb",
+      "builtin_source": "assets/anims/Move_Approach.glb",
+      "sample_label": "蛇形游动",
+      "asset_status": "retargeted"
+    },
+    "Atk_Bite": {
+      "glb_source": "assets/anims/Atk_Bite.glb",
+      "builtin_source": "assets/anims/Atk_Bite.glb",
+      "sample_label": "头颈前扑",
+      "asset_status": "authored"
+    },
+    "Atk_TailWhip_Air": {
+      "glb_source": "assets/anims/Atk_TailWhip_Air.glb",
+      "builtin_source": "assets/anims/Atk_TailWhip_Air.glb",
+      "sample_label": "尾尖下拍",
+      "asset_status": "retargeted"
+    },
+    "Idle_Ground": {
+      "glb_source": "assets/anims/Idle_Ground.glb",
+      "builtin_source": "assets/anims/Idle_Ground.glb",
+      "sample_label": "盘身呼吸",
+      "asset_status": "authored"
+    },
+    "Atk_TailSweep": {
+      "glb_source": "assets/anims/Atk_TailSweep.glb",
+      "builtin_source": "assets/anims/Atk_TailSweep.glb",
+      "sample_label": "盘尾横扫",
+      "asset_status": "authored"
+    },
+    "Recovery_Pant": {
+      "glb_source": "assets/anims/Recovery_Pant.glb",
+      "builtin_source": "assets/anims/Recovery_Pant.glb",
+      "sample_label": "低头喘息",
+      "asset_status": "authored"
+    },
+    "Stagger_Down": {
+      "glb_source": "assets/anims/Stagger_Down.glb",
+      "builtin_source": "assets/anims/Stagger_Down.glb",
+      "sample_label": "侧倒与起身",
+      "asset_status": "authored"
+    },
+    "Idle_Enrage": {
+      "glb_source": "assets/anims/Idle_Enrage.glb",
+      "builtin_source": "assets/anims/Idle_Enrage.glb",
+      "sample_label": "雷势呼吸",
+      "asset_status": "authored"
+    },
+    "Atk_ComboRush": {
+      "glb_source": "assets/anims/Atk_ComboRush.glb",
+      "builtin_source": "assets/anims/Atk_ComboRush.glb",
+      "sample_label": "连续冲击",
+      "asset_status": "retargeted"
+    },
+    "Atk_LightningCast": {
+      "glb_source": "assets/anims/Atk_LightningCast.glb",
+      "builtin_source": "assets/anims/Atk_LightningCast.glb",
+      "sample_label": "引雷施法",
+      "asset_status": "retargeted"
+    },
+    "Atk_DragonSpin": {
+      "glb_source": "assets/anims/Atk_DragonSpin.glb",
+      "builtin_source": "assets/anims/Atk_DragonSpin.glb",
+      "sample_label": "盘身大回旋",
+      "asset_status": "retargeted"
+    },
+    "Trans_Takeoff": {
+      "glb_source": "assets/anims/Trans_Takeoff.glb",
+      "builtin_source": "assets/anims/Trans_Takeoff.glb",
+      "sample_label": "蓄力腾空",
+      "asset_status": "retargeted",
+      "events": []
+    },
+    "Trans_DiveLand": {
+      "glb_source": "assets/anims/Trans_DiveLand.glb",
+      "builtin_source": "assets/anims/Trans_DiveLand.glb",
+      "sample_label": "收身落位",
+      "asset_status": "retargeted",
+      "events": [
+        {
+          "frame": 25,
+          "type": "impact"
+        }
+      ]
+    },
+    "Trans_Phase2Roar": {
+      "glb_source": "assets/anims/Trans_Phase2Roar.glb",
+      "builtin_source": "assets/anims/Trans_Phase2Roar.glb",
+      "sample_label": "仰天聚雷",
+      "asset_status": "retargeted",
+      "events": [
+        {
+          "frame": 5,
+          "type": "charge"
+        },
+        {
+          "frame": 22,
+          "type": "shockwave"
+        },
+        {
+          "frame": 35,
+          "type": "lightning"
+        }
+      ]
+    },
+    "Trans_Coil": {
+      "glb_source": "assets/anims/Trans_Coil.glb",
+      "builtin_source": "assets/anims/Trans_Coil.glb",
+      "sample_label": "盘颈蓄势",
+      "asset_status": "retargeted",
+      "events": []
+    },
+    "Trans_AirToApproach": {
+      "glb_source": "assets/anims/Trans_AirToApproach.glb",
+      "builtin_source": "assets/anims/Trans_AirToApproach.glb",
+      "events": [],
+      "sample_label": "俯身加速",
+      "asset_status": "retargeted"
+    },
+    "Trans_ApproachToAir": {
+      "glb_source": "assets/anims/Trans_ApproachToAir.glb",
+      "builtin_source": "assets/anims/Trans_ApproachToAir.glb",
+      "events": [],
+      "sample_label": "抬首回盘",
+      "asset_status": "retargeted"
+    },
+    "Trans_AirFlipPrep": {
+      "glb_source": "assets/anims/Trans_AirFlipPrep.glb",
+      "builtin_source": "assets/anims/Trans_AirFlipPrep.glb",
+      "events": [],
+      "sample_label": "翻身蓄尾",
+      "asset_status": "retargeted"
+    },
+    "Trans_BiteRecover": {
+      "glb_source": "assets/anims/Trans_BiteRecover.glb",
+      "builtin_source": "assets/anims/Trans_BiteRecover.glb",
+      "events": [],
+      "sample_label": "咬后拉起",
+      "asset_status": "retargeted"
+    },
+    "Trans_SweepPrep": {
+      "glb_source": "assets/anims/Trans_SweepPrep.glb",
+      "builtin_source": "assets/anims/Trans_SweepPrep.glb",
+      "events": [],
+      "sample_label": "收尾蓄扫",
+      "asset_status": "retargeted"
+    },
+    "Trans_SweepToPant": {
+      "glb_source": "assets/anims/Trans_SweepToPant.glb",
+      "builtin_source": "assets/anims/Trans_SweepToPant.glb",
+      "events": [],
+      "sample_label": "卸力俯身",
+      "asset_status": "retargeted"
+    },
+    "Trans_StaggerBreak": {
+      "glb_source": "assets/anims/Trans_StaggerBreak.glb",
+      "builtin_source": "assets/anims/Trans_StaggerBreak.glb",
+      "events": [],
+      "sample_label": "踉跄失衡",
+      "asset_status": "authored"
+    },
+    "Trans_RecoverStand": {
+      "glb_source": "assets/anims/Trans_RecoverStand.glb",
+      "builtin_source": "assets/anims/Trans_RecoverStand.glb",
+      "events": [],
+      "sample_label": "撑地重整",
+      "asset_status": "authored"
+    },
+    "Trans_EnrageLungePrep": {
+      "glb_source": "assets/anims/Trans_EnrageLungePrep.glb",
+      "builtin_source": "assets/anims/Trans_EnrageLungePrep.glb",
+      "events": [],
+      "sample_label": "蓄雷突进",
+      "asset_status": "retargeted"
+    },
+    "Trans_CastRise": {
+      "glb_source": "assets/anims/Trans_CastRise.glb",
+      "builtin_source": "assets/anims/Trans_CastRise.glb",
+      "events": [],
+      "sample_label": "昂首引雷",
+      "asset_status": "retargeted"
+    },
+    "Trans_SpinCoil": {
+      "glb_source": "assets/anims/Trans_SpinCoil.glb",
+      "builtin_source": "assets/anims/Trans_SpinCoil.glb",
+      "events": [],
+      "sample_label": "腾空收卷",
+      "asset_status": "retargeted"
+    }
+  },
+  "layers": [
+    {
+      "id": "P1_Air",
+      "label": "P1 空中盘旋",
+      "entry_state": "Idle_Air",
+      "nodes": [
+        {
+          "id": "Idle_Air",
+          "label": "空中盘旋",
+          "clip_id": "Idle_Air",
+          "loop": true,
+          "pos": [
+            14,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 0,
+          "hitbox_start_frame": 0,
+          "hitbox_end_frame": 0,
+          "recovery_start_frame": 0,
+          "events": []
+        },
+        {
+          "id": "Move_Approach",
+          "label": "游走接近",
+          "clip_id": "Move_Approach",
+          "loop": true,
+          "pos": [
+            174,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 0,
+          "hitbox_start_frame": 0,
+          "hitbox_end_frame": 0,
+          "recovery_start_frame": 0,
+          "events": []
+        },
+        {
+          "id": "Atk_Bite",
+          "label": "怒冲扑咬",
+          "clip_id": "Atk_Bite",
+          "loop": false,
+          "pos": [
+            174,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 15,
+          "hitbox_start_frame": 20,
+          "hitbox_end_frame": 26,
+          "recovery_start_frame": 27,
+          "events": [],
+          "socket": "mouth"
+        },
+        {
+          "id": "Atk_TailWhip_Air",
+          "label": "高位摆尾",
+          "clip_id": "Atk_TailWhip_Air",
+          "loop": false,
+          "pos": [
+            14,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 17,
+          "hitbox_start_frame": 23,
+          "hitbox_end_frame": 34,
+          "recovery_start_frame": 37,
+          "events": [
+            {
+              "frame": 31,
+              "type": "impact"
+            }
+          ],
+          "socket": "tail"
+        }
+      ],
+      "edges": [
+        {
+          "id": "P1_Air_0_1",
+          "from": "Idle_Air",
+          "to": "Move_Approach",
+          "label": "空中盘旋 → 游走接近",
+          "transition_clip": "Trans_AirToApproach",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P1_Air_1_0",
+          "from": "Move_Approach",
+          "to": "Idle_Air",
+          "label": "游走接近 → 空中盘旋",
+          "transition_clip": "Trans_ApproachToAir",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P1_Air_0_2",
+          "from": "Idle_Air",
+          "to": "Atk_Bite",
+          "label": "空中盘旋 → 怒冲扑咬",
+          "transition_clip": "Trans_Coil",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P1_Air_2_0",
+          "from": "Atk_Bite",
+          "to": "Idle_Air",
+          "label": "怒冲扑咬 → 空中盘旋",
+          "transition_clip": "Trans_BiteRecover",
+          "xfade_time": 0.1,
+          "auto_exit": true
+        },
+        {
+          "id": "P1_Air_1_3",
+          "from": "Move_Approach",
+          "to": "Atk_TailWhip_Air",
+          "label": "游走接近 → 高位摆尾",
+          "transition_clip": "Trans_AirFlipPrep",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P1_Air_3_0",
+          "from": "Atk_TailWhip_Air",
+          "to": "Idle_Air",
+          "label": "高位摆尾 → 空中盘旋",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": true
+        }
+      ]
+    },
+    {
+      "id": "Ground_Pressure",
+      "label": "地面压迫与破防",
+      "entry_state": "Idle_Ground",
+      "nodes": [
+        {
+          "id": "Idle_Ground",
+          "label": "贴地盘踞",
+          "clip_id": "Idle_Ground",
+          "loop": true,
+          "pos": [
+            14,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 0,
+          "hitbox_start_frame": 0,
+          "hitbox_end_frame": 0,
+          "recovery_start_frame": 0,
+          "events": []
+        },
+        {
+          "id": "Atk_TailSweep",
+          "label": "贴地横扫",
+          "clip_id": "Atk_TailSweep",
+          "loop": false,
+          "pos": [
+            174,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 19,
+          "hitbox_start_frame": 24,
+          "hitbox_end_frame": 36,
+          "recovery_start_frame": 37,
+          "events": [],
+          "socket": "tail"
+        },
+        {
+          "id": "Recovery_Pant",
+          "label": "喘息破绽",
+          "clip_id": "Recovery_Pant",
+          "loop": false,
+          "pos": [
+            174,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 10,
+          "hitbox_start_frame": 11,
+          "hitbox_end_frame": 63,
+          "recovery_start_frame": 64,
+          "events": []
+        },
+        {
+          "id": "Stagger_Down",
+          "label": "破防倒地",
+          "clip_id": "Stagger_Down",
+          "loop": false,
+          "pos": [
+            14,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 5,
+          "hitbox_start_frame": 20,
+          "hitbox_end_frame": 61,
+          "recovery_start_frame": 62,
+          "events": [
+            {
+              "frame": 20,
+              "type": "impact"
+            }
+          ],
+          "required_from": "Recovery_Pant"
+        }
+      ],
+      "edges": [
+        {
+          "id": "Ground_Pressure_0_1",
+          "from": "Idle_Ground",
+          "to": "Atk_TailSweep",
+          "label": "贴地盘踞 → 贴地横扫",
+          "transition_clip": "Trans_SweepPrep",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "Ground_Pressure_1_2",
+          "from": "Atk_TailSweep",
+          "to": "Recovery_Pant",
+          "label": "贴地横扫 → 喘息破绽",
+          "transition_clip": "Trans_SweepToPant",
+          "xfade_time": 0.1,
+          "auto_exit": true
+        },
+        {
+          "id": "Ground_Pressure_0_2",
+          "from": "Idle_Ground",
+          "to": "Recovery_Pant",
+          "label": "贴地盘踞 → 喘息破绽",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": false
+        },
+        {
+          "id": "Ground_Pressure_2_3",
+          "from": "Recovery_Pant",
+          "to": "Stagger_Down",
+          "label": "喘息破绽 → 破防倒地",
+          "transition_clip": "Trans_StaggerBreak",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "Ground_Pressure_3_0",
+          "from": "Stagger_Down",
+          "to": "Idle_Ground",
+          "label": "破防倒地 → 贴地盘踞",
+          "transition_clip": "Trans_RecoverStand",
+          "xfade_time": 0.1,
+          "auto_exit": true
+        },
+        {
+          "id": "Ground_Pressure_2_0",
+          "from": "Recovery_Pant",
+          "to": "Idle_Ground",
+          "label": "喘息破绽 → 贴地盘踞",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": true
+        }
+      ]
+    },
+    {
+      "id": "P2_Enrage",
+      "label": "P2 狂暴下P",
+      "entry_state": "Idle_Enrage",
+      "nodes": [
+        {
+          "id": "Idle_Enrage",
+          "label": "雷势盘身",
+          "clip_id": "Idle_Enrage",
+          "loop": true,
+          "pos": [
+            14,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 0,
+          "hitbox_start_frame": 0,
+          "hitbox_end_frame": 0,
+          "recovery_start_frame": 0,
+          "events": []
+        },
+        {
+          "id": "Atk_ComboRush",
+          "label": "狂暴连扑",
+          "clip_id": "Atk_ComboRush",
+          "loop": false,
+          "pos": [
+            174,
+            35
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 17,
+          "hitbox_start_frame": 22,
+          "hitbox_end_frame": 51,
+          "recovery_start_frame": 56,
+          "events": [
+            {
+              "frame": 23,
+              "type": "impact"
+            },
+            {
+              "frame": 43,
+              "type": "impact"
+            }
+          ],
+          "socket": "mouth"
+        },
+        {
+          "id": "Atk_LightningCast",
+          "label": "悬空落雷",
+          "clip_id": "Atk_LightningCast",
+          "loop": false,
+          "pos": [
+            174,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 20,
+          "hitbox_start_frame": 27,
+          "hitbox_end_frame": 46,
+          "recovery_start_frame": 49,
+          "events": [
+            {
+              "frame": 27,
+              "type": "lightning"
+            },
+            {
+              "frame": 38,
+              "type": "lightning"
+            }
+          ],
+          "socket": "mouth"
+        },
+        {
+          "id": "Atk_DragonSpin",
+          "label": "龙电旋",
+          "clip_id": "Atk_DragonSpin",
+          "loop": false,
+          "pos": [
+            14,
+            187
+          ],
+          "play_rate": 1,
+          "windup_end_frame": 20,
+          "hitbox_start_frame": 28,
+          "hitbox_end_frame": 49,
+          "recovery_start_frame": 54,
+          "events": [],
+          "socket": "tail"
+        }
+      ],
+      "edges": [
+        {
+          "id": "P2_Enrage_0_1",
+          "from": "Idle_Enrage",
+          "to": "Atk_ComboRush",
+          "label": "雷势盘身 → 狂暴连扑",
+          "transition_clip": "Trans_EnrageLungePrep",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P2_Enrage_1_0",
+          "from": "Atk_ComboRush",
+          "to": "Idle_Enrage",
+          "label": "狂暴连扑 → 雷势盘身",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": true
+        },
+        {
+          "id": "P2_Enrage_0_2",
+          "from": "Idle_Enrage",
+          "to": "Atk_LightningCast",
+          "label": "雷势盘身 → 悬空落雷",
+          "transition_clip": "Trans_CastRise",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P2_Enrage_2_0",
+          "from": "Atk_LightningCast",
+          "to": "Idle_Enrage",
+          "label": "悬空落雷 → 雷势盘身",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": true
+        },
+        {
+          "id": "P2_Enrage_0_3",
+          "from": "Idle_Enrage",
+          "to": "Atk_DragonSpin",
+          "label": "雷势盘身 → 龙电旋",
+          "transition_clip": "Trans_SpinCoil",
+          "xfade_time": 0.1,
+          "auto_exit": false
+        },
+        {
+          "id": "P2_Enrage_3_0",
+          "from": "Atk_DragonSpin",
+          "to": "Idle_Enrage",
+          "label": "龙电旋 → 雷势盘身",
+          "transition_clip": "",
+          "xfade_time": 0.15,
+          "auto_exit": true
+        }
+      ]
+    }
+  ],
+  "layer_transitions": [
+    {
+      "id": "P1_Air_to_Ground_Pressure",
+      "from_layer": "P1_Air",
+      "to_layer": "Ground_Pressure",
+      "label": "俯冲落地 → 地面压迫与破防",
+      "transition_clip": "Trans_DiveLand",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Ground"
+    },
+    {
+      "id": "Ground_Pressure_to_P1_Air",
+      "from_layer": "Ground_Pressure",
+      "to_layer": "P1_Air",
+      "label": "拉升起飞 → P1 空中盘旋",
+      "transition_clip": "Trans_Takeoff",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Air"
+    },
+    {
+      "id": "P1_Air_to_P2_Enrage",
+      "from_layer": "P1_Air",
+      "to_layer": "P2_Enrage",
+      "label": "下P咆哮 → P2 狂暴下P",
+      "transition_clip": "Trans_Phase2Roar",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Enrage"
+    },
+    {
+      "id": "Ground_Pressure_to_P2_Enrage",
+      "from_layer": "Ground_Pressure",
+      "to_layer": "P2_Enrage",
+      "label": "下P咆哮 → P2 狂暴下P",
+      "transition_clip": "Trans_Phase2Roar",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Enrage"
+    },
+    {
+      "id": "P2_Enrage_to_Ground_Pressure",
+      "from_layer": "P2_Enrage",
+      "to_layer": "Ground_Pressure",
+      "label": "俯冲落地 → 地面压迫与破防",
+      "transition_clip": "Trans_DiveLand",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Ground"
+    },
+    {
+      "id": "P2_Enrage_to_P1_Air",
+      "from_layer": "P2_Enrage",
+      "to_layer": "P1_Air",
+      "label": "拉升起飞 → P1 空中盘旋",
+      "transition_clip": "Trans_Takeoff",
+      "xfade_time": 0.1,
+      "target_state": "Idle_Air"
+    }
+  ],
+  "presentation": {
+    "enabled": true,
+    "attachments": true,
+    "camera_shake": true,
+    "hit_indicator": true
+  }
+}

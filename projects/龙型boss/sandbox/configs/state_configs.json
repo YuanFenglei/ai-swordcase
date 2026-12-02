@@ -1,0 +1,56 @@
+{
+  "Idle_Base": {
+    "glb_source": "assets/anims/Idle_Base.glb",
+    "xfade_time": 0.2,
+    "play_rate": 1,
+    "windup_end_frame": 0,
+    "hitbox_start_frame": 0,
+    "hitbox_end_frame": 0,
+    "recovery_start_frame": 0
+  },
+  "Move_Approach": {
+    "glb_source": "assets/anims/Move_Approach.glb",
+    "xfade_time": 0.2,
+    "play_rate": 1,
+    "windup_end_frame": 0,
+    "hitbox_start_frame": 0,
+    "hitbox_end_frame": 0,
+    "recovery_start_frame": 0
+  },
+  "Atk_Bite": {
+    "glb_source": "assets/anims/Atk_Bite.glb",
+    "xfade_time": 0.15,
+    "play_rate": 1,
+    "windup_end_frame": 15,
+    "hitbox_start_frame": 20,
+    "hitbox_end_frame": 26,
+    "recovery_start_frame": 27
+  },
+  "Atk_TailSweep": {
+    "glb_source": "assets/anims/Atk_TailSweep.glb",
+    "xfade_time": 0.15,
+    "play_rate": 1,
+    "windup_end_frame": 19,
+    "hitbox_start_frame": 24,
+    "hitbox_end_frame": 36,
+    "recovery_start_frame": 37
+  },
+  "Recovery_Pant": {
+    "glb_source": "assets/anims/Recovery_Pant.glb",
+    "xfade_time": 0.25,
+    "play_rate": 1,
+    "windup_end_frame": 10,
+    "hitbox_start_frame": 11,
+    "hitbox_end_frame": 63,
+    "recovery_start_frame": 64
+  },
+  "Stagger_Down": {
+    "glb_source": "assets/anims/Stagger_Down.glb",
+    "xfade_time": 0.2,
+    "play_rate": 1,
+    "windup_end_frame": 5,
+    "hitbox_start_frame": 20,
+    "hitbox_end_frame": 61,
+    "recovery_start_frame": 62
+  }
+}

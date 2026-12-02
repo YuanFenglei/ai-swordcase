@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/dragon_sandbox.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/orbit_camera.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/panel.gd" id="3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
+sky_top_color = Color(0.12, 0.19, 0.24, 1)
+sky_horizon_color = Color(0.31, 0.38, 0.40, 1)
+ground_horizon_color = Color(0.31, 0.38, 0.40, 1)
+ground_bottom_color = Color(0.16, 0.21, 0.23, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+background_color = Color(0.23, 0.30, 0.34, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.91, 0.94, 1, 1)
+ambient_light_energy = 0.85
+reflected_light_source = 1
+fog_enabled = true
+fog_light_color = Color(0.23, 0.30, 0.34, 1)
+fog_density = 0.006
+
+[sub_resource type="Shader" id="GridShader"]
+code = "shader_type spatial;
+uniform vec3 grid_base = vec3(0.135, 0.19, 0.215);
+uniform vec3 grid_minor = vec3(0.20,0.265,0.28);
+uniform vec3 grid_major = vec3(0.24,0.34,0.35);
+varying vec2 world_xz;
+void vertex() { world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz; }
+float grid(vec2 coord){
+ vec2 d = max(fwidth(coord), vec2(0.0001));
+ vec2 line = abs(fract(coord + 0.5) - 0.5) / d;
+ return (1.0 - smoothstep(0.0, 1.0, min(line.x, line.y))) * (1.0 - smoothstep(0.15, 0.9, max(d.x,d.y)));
+}
+void fragment(){
+ vec3 base = grid_base;
+ vec3 ruled = mix(mix(base, grid_minor, grid(world_xz)), grid_major, grid(world_xz / 5.0));
+ float fade = 1.0 - smoothstep(32.0, 115.0, distance(world_xz, CAMERA_POSITION_WORLD.xz));
+ ALBEDO = mix(base, ruled, fade * 0.64);
+ ROUGHNESS = 1.0;
+}"
+
+[sub_resource type="ShaderMaterial" id="GridMaterial"]
+shader = SubResource("GridShader")
+
+[sub_resource type="PlaneMesh" id="Floor"]
+material = SubResource("GridMaterial")
+size = Vector2(1100, 1100)
+
+[node name="DragonSandbox" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -38, -10)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-30, 130, 0)
+light_color = Color(0.66, 0.83, 0.96, 1)
+light_energy = 0.6
+
+[node name="FloorGrid" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.10, 0)
+mesh = SubResource("Floor")
+
+[node name="OrbitCamera" type="Camera3D" parent="."]
+current = true
+fov = 38.0
+near = 0.08
+far = 400.0
+script = ExtResource("2")
+
+[node name="DragonRoot" type="Node3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DragonRoot"]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+active = false
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("3")
