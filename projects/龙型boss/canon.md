@@ -23,7 +23,7 @@
   - 头部未提供可独立大幅张口的独立下颌骨（`Jaw`）蒙皮，嘶吼与扑咬张合暂靠头颈姿态与口部光效传达。
 
 ## 4. 试映台入口与产出规格
-- **总启动入口**：[启动试映台.cmd](启动试映台.cmd)（指向 [sandbox/project.godot](sandbox/project.godot)，1280×800 默认窗口）。
+- **总启动入口**：双击 [启动试映台.cmd](启动试映台.cmd) 或 [sandbox 内的同名脚本](sandbox/启动试映台.cmd)，打开 1280×800 的[试映台](sandbox/project.godot)。Windows 启动器依次尝试 `GODOT_EXE` 指定的文件、`PATH` 中的 `godot4` 或 `godot`、Windows 记录的便携版编辑器。需要指定安装版本时，将 `GODOT_EXE` 设为对应可执行文件的完整路径。
 - **四分页架构契约**（顶部下拉切换）：
   1. **分页 0 · `龙形 Boss 试映台`（v3 AC）**：3 层（P1 空中盘旋 / 地面压迫与破防 / P2 狂暴下 P）共 12 状态、18 条同层边、6 条跨层边，接入 15 段显式过渡动画与演出反馈，支持拖放 `.glb` 热替换（配置文件：[ac_blueprint.json](sandbox/configs/ac_blueprint.json)）。
   2. **分页 1 · `原版动作对照（7段）`**：并入原独立对照页 [compare.tscn](sandbox/atk09_compare/compare.tscn)，左窗 511 骨原版 `kjwl.glb`、右窗 94 骨本地重映射青龙，24 fps 同帧同机位按体长等比对照 `Atk_00.001`、`Atk_01`、`Atk_02`、`Atk_06`、`Atk_07`、`Atk_08`、`Atk_09`，支持斜视/侧视/俯视、1×/1.5×/2× 缩放与 0.25×–2.0× 变速。
