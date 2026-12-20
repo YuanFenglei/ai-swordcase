@@ -1,0 +1,47 @@
+body .app{grid-template-columns:var(--left-width) minmax(0,1fr) var(--right-width)}
+body .inspector{position:relative;inset:auto;width:auto;box-shadow:none}
+body .inspect-head{position:sticky;top:0;background:#1a1d25;z-index:3}
+body .inspect-head button{flex:1;justify-content:center}
+body .workspace-top{padding:13px 21px;overflow:auto}
+body .workspace-sub,body h1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .workspace-sub{margin:6px 0;font-size:12px}
+body .crumbs{cursor:copy}
+body .node{cursor:move;touch-action:none}
+body .node-title{font-size:13px}
+body .world{width:1px;height:1px;overflow:visible}
+body .wires{pointer-events:none}
+body .empty{min-width:250px}
+body .session{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:11px;margin-top:3px;background:transparent;border-color:transparent}
+.session span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.session small{display:block;font-size:10px;color:#9aa8bc;margin-top:6px}
+body .session.chosen,body .session:hover{background:#302b45;color:#dbceff}
+body .tree-step{white-space:normal;overflow-wrap:anywhere}
+body .section p{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.artifact{display:flex;gap:4px;align-items:center;margin:6px 0}
+.artifact button{display:block;padding:6px;font-size:11px}
+.artifact button:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.decision{display:grid;grid-template-columns:85px 1fr;gap:3px 12px;padding:6px;color:#d9d6e6;overflow-wrap:anywhere}
+.decision time,.decision small{color:#96a4bb;font-size:11px}
+.decision small{grid-column:2}
+body .log-lines{height:calc(100% - 45px)}
+#modal-content .code{max-height:none;font-size:12px}
+body .toolbar{overflow:auto;min-height:44px}
+body .toolbar button{padding:6px}
+body .toolbar #follow[aria-pressed=true]{color:#c9b6ff;border-color:#7766a2}
+body #minimap{width:135px;height:85px}
+body #minimap-toggle{right:160px}
+body #minimap svg{width:100%;height:100%}
+body .file-row{white-space:normal;overflow-wrap:anywhere}
+body .inspect-title{overflow-wrap:anywhere}
+body .node:focus-visible{outline:2px solid #bca2ff}
+body .canvas-hint{max-width:55%}
+body .wire{pointer-events:none}
+body .statusbar{overflow:hidden}
+#notice{color:#edc485}
+
+
+body .legend:empty{display:none}
+body .section select{margin-bottom:8px}
+body .world .node .level{font-size:10px}
+body .session small{white-space:normal}
+body .viewport .minimap-toggle[aria-pressed=false]{right:15px}

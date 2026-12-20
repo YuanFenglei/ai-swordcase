@@ -230,6 +230,47 @@ class TutorialTests(unittest.TestCase):
         finally:
             pg.quit()
 
+    def test_t1_solution_matchups_have_no_speed_follow_up(self):
+        t1 = TUTORIAL_LEVELS[0]
+        b = Battle(t1, placements=t1["solution_starts"], alt_skills={}, seed=2026)
+        p_berk = next(u for u in b.units if u.team == "player" and u.job == "berserker")
+        p_mage = next(u for u in b.units if u.team == "player" and u.job == "mage")
+        e_arm = next(u for u in b.units if u.team == "enemy" and u.job == "armored")
+        e_berk = next(u for u in b.units if u.team == "enemy" and u.job == "berserker")
+        self.assertEqual(b.forecast(p_mage, e_arm)["strikes"], 1)
+        self.assertEqual(b.forecast(e_arm, p_mage)["strikes"], 1)
+        self.assertEqual(b.forecast(p_berk, e_berk)["strikes"], 1)
+        self.assertEqual(b.forecast(e_berk, p_berk)["strikes"], 1)
+
+    def test_set_alt_skill_direct_equip_and_unequip(self):
+        import pygame as pg
+        from main import Game
+
+        game = Game(headless=True)
+        try:
+            orig_campaign_alt = copy.deepcopy(game.alt_skills)
+
+            # T1–T6: no-op
+            for idx in range(6):
+                game.load_tutorial(idx)
+                game.set_alt_skill("berserker", True)
+                self.assertFalse(game.tutorial_alt_skills["berserker"], f"T{idx + 1} must ignore set_alt_skill")
+                self.assertEqual(game.alt_skills, orig_campaign_alt)
+
+            # T7 & T8: direct equip and unequip isolated from campaign
+            for idx in (6, 7):
+                game.load_tutorial(idx)
+                self.assertFalse(game.tutorial_alt_skills["berserker"])
+                game.set_alt_skill("berserker", True)
+                self.assertTrue(game.tutorial_alt_skills["berserker"])
+                game.set_alt_skill("berserker", True)  # idempotent
+                self.assertTrue(game.tutorial_alt_skills["berserker"])
+                game.set_alt_skill("berserker", False)
+                self.assertFalse(game.tutorial_alt_skills["berserker"])
+                self.assertEqual(game.alt_skills, orig_campaign_alt)
+        finally:
+            pg.quit()
+
     def test_headless_tutorial_ui_smoke_and_previews(self):
         out_dir = DEMO_ROOT / "tests" / "_previews"
         out_dir.mkdir(parents=True, exist_ok=True)

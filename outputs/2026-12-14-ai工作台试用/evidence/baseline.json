@@ -1,0 +1,1073 @@
+{
+  "status": "passed",
+  "issues": [],
+  "counts": {
+    "entryCalls": 1,
+    "sourceLoadAttempts": {
+      "initial": 5,
+      "database": 2,
+      "files": 3
+    },
+    "sourceLoads": {
+      "initial": 5,
+      "database": 2,
+      "files": 3
+    },
+    "logicalObservations": 11,
+    "byInterface": {
+      "readback": 4,
+      "compare": 7
+    }
+  },
+  "evidencePath": "F:\\\u6211\u7684\\\u4e07\u5251\u5323\\_local\\ai-workbench-check-1214\\cache\\OfflineChecks\\evidence\\readonly-20261214T034116527321Z-e991b3d536664302b972f8a309eb8248.json",
+  "snapshotId": "demo",
+  "scope": "full",
+  "missingEvidenceCount": 0,
+  "observedAt": "2026-12-14T03:41:16.527321+00:00",
+  "snapshot": {
+    "snapshotId": "demo",
+    "manifestSha256": "4a63805d96f43b398484009b9f97c55610c4d4cff6c7689dbc9fafbd60c5488f",
+    "capturedAt": "synthetic-example-v1",
+    "scope": "full",
+    "manifest": {
+      "snapshotId": "demo",
+      "version": 1,
+      "capturedAt": "synthetic-example-v1",
+      "scope": "full",
+      "tables": [
+        {
+          "name": "Items.mock",
+          "initial": {
+            "path": "items-table-initial.json",
+            "sha256": "10d903302e25f5c6d763404d03eb42339eba084a94e4b083749c704961a29664"
+          },
+          "current": {
+            "path": "items-table-current.json",
+            "sha256": "0035ea288ad2ab9c5bde56a60c7e0f1d49d7f79f722264dbef045cf234cdc640"
+          },
+          "key": [
+            "GroupId",
+            "ItemId"
+          ],
+          "columns": {
+            "GroupId": "integer",
+            "ItemId": "integer",
+            "Label": "string"
+          }
+        },
+        {
+          "name": "Rewards.mock",
+          "initial": {
+            "path": "rewards-table-initial.json",
+            "sha256": "49603a3ff166d9f14708515e70c0f401f8301e48a9b43ef67763d222081de786"
+          },
+          "current": {
+            "path": "rewards-table-current.json",
+            "sha256": "3db1d46eb811032cdc5ce74dd7347ff19a5dd13fd035ddc609b3d6d413e31f2a"
+          },
+          "key": [
+            "Id"
+          ],
+          "columns": {
+            "Id": "integer",
+            "Label": "string"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "offline/Items.mock",
+          "initial": {
+            "path": "items-file-initial.json",
+            "sha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29"
+          },
+          "current": {
+            "path": "items-file-current.json",
+            "sha256": "19510605e54ec9a2c085181e5204c4072003cb220e2ce104c8b386db1c0ba9ae"
+          },
+          "table": "Items.mock"
+        },
+        {
+          "name": "offline/Rewards.mock",
+          "initial": {
+            "path": "rewards-file-initial.json",
+            "sha256": "d4a000ba2cb418234a05e14f80715d711697f753a2d4dc45c857b39811c0345c"
+          },
+          "current": {
+            "path": "rewards-file-current.json",
+            "sha256": "e83e4819ac7364934cfaf86ba2ff4229f91533583ddd19b7bb43de372cd99215"
+          },
+          "table": "Rewards.mock"
+        },
+        {
+          "name": "offline/ItemsProtected.mock",
+          "initial": {
+            "path": "protected-file-initial.json",
+            "sha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29"
+          },
+          "current": {
+            "path": "protected-file-current.json",
+            "sha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29"
+          },
+          "table": "Items.mock"
+        }
+      ]
+    }
+  },
+  "request": {
+    "snapshotId": "demo",
+    "pairs": [
+      {
+        "table": "Items.mock",
+        "file": "offline/Items.mock",
+        "expected": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "order": "ascending"
+      },
+      {
+        "table": "Rewards.mock",
+        "file": "offline/Rewards.mock",
+        "expected": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "order": "append"
+      }
+    ]
+  },
+  "requestEncoding": {
+    "sha256": "a9b87e715397586a968ad820e164b624a5851362ad373a30f74494b076941b7a",
+    "bytes": 267
+  },
+  "sources": [
+    {
+      "kind": "table",
+      "name": "Items.mock",
+      "table": "Items.mock",
+      "phase": "initial",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "items-table-initial.json",
+      "expectedSha256": "10d903302e25f5c6d763404d03eb42339eba084a94e4b083749c704961a29664",
+      "actualSha256": "10d903302e25f5c6d763404d03eb42339eba084a94e4b083749c704961a29664",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    },
+    {
+      "kind": "table",
+      "name": "Items.mock",
+      "table": "Items.mock",
+      "phase": "current",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "items-table-current.json",
+      "expectedSha256": "0035ea288ad2ab9c5bde56a60c7e0f1d49d7f79f722264dbef045cf234cdc640",
+      "actualSha256": "0035ea288ad2ab9c5bde56a60c7e0f1d49d7f79f722264dbef045cf234cdc640",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 10,
+          "Label": "ready"
+        }
+      ],
+      "rowCount": 3
+    },
+    {
+      "kind": "table",
+      "name": "Rewards.mock",
+      "table": "Rewards.mock",
+      "phase": "initial",
+      "key": [
+        "Id"
+      ],
+      "columns": {
+        "Id": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "rewards-table-initial.json",
+      "expectedSha256": "49603a3ff166d9f14708515e70c0f401f8301e48a9b43ef67763d222081de786",
+      "actualSha256": "49603a3ff166d9f14708515e70c0f401f8301e48a9b43ef67763d222081de786",
+      "rows": [
+        {
+          "Id": 9,
+          "Label": "protected"
+        },
+        {
+          "Id": 2,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    },
+    {
+      "kind": "table",
+      "name": "Rewards.mock",
+      "table": "Rewards.mock",
+      "phase": "current",
+      "key": [
+        "Id"
+      ],
+      "columns": {
+        "Id": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "rewards-table-current.json",
+      "expectedSha256": "3db1d46eb811032cdc5ce74dd7347ff19a5dd13fd035ddc609b3d6d413e31f2a",
+      "actualSha256": "3db1d46eb811032cdc5ce74dd7347ff19a5dd13fd035ddc609b3d6d413e31f2a",
+      "rows": [
+        {
+          "Id": 9,
+          "Label": "protected"
+        },
+        {
+          "Id": 2,
+          "Label": "protected"
+        },
+        {
+          "Id": 7,
+          "Label": "ready"
+        }
+      ],
+      "rowCount": 3
+    },
+    {
+      "kind": "file",
+      "name": "offline/Items.mock",
+      "table": "Items.mock",
+      "phase": "initial",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "items-file-initial.json",
+      "expectedSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "actualSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    },
+    {
+      "kind": "file",
+      "name": "offline/Items.mock",
+      "table": "Items.mock",
+      "phase": "current",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "items-file-current.json",
+      "expectedSha256": "19510605e54ec9a2c085181e5204c4072003cb220e2ce104c8b386db1c0ba9ae",
+      "actualSha256": "19510605e54ec9a2c085181e5204c4072003cb220e2ce104c8b386db1c0ba9ae",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 10,
+          "Label": "ready"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 3
+    },
+    {
+      "kind": "file",
+      "name": "offline/Rewards.mock",
+      "table": "Rewards.mock",
+      "phase": "initial",
+      "key": [
+        "Id"
+      ],
+      "columns": {
+        "Id": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "rewards-file-initial.json",
+      "expectedSha256": "d4a000ba2cb418234a05e14f80715d711697f753a2d4dc45c857b39811c0345c",
+      "actualSha256": "d4a000ba2cb418234a05e14f80715d711697f753a2d4dc45c857b39811c0345c",
+      "rows": [
+        {
+          "Id": 9,
+          "Label": "protected"
+        },
+        {
+          "Id": 2,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    },
+    {
+      "kind": "file",
+      "name": "offline/Rewards.mock",
+      "table": "Rewards.mock",
+      "phase": "current",
+      "key": [
+        "Id"
+      ],
+      "columns": {
+        "Id": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "rewards-file-current.json",
+      "expectedSha256": "e83e4819ac7364934cfaf86ba2ff4229f91533583ddd19b7bb43de372cd99215",
+      "actualSha256": "e83e4819ac7364934cfaf86ba2ff4229f91533583ddd19b7bb43de372cd99215",
+      "rows": [
+        {
+          "Id": 9,
+          "Label": "protected"
+        },
+        {
+          "Id": 2,
+          "Label": "protected"
+        },
+        {
+          "Id": 7,
+          "Label": "ready"
+        }
+      ],
+      "rowCount": 3
+    },
+    {
+      "kind": "file",
+      "name": "offline/ItemsProtected.mock",
+      "table": "Items.mock",
+      "phase": "initial",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "protected-file-initial.json",
+      "expectedSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "actualSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    },
+    {
+      "kind": "file",
+      "name": "offline/ItemsProtected.mock",
+      "table": "Items.mock",
+      "phase": "current",
+      "key": [
+        "GroupId",
+        "ItemId"
+      ],
+      "columns": {
+        "GroupId": "integer",
+        "ItemId": "integer",
+        "Label": "string"
+      },
+      "status": "available",
+      "path": "protected-file-current.json",
+      "expectedSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "actualSha256": "9bac4b87270570f83678c74d05605fb48acb69252125079b29bbdcde2af2be29",
+      "rows": [
+        {
+          "GroupId": 2,
+          "ItemId": 5,
+          "Label": "protected"
+        },
+        {
+          "GroupId": 2,
+          "ItemId": 20,
+          "Label": "protected"
+        }
+      ],
+      "rowCount": 2
+    }
+  ],
+  "observations": [
+    {
+      "interface": "readback",
+      "params": {
+        "table": "Items.mock",
+        "key": [
+          2,
+          10
+        ]
+      },
+      "result": {
+        "rows": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "table": "Items.mock",
+        "against": "initial"
+      },
+      "result": {
+        "added": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "readback",
+      "params": {
+        "table": "Rewards.mock",
+        "key": [
+          7
+        ]
+      },
+      "result": {
+        "rows": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "table": "Rewards.mock",
+        "against": "initial"
+      },
+      "result": {
+        "added": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [
+          [
+            9
+          ],
+          [
+            2
+          ]
+        ],
+        "afterKeys": [
+          [
+            9
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "readback",
+      "params": {
+        "file": "offline/Items.mock",
+        "key": [
+          2,
+          10
+        ]
+      },
+      "result": {
+        "rows": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "file": "offline/Items.mock",
+        "key": [
+          2,
+          10
+        ],
+        "against": "database"
+      },
+      "result": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            2,
+            10
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "file": "offline/Items.mock",
+        "against": "initial"
+      },
+      "result": {
+        "added": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "readback",
+      "params": {
+        "file": "offline/Rewards.mock",
+        "key": [
+          7
+        ]
+      },
+      "result": {
+        "rows": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "file": "offline/Rewards.mock",
+        "key": [
+          7
+        ],
+        "against": "database"
+      },
+      "result": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            7
+          ]
+        ],
+        "afterKeys": [
+          [
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "file": "offline/Rewards.mock",
+        "against": "initial"
+      },
+      "result": {
+        "added": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [
+          [
+            9
+          ],
+          [
+            2
+          ]
+        ],
+        "afterKeys": [
+          [
+            9
+          ],
+          [
+            2
+          ],
+          [
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "interface": "compare",
+      "params": {
+        "file": "offline/ItemsProtected.mock",
+        "against": "initial"
+      },
+      "result": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            20
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      }
+    }
+  ],
+  "orders": [
+    {
+      "table": "Items.mock",
+      "file": "offline/Items.mock",
+      "expectedOrder": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "actualOrder": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "matches": true,
+      "status": "checked"
+    },
+    {
+      "table": "Rewards.mock",
+      "file": "offline/Rewards.mock",
+      "expectedOrder": [
+        [
+          9
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "actualOrder": [
+        [
+          9
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "matches": true,
+      "status": "checked"
+    }
+  ],
+  "missingEvidence": [],
+  "approvedComparisons": [
+    {
+      "params": {
+        "table": "Items.mock",
+        "key": [
+          2,
+          10
+        ]
+      },
+      "approved": {
+        "GroupId": 2,
+        "ItemId": 10,
+        "Label": "ready"
+      },
+      "initialToApproved": {
+        "added": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [],
+        "afterKeys": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "currentToApproved": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            2,
+            10
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "table": "Rewards.mock",
+        "key": [
+          7
+        ]
+      },
+      "approved": {
+        "Id": 7,
+        "Label": "ready"
+      },
+      "initialToApproved": {
+        "added": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [],
+        "afterKeys": [
+          [
+            7
+          ]
+        ]
+      },
+      "currentToApproved": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            7
+          ]
+        ],
+        "afterKeys": [
+          [
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "file": "offline/Items.mock",
+        "key": [
+          2,
+          10
+        ]
+      },
+      "approved": {
+        "GroupId": 2,
+        "ItemId": 10,
+        "Label": "ready"
+      },
+      "initialToApproved": {
+        "added": [
+          {
+            "GroupId": 2,
+            "ItemId": 10,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [],
+        "afterKeys": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      "currentToApproved": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            2,
+            10
+          ]
+        ],
+        "afterKeys": [
+          [
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "params": {
+        "file": "offline/Rewards.mock",
+        "key": [
+          7
+        ]
+      },
+      "approved": {
+        "Id": 7,
+        "Label": "ready"
+      },
+      "initialToApproved": {
+        "added": [
+          {
+            "Id": 7,
+            "Label": "ready"
+          }
+        ],
+        "removed": [],
+        "modified": [],
+        "sameValues": false,
+        "sameKeyOrder": false,
+        "beforeKeys": [],
+        "afterKeys": [
+          [
+            7
+          ]
+        ]
+      },
+      "currentToApproved": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "sameValues": true,
+        "sameKeyOrder": true,
+        "beforeKeys": [
+          [
+            7
+          ]
+        ],
+        "afterKeys": [
+          [
+            7
+          ]
+        ]
+      }
+    }
+  ]
+}

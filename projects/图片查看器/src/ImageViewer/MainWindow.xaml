@@ -1,0 +1,671 @@
+<Window x:Class="ImageViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="图片查看器 - 连续拼接画廊"
+        Width="1240"
+        Height="820"
+        MinWidth="720"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#16181D"
+        Foreground="#E6EDF3"
+        AllowDrop="True"
+        PreviewDragOver="Window_PreviewDragOver"
+        PreviewDragLeave="Window_PreviewDragLeave"
+        PreviewDrop="Window_PreviewDrop"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶部工具栏 -->
+        <Border x:Name="TopToolbar"
+                Grid.Row="0"
+                Background="#20242C"
+                BorderBrush="#2E3440"
+                BorderThickness="0,0,0,1"
+                Padding="10,8">
+            <DockPanel LastChildFill="True">
+                <TextBlock x:Name="TxtWindowStats"
+                           DockPanel.Dock="Right"
+                           Text="0 / 0 · 缓存 0 张"
+                           VerticalAlignment="Center"
+                           Margin="10,0,4,0"
+                           FontSize="12.5"
+                           Foreground="#93C5FD" />
+
+                <WrapPanel VerticalAlignment="Center">
+                    <Button x:Name="BtnToggleSidebar"
+                            Content="☰ 最近目录"
+                            Style="{StaticResource AccentButtonStyle}"
+                            ToolTip="展开 / 缩起最近目录侧边栏 (Ctrl+B)"
+                            Click="ToggleSidebar_Click" />
+                    <Rectangle Width="1" Height="22" Fill="#353B47" Margin="4,0,10,0" />
+
+                    <Button Content="打开图片/图包" Style="{StaticResource AccentButtonStyle}" Click="OpenFile_Click" />
+                    <Button Content="打开文件夹" Style="{StaticResource ToolbarButtonStyle}" Click="OpenFolder_Click" />
+
+                    <Rectangle Width="1" Height="22" Fill="#353B47" Margin="4,0,10,0" />
+
+                    <TextBlock Text="拼接方向:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="12.5" Foreground="#9CA3AF" />
+                    <Button x:Name="BtnVertical"
+                            Content="竖铺"
+                            Style="{StaticResource AccentButtonStyle}"
+                            ToolTip="竖向连续拼接浏览 (Space)"
+                            Click="VerticalLayout_Click" />
+                    <Button x:Name="BtnHorizontal"
+                            Content="横铺"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            ToolTip="横向连续拼接浏览 (Space)"
+                            Click="HorizontalLayout_Click" />
+
+                    <Rectangle Width="1" Height="22" Fill="#353B47" Margin="4,0,10,0" />
+
+                    <Button Content="缩小 -" Style="{StaticResource ToolbarButtonStyle}" Click="ZoomOut_Click" ToolTip="Ctrl+滚轮向下" />
+                    <TextBlock x:Name="TxtZoom"
+                               Text="860px"
+                               VerticalAlignment="Center"
+                               Margin="2,0,8,0"
+                               FontSize="12.5"
+                               Foreground="#60A5FA" />
+                    <Button Content="放大 +" Style="{StaticResource ToolbarButtonStyle}" Click="ZoomIn_Click" ToolTip="Ctrl+滚轮向上" />
+                    <Button Content="适应窗口" Style="{StaticResource ToolbarButtonStyle}" Click="FitViewport_Click" ToolTip="Ctrl+0" />
+                    <Button x:Name="BtnFullscreen" Content="全屏" Style="{StaticResource ToolbarButtonStyle}" Click="ToggleFullscreen_Click" ToolTip="F11" />
+                    <Button Content="系统关联" Style="{StaticResource ToolbarButtonStyle}" Click="FileAssociation_Click" ToolTip="按格式注册 Windows 打开方式与默认应用" />
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 主画廊区域（左侧可折叠最近目录 + 可拖拽分割条 + 右侧主画廊） -->
+        <Grid x:Name="WorkspaceGrid" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="SidebarColumn" Width="248" MinWidth="180" MaxWidth="600" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MinWidth="320" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧最近目录侧边栏 -->
+            <Border x:Name="RecentSidebar"
+                    Grid.Column="0"
+                    Background="#1B1F27"
+                    BorderThickness="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Background="#20242C"
+                            BorderBrush="#2E3440"
+                            BorderThickness="0,0,0,1"
+                            Padding="10,7">
+                        <DockPanel LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button x:Name="BtnRecentViewMode"
+                                        Content="按路径"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Padding="7,2"
+                                        FontSize="11.5"
+                                        Margin="0,0,4,0"
+                                        ToolTip="切换：按路径自动整理 / 按最近时间列表"
+                                        Click="ToggleRecentViewMode_Click" />
+                                <Button Content="清空"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Padding="7,2"
+                                        FontSize="11.5"
+                                        Margin="0,0,4,0"
+                                        ToolTip="清空最近目录记录"
+                                        Click="ClearRecentFolders_Click" />
+                                <Button Content="«"
+                                        Style="{StaticResource ToolbarButtonStyle}"
+                                        Padding="7,2"
+                                        FontSize="12"
+                                        Margin="0"
+                                        ToolTip="缩起侧边栏 (Ctrl+B)"
+                                        Click="ToggleSidebar_Click" />
+                            </StackPanel>
+                            <TextBlock Text="最近目录"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#E6EDF3"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" />
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <TextBlock x:Name="TxtRecentEmpty"
+                                   Text="暂无打开目录记录"
+                                   FontSize="12"
+                                   Foreground="#6B7280"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="12" />
+
+                        <!-- 按路径自动整理树视图 -->
+                        <TreeView x:Name="RecentFoldersTree"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  Padding="4"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                  SelectedItemChanged="RecentFoldersTree_SelectedItemChanged">
+                            <TreeView.ItemContainerStyle>
+                                <Style TargetType="TreeViewItem">
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                                    <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Foreground" Value="#E6EDF3" />
+                                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="TreeViewItem">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="16" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+
+                                                    <ToggleButton x:Name="Expander"
+                                                                  Grid.Row="0"
+                                                                  Grid.Column="0"
+                                                                  IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                                                  ClickMode="Press"
+                                                                  Width="16"
+                                                                  Height="16"
+                                                                  Background="Transparent"
+                                                                  BorderThickness="0"
+                                                                  Foreground="#9CA3AF"
+                                                                  Cursor="Hand">
+                                                        <ToggleButton.Template>
+                                                            <ControlTemplate TargetType="ToggleButton">
+                                                                <Border Background="Transparent">
+                                                                    <Path x:Name="Arrow"
+                                                                          Data="M 0 0 L 4 4 L 0 8 Z"
+                                                                          Fill="#9CA3AF"
+                                                                          HorizontalAlignment="Center"
+                                                                          VerticalAlignment="Center" />
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsChecked" Value="True">
+                                                                        <Setter TargetName="Arrow" Property="Data" Value="M 0 0 L 8 0 L 4 4 Z" />
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </ToggleButton.Template>
+                                                    </ToggleButton>
+
+                                                    <Border x:Name="Bd"
+                                                            Grid.Row="0"
+                                                            Grid.Column="1"
+                                                            Background="Transparent"
+                                                            BorderBrush="Transparent"
+                                                            BorderThickness="1"
+                                                            CornerRadius="5"
+                                                            Padding="6,5"
+                                                            Margin="0,1"
+                                                            Cursor="Hand">
+                                                        <ContentPresenter x:Name="PART_Header"
+                                                                          ContentSource="Header"
+                                                                          HorizontalAlignment="Stretch" />
+                                                    </Border>
+
+                                                    <ItemsPresenter x:Name="ItemsHost"
+                                                                    Grid.Row="1"
+                                                                    Grid.Column="1"
+                                                                    Margin="8,0,0,0" />
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsExpanded" Value="False">
+                                                        <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                                                    </Trigger>
+                                                    <Trigger Property="HasItems" Value="False">
+                                                        <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                                                    </Trigger>
+                                                    <Trigger SourceName="Bd" Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="#282E3A" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Bd" Property="Background" Value="#243B61" />
+                                                        <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                            <TreeView.ItemTemplate>
+                                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                    <DockPanel LastChildFill="True" ToolTip="{Binding TooltipText}">
+                                        <DockPanel.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="重命名（设置别名）" Tag="{Binding FullPath}" Click="RenameRecentFolder_Click" />
+                                                <MenuItem Header="恢复原名" Tag="{Binding FullPath}" Click="ResetRecentFolderAlias_Click" />
+                                            </ContextMenu>
+                                        </DockPanel.ContextMenu>
+                                        <Button DockPanel.Dock="Right"
+                                                Content="×"
+                                                Tag="{Binding FullPath}"
+                                                Width="18"
+                                                Height="18"
+                                                Margin="4,0,0,0"
+                                                Padding="0"
+                                                FontSize="12"
+                                                Foreground="#9CA3AF"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                ToolTip="从最近列表移除"
+                                                Click="RemoveRecentFolder_Click">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsOpenedFolder}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+
+                                        <Button DockPanel.Dock="Right"
+                                                Content="✎"
+                                                Tag="{Binding FullPath}"
+                                                Width="18"
+                                                Height="18"
+                                                Margin="4,0,0,0"
+                                                Padding="0"
+                                                FontSize="11.5"
+                                                Foreground="#9CA3AF"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                ToolTip="重命名（仅查看器别名，不改真实目录）"
+                                                Click="RenameRecentFolder_Click" />
+
+                                        <TextBlock DockPanel.Dock="Right"
+                                                   Text="{Binding GroupCountText}"
+                                                   FontSize="11"
+                                                   Foreground="#6B7280"
+                                                   VerticalAlignment="Center"
+                                                   Margin="4,0,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsOpenedFolder}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+
+                                        <TextBlock Text="{Binding Label}"
+                                                   FontSize="12.5"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="#E6EDF3" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsOpenedFolder}" Value="False">
+                                                            <Setter Property="Foreground" Value="#93C5FD" />
+                                                            <Setter Property="FontWeight" Value="SemiBold" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </DockPanel>
+                                </HierarchicalDataTemplate>
+                            </TreeView.ItemTemplate>
+                        </TreeView>
+
+                        <!-- 按最近时间列表视图 -->
+                        <ListBox x:Name="RecentFoldersList"
+                                 Visibility="Collapsed"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Padding="4"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 SelectionChanged="RecentFoldersList_SelectionChanged">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Padding" Value="8,6" />
+                                    <Setter Property="Margin" Value="0,1" />
+                                    <Setter Property="Cursor" Value="Hand" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="BorderBrush" Value="Transparent" />
+                                    <Setter Property="BorderThickness" Value="1" />
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="ItemBorder"
+                                                        Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="5"
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ItemBorder" Property="Background" Value="#282E3A" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="ItemBorder" Property="Background" Value="#243B61" />
+                                                        <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#3B82F6" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel LastChildFill="True" ToolTip="{Binding TooltipText}">
+                                        <DockPanel.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="重命名（设置别名）" Tag="{Binding FullPath}" Click="RenameRecentFolder_Click" />
+                                                <MenuItem Header="恢复原名" Tag="{Binding FullPath}" Click="ResetRecentFolderAlias_Click" />
+                                            </ContextMenu>
+                                        </DockPanel.ContextMenu>
+                                        <Button DockPanel.Dock="Right"
+                                                Content="×"
+                                                Tag="{Binding FullPath}"
+                                                Width="20"
+                                                Height="20"
+                                                Margin="4,0,0,0"
+                                                Padding="0"
+                                                FontSize="12"
+                                                Foreground="#9CA3AF"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                ToolTip="从最近列表移除"
+                                                Click="RemoveRecentFolder_Click" />
+                                        <Button DockPanel.Dock="Right"
+                                                Content="✎"
+                                                Tag="{Binding FullPath}"
+                                                Width="20"
+                                                Height="20"
+                                                Margin="6,0,0,0"
+                                                Padding="0"
+                                                FontSize="11.5"
+                                                Foreground="#9CA3AF"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                ToolTip="重命名（仅查看器别名，不改真实目录）"
+                                                Click="RenameRecentFolder_Click" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DisplayName}"
+                                                       FontSize="12.5"
+                                                       Foreground="#E6EDF3"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding FullPath}"
+                                                       FontSize="11"
+                                                       Foreground="#8B949E"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 侧边栏与画布边界拉伸分割条 -->
+            <GridSplitter x:Name="SidebarSplitter"
+                          Grid.Column="1"
+                          Width="5"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          ResizeDirection="Columns"
+                          ResizeBehavior="PreviousAndNext"
+                          ShowsPreview="False"
+                          Cursor="SizeWE"
+                          ToolTip="左键按住左右拖拽调整目录栏宽度"
+                          DragCompleted="SidebarSplitter_DragCompleted">
+                <GridSplitter.Template>
+                    <ControlTemplate TargetType="GridSplitter">
+                        <Border Background="#16181D">
+                            <Rectangle x:Name="SplitLine"
+                                       Width="1"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Stretch"
+                                       Fill="#2E3440" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SplitLine" Property="Width" Value="2" />
+                                <Setter TargetName="SplitLine" Property="Fill" Value="#3B82F6" />
+                            </Trigger>
+                            <Trigger Property="IsDragging" Value="True">
+                                <Setter TargetName="SplitLine" Property="Width" Value="2" />
+                                <Setter TargetName="SplitLine" Property="Fill" Value="#60A5FA" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </GridSplitter.Template>
+            </GridSplitter>
+
+            <!-- 右侧主画廊 -->
+            <Grid Grid.Column="2" ClipToBounds="True">
+            <ScrollViewer x:Name="GalleryScrollViewer"
+                          Background="#16181D"
+                          CanContentScroll="False"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Visible"
+                          ScrollChanged="GalleryScrollViewer_ScrollChanged"
+                          SizeChanged="GalleryScrollViewer_SizeChanged"
+                          PreviewMouseLeftButtonDown="GalleryScrollViewer_PreviewMouseLeftButtonDown"
+                          PreviewMouseMove="GalleryScrollViewer_PreviewMouseMove"
+                          PreviewMouseLeftButtonUp="GalleryScrollViewer_PreviewMouseLeftButtonUp"
+                          PreviewMouseWheel="GalleryScrollViewer_PreviewMouseWheel">
+                <Canvas x:Name="GalleryCanvas" Margin="16" Width="0" Height="0">
+                <ItemsControl x:Name="GalleryItemsControl">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="{Binding CurrentPanelOrientation, RelativeSource={RelativeSource AncestorType=Window}}" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="{Binding DisplayWidth}"
+                                    Height="{Binding DisplayHeight}"
+                                    Margin="{Binding ItemMargin}"
+                                    Background="#1E222A"
+                                    BorderBrush="#2A303C"
+                                    BorderThickness="1"
+                                    CornerRadius="3">
+                                <Grid>
+                                    <!-- 未加载或窗口外占位提示 -->
+                                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsLoaded}" Value="True">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{Binding PlaceholderTitle}"
+                                                   FontSize="14"
+                                                   Foreground="#9CA3AF"
+                                                   HorizontalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PlaceholderSubtext}"
+                                                   FontSize="11.5"
+                                                   Foreground="#6B7280"
+                                                   HorizontalAlignment="Center"
+                                                   Margin="0,6,0,0" />
+                                    </StackPanel>
+
+                                    <Image Source="{Binding ImageSource}"
+                                           Stretch="Uniform"
+                                           RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </Canvas>
+            </ScrollViewer>
+
+            <!-- 空状态引导 -->
+            <Border x:Name="EmptyStatePanel"
+                    Background="#16181D"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border BorderBrush="#3B424E"
+                            BorderThickness="2"
+                            CornerRadius="12"
+                            Padding="44,34"
+                            Background="#1D2028">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="🖼️ 将图片、文件夹或 ZIP 图包拖入此处"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10" />
+                            <TextBlock Text="支持竖铺 / 横铺连续拼接 · 按需加载 · 动态缓存 · 支持直接只读打开 .zip / .cbz 图包"
+                                       FontSize="13"
+                                       Foreground="#9CA3AF"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,22" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="选择图片/图包..." Style="{StaticResource AccentButtonStyle}" Padding="16,8" Click="OpenFile_Click" />
+                                <Button Content="选择文件夹..." Style="{StaticResource ToolbarButtonStyle}" Padding="16,8" Click="OpenFolder_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 拖放悬浮提示遮罩 -->
+            <Border x:Name="DropOverlay"
+                    Visibility="Collapsed"
+                    Background="#AA0F172A"
+                    BorderBrush="#3B82F6"
+                    BorderThickness="3"
+                    Margin="14"
+                    CornerRadius="12"
+                    IsHitTestVisible="False">
+                <TextBlock Text="松开鼠标即可打开图片、文件夹或 ZIP 图包"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="#FFFFFF"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+            </Grid>
+        </Grid>
+
+        <!-- 快速拖拽进度条 -->
+        <Border x:Name="ProgressScrubBar"
+                Grid.Row="2"
+                Background="#1B1E25"
+                BorderBrush="#2E3440"
+                BorderThickness="0,1,0,0"
+                Padding="12,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnPlayback" Content="▶ 自动播放" Width="104"
+                            Style="{StaticResource AccentButtonStyle}" Click="Playback_Click"
+                            ToolTip="播放或暂停 (P) · 到末尾停止" />
+                    <Slider x:Name="PlaybackSpeed" Width="100" Minimum="0.25" Maximum="4" Value="1"
+                            TickFrequency="0.25" SmallChange="0.25" LargeChange="0.5"
+                            IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                            VerticalAlignment="Center" AutomationProperties.Name="播放速度"
+                            ToolTip="调节播放速度 · 1 倍约 8 秒一屏" />
+                    <TextBlock Width="54" VerticalAlignment="Center" TextAlignment="Center"
+                               Foreground="#93C5FD" Text="{Binding ElementName=PlaybackSpeed, Path=Value, StringFormat={}{0:0.##}×}" />
+                    <Rectangle Width="1" Height="18" Fill="#353B47" Margin="0,0,12,0" />
+                    <TextBlock Text="进度" VerticalAlignment="Center" Foreground="#9CA3AF" Margin="0,0,8,0" />
+                </StackPanel>
+
+                <Slider x:Name="ProgressSlider"
+                        Grid.Column="1"
+                        Minimum="0"
+                        Maximum="0"
+                        Value="0"
+                        IsEnabled="False"
+                        IsSnapToTickEnabled="True"
+                        TickFrequency="1"
+                        IsMoveToPointEnabled="True"
+                        VerticalAlignment="Center"
+                        PreviewMouseLeftButtonDown="ProgressSlider_PreviewMouseLeftButtonDown"
+                        PreviewMouseLeftButtonUp="ProgressSlider_PreviewMouseLeftButtonUp"
+                        ValueChanged="ProgressSlider_ValueChanged" />
+
+                <TextBlock x:Name="TxtScrubIndex"
+                           Grid.Column="2"
+                           Text="0 / 0"
+                           FontSize="12"
+                           Foreground="#E6EDF3"
+                           VerticalAlignment="Center"
+                           Margin="10,0,0,0"
+                           MinWidth="70"
+                           TextAlignment="Right" />
+            </Grid>
+        </Border>
+
+        <!-- 底部状态栏 -->
+        <Border x:Name="BottomStatusBar"
+                Grid.Row="3"
+                Background="#20242C"
+                BorderBrush="#2E3440"
+                BorderThickness="0,1,0,0"
+                Padding="12,6">
+            <DockPanel LastChildFill="True">
+                <TextBlock x:Name="TxtHint"
+                           DockPanel.Dock="Right"
+                           Text="左键拖拽平移 · 滚轮连续滑动 · Ctrl+滚轮缩放 · 拖拽进度条快速跳转"
+                           FontSize="12"
+                           Foreground="#8B949E"
+                           VerticalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtFileName"
+                               Text="未打开图片"
+                               FontSize="12"
+                               Foreground="#E6EDF3"
+                               Margin="0,0,14,0" />
+                    <TextBlock x:Name="TxtDimensions"
+                               Text=""
+                               FontSize="12"
+                               Foreground="#9CA3AF"
+                               Margin="0,0,14,0" />
+                    <TextBlock x:Name="TxtLayoutMode"
+                               Text="竖铺"
+                               FontSize="12"
+                               Foreground="#60A5FA" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

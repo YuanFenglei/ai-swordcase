@@ -1,0 +1,64 @@
+<Window x:Class="ImageViewer.RenameAliasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置目录别名（仅查看器内显示）"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#1B1F27"
+        Foreground="#E6EDF3">
+    <StackPanel Margin="18">
+        <TextBlock Text="设置目录显示别名"
+                   FontSize="14.5"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6" />
+        <TextBlock Text="仅在查看器侧边栏与窗口标题中生效，绝不会修改磁盘上的真实文件夹名称；别名单独保存于 folder_aliases.json。"
+                   FontSize="12"
+                   Foreground="#9CA3AF"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12" />
+
+        <Border Background="#16181D"
+                BorderBrush="#2E3440"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10,8"
+                Margin="0,0,0,12">
+            <TextBlock x:Name="TxtRealPath"
+                       Text=""
+                       FontSize="12"
+                       Foreground="#93C5FD"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock Text="别名名称（留空后保存即恢复原名）："
+                   FontSize="12.5"
+                   Foreground="#E6EDF3"
+                   Margin="0,0,0,6" />
+
+        <TextBox x:Name="TxtAlias"
+                 FontSize="13"
+                 Padding="8,6"
+                 Background="#16181D"
+                 Foreground="#E6EDF3"
+                 CaretBrush="#E6EDF3"
+                 BorderBrush="#3B424E"
+                 BorderThickness="1"
+                 Margin="0,0,0,16" />
+
+        <WrapPanel HorizontalAlignment="Right">
+            <Button Content="恢复原名"
+                    Style="{StaticResource ToolbarButtonStyle}"
+                    Click="Reset_Click" />
+            <Button Content="取消"
+                    IsCancel="True"
+                    Style="{StaticResource ToolbarButtonStyle}" />
+            <Button Content="保存别名"
+                    IsDefault="True"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Margin="0"
+                    Click="Save_Click" />
+        </WrapPanel>
+    </StackPanel>
+</Window>

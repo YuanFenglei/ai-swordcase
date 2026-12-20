@@ -1,0 +1,6 @@
+{"id": "baseline", "status": "pending", "summary": "核对两张样表", "title": "核对两张样表", "kind": "task", "purpose": "核对两张样表", "command": "verify_readonly", "scope": "demo / Items.mock + Rewards.mock"}
+{"id": "difference", "status": "pending", "summary": "验证错误字段定位", "title": "验证错误字段定位", "kind": "task", "purpose": "验证错误字段定位", "command": "verify_readonly", "scope": "demo / Items.mock + Rewards.mock", "parent_id": "baseline"}
+{"id": "baseline", "status": "running", "summary": "核对 demo 的库表、导出及键序"}
+{"id": "baseline", "status": "ok", "summary": "原始样例核对通过", "evidence": ["evidence/baseline.json"]}
+{"id": "difference", "status": "running", "summary": "核对 demo 的库表、导出及键序"}
+{"id": "difference", "status": "ok", "summary": "成功检出人为设置的 Items.mock 的 Label 差异", "evidence": ["evidence/difference.json"]}

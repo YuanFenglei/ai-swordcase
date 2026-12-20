@@ -81,6 +81,7 @@ class Game:
         self.battle: Battle | None = None
         self.preview_data: dict | None = None
         self.show_preview = True
+        self.bottom_tab = "overview"  # "overview" | "log"
         self.selected_uid: str | None = None
         self.hover: tuple[int, int] | None = None
         self.drag_uid: str | None = None
@@ -146,6 +147,20 @@ class Game:
             pg.draw.rect(self.screen, (82, 56, 32) if (accent or hover) and enabled else BROWN, rect, 1, border_radius=4)
             color = (255, 248, 225) if accent and enabled else INK_DARK if enabled else (170, 156, 132)
             self.art.text(self.screen, text, rect.center, font_size or 16, color, True)
+        elif style == "danger":
+            color = (96, 42, 48) if hover and enabled else (68, 32, 38) if enabled else (24, 33, 44)
+            pg.draw.rect(self.screen, color, rect, border_radius=5)
+            border_col = RED if hover and enabled else (168, 82, 92) if enabled else (54, 68, 83)
+            pg.draw.rect(self.screen, border_col, rect, 1, border_radius=5)
+            txt_col = (255, 200, 205) if hover and enabled else RED if enabled else (93, 108, 120)
+            self.art.text(self.screen, text, rect.center, font_size or 15, txt_col, True)
+        elif style == "equip":
+            color = (42, 86, 68) if hover and enabled else (30, 62, 50) if enabled else (24, 33, 44)
+            pg.draw.rect(self.screen, color, rect, border_radius=5)
+            border_col = GREEN if hover and enabled else (92, 168, 130) if enabled else (54, 68, 83)
+            pg.draw.rect(self.screen, border_col, rect, 1, border_radius=5)
+            txt_col = (220, 255, 232) if hover and enabled else GREEN if enabled else (93, 108, 120)
+            self.art.text(self.screen, text, rect.center, font_size or 15, txt_col, True)
         else:
             color = (53, 74, 86) if hover and enabled else (35, 48, 63) if enabled else (24, 33, 44)
             pg.draw.rect(self.screen, color, rect, border_radius=5)
@@ -292,20 +307,22 @@ class Game:
         k = ev["kind"]
         if k == "attack":
             crit = bool(ev.get("crit"))
+            tag = ev.get("strike_tag", "normal")
+            tag_pfx = "反击 " if tag == "counter" else ("追击 " if tag == "followup" else "")
             t_u = self.battle.unit(ev["target"])
             tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
             dx, dy = self._attack_direction(ev.get("uid"), t_u.uid)
             self.art.sound("crit" if crit else "hit")
-            txt = ("必杀! " if crit else "") + f"-{ev['damage']}"
+            txt = tag_pfx + ("必杀! " if crit else "") + f"-{ev['damage']}"
             self.callouts.append(
                 {
                     "x": tx,
                     "y": ty,
                     "text": txt,
-                    "color": "gold" if crit else "red",
+                    "color": "gold" if crit else ("blue" if tag == "followup" else "red"),
                     "ttl": 1.25 if crit else 1.1,
                     "max_ttl": 1.25 if crit else 1.1,
-                    "size": 20 if crit else 16,
+                    "size": 19 if crit else 15,
                 }
             )
             self._apply_visual_hp(t_u.uid, ev["hp"])
@@ -315,17 +332,19 @@ class Game:
             self._trigger_shake(6.5 if crit else 3.2, 0.18 if crit else 0.12)
         elif k == "dodge":
             t_u = self.battle.unit(ev["uid"])
+            tag = ev.get("strike_tag", "normal")
+            tag_pfx = "反击 " if tag == "counter" else ("追击 " if tag == "followup" else "")
             tx, ty = self.visual_pos.get(t_u.uid, (float(t_u.x), float(t_u.y)))
             self.art.sound("dodge")
             self.callouts.append(
                 {
                     "x": tx,
                     "y": ty,
-                    "text": "MISS",
+                    "text": f"{tag_pfx}MISS",
                     "color": "blue",
                     "ttl": 1.05,
                     "max_ttl": 1.05,
-                    "size": 16,
+                    "size": 15,
                 }
             )
             self._trigger_hit_react(t_u.uid, ev.get("attacker"), crit=False, kind="dodge")
@@ -487,6 +506,7 @@ class Game:
         validate_level(lvl)
         self.scene = "battle"
         self.submode = "prep"
+        self.bottom_tab = "overview"
         self.paused = False
         self._cancel_drag()
         self.levelup_modal = None
@@ -509,6 +529,7 @@ class Game:
         self.tutorial_alt_skills = {job: False for job in ALLY_ROSTER_ORDER}
         self.scene = "battle"
         self.submode = "prep"
+        self.bottom_tab = "overview"
         self.paused = False
         self._cancel_drag()
         self.levelup_modal = None
@@ -544,6 +565,7 @@ class Game:
         lvl = self.current_level()
         self.current_formations()[lvl["id"]] = copy.deepcopy(lvl["default_starts"])
         self.submode = "prep"
+        self.bottom_tab = "overview"
         self.paused = False
         self._cancel_drag()
         self.levelup_modal = None
@@ -556,6 +578,7 @@ class Game:
 
     def back_to_prep(self) -> None:
         self.submode = "prep"
+        self.bottom_tab = "overview"
         self.paused = False
         self._cancel_drag()
         self.levelup_modal = None
@@ -574,10 +597,28 @@ class Game:
         self.levelup_modal = None
         self.rebuild_battle()
         self.submode = "auto"
+        self.bottom_tab = "log"
         self.paused = False
         self.step_wait = 0.1
         self.art.sound("phase")
         self.msg("推演开始！SPACE 暂停 · F 切换倍速 · R 回到战前")
+
+    def set_alt_skill(self, job: str, enabled: bool) -> None:
+        if not self.battle or not self.battle.allow_alt_skills or self.submode != "prep":
+            return
+        alt = CLASSES.get(job, {}).get("alt_skill")
+        if not alt:
+            return
+        alt_map = self.current_alt_skills()
+        new_val = bool(enabled)
+        if alt_map.get(job, False) == new_val:
+            return
+        alt_map[job] = new_val
+        self.rebuild_battle()
+        self.art.sound("click")
+        unit_name = next((u.name for u in self.battle.units if u.team == "player" and u.job == job), CLASSES[job]["name"])
+        action_txt = "装上" if new_val else "卸下"
+        self.msg(f"已为 {unit_name} {action_txt}【{alt['name']}】")
 
     def toggle_alt_skill(self) -> None:
         if not self.battle or not self.battle.allow_alt_skills or self.submode != "prep" or not self.selected_uid:
@@ -586,9 +627,7 @@ class Game:
         if u.team != "player" or not CLASSES[u.job].get("alt_skill"):
             return
         alt_map = self.current_alt_skills()
-        alt_map[u.job] = not alt_map.get(u.job, False)
-        self.rebuild_battle()
-        self.art.sound("click")
+        self.set_alt_skill(u.job, not alt_map.get(u.job, False))
 
     def step_once(self) -> None:
         if not self.battle or self.battle.result or self.animations or self.current_anim:
@@ -1087,6 +1126,42 @@ class Game:
         py += off_y
         return px, py, frame, flip
 
+    def _unit_tag(self, u) -> str:
+        if u.weapon in ("sword", "axe", "lance"):
+            return f"{u.short}·{WEAPONS[u.weapon]['name'][-1]}"
+        return u.short
+
+    def _short_name(self, u) -> str:
+        if u.team == "player":
+            return u.name.split("·")[-1]
+        raw = u.name.replace("敌·", "")
+        digits = "".join(ch for ch in raw if ch.isdigit())
+        base = "".join(ch for ch in raw if not ch.isdigit())
+        short_map = {
+            "重甲步兵": "重甲",
+            "狂战先锋": "狂战",
+            "突击骑兵": "骑兵",
+            "神射手": "射手",
+            "元素法师": "法师",
+            "战地牧师": "牧师",
+            "暗影刺客": "刺客",
+        }
+        return f"{short_map.get(base, base[:2])}{digits}"
+
+    def _draw_pill(self, text: str, x: int, y: int, fg=INK, bg=(12, 18, 28, 210), border=None, font_size: int = 10, pad_x: int = 4, height: int = 15, right_align: bool = False) -> pg.Rect:
+        f = self.art.font(font_size)
+        tw = f.size(text)[0]
+        w = tw + pad_x * 2
+        rx = x - w if right_align else x
+        surf = pg.Surface((w, height), pg.SRCALPHA)
+        surf.fill(bg)
+        if border is not None:
+            pg.draw.rect(surf, border, (0, 0, w, height), 1, border_radius=3)
+        self.screen.blit(surf, (rx, y))
+        img = f.render(text, True, fg)
+        self.screen.blit(img, img.get_rect(center=(rx + w // 2, y + height // 2)))
+        return pg.Rect(rx, y, w, height)
+
     def draw_battle(self) -> None:
         b = self.battle
         assert b is not None
@@ -1098,7 +1173,22 @@ class Game:
         hdr_tag = f"随缘 · 微战棋   |   新手教学 · {lvl_code}/8" if is_tut else f"随缘 · 微战棋   |   第 {lvl['id']}/5 关"
         self.art.text(self.screen, hdr_tag, (40, 14), 15, GOLD)
         self.art.text(self.screen, lvl["name"], (40, 36), 27, INK)
-        if is_tut and self.submode == "prep" and lvl.get("lesson_goal"):
+        if self.submode == "auto" and self.active_uid:
+            act_u = b.unit(self.active_uid)
+            act_col = BLUE if act_u.team == "player" else RED
+            act_bg = (22, 42, 58) if act_u.team == "player" else (52, 26, 34)
+            team_lbl = "我方行动" if act_u.team == "player" else "敌方行动"
+            self.art.panel(self.screen, (40, 69, 720, 28), act_bg, act_col)
+            tri_pts = [(54, 77), (54, 89), (63, 83)]
+            pg.draw.polygon(self.screen, act_col, tri_pts)
+            self.art.text(
+                self.screen,
+                f"{team_lbl}：{act_u.name}（{self._unit_tag(act_u)} · 攻{act_u.atk} · 速{b.eff_spd(act_u)}）",
+                (70, 73),
+                15,
+                act_col,
+            )
+        elif is_tut and self.submode == "prep" and lvl.get("lesson_goal"):
             self.art.panel(self.screen, (40, 69, 720, 28), (34, 42, 54), GOLD)
             badge = lvl.get("lesson_badge", lvl_code)
             banner_txt = f"【本关要点】{badge}：{lvl['lesson_goal']}"
@@ -1225,17 +1315,51 @@ class Game:
                 alpha_scale=alpha_scale,
             )
             self.screen.blit(spr, (int(px) - 32, int(py) - 36))
+            team_col = BLUE if u.team == "player" else RED
+            # Compact HP bar + crisp numeric HP readout
             self.art.bar(
                 self.screen,
-                (int(px) - 22, int(py) + 27, 44, 6),
+                (int(px) - 31, int(py) + 27, 40, 6),
                 hp,
                 u.max_hp,
                 GREEN if u.team == "player" else RED,
                 trail=trail_hp,
             )
-            self.art.text(self.screen, u.short, (int(px) - 28, int(py) - 33), 12, BLUE if u.team == "player" else RED)
+            self.art.text_outlined(
+                self.screen,
+                f"{max(0, int(hp))}",
+                (int(px) + 21, int(py) + 29),
+                11,
+                GREEN if u.team == "player" else (255, 170, 176),
+                (10, 14, 22),
+                True,
+            )
+            # Top-left class/weapon pill & top-right Atk pill
+            self._draw_pill(
+                self._unit_tag(u),
+                int(px) - 34,
+                int(py) - 34,
+                fg=team_col,
+                bg=(12, 18, 28, 215),
+                border=team_col,
+                font_size=10,
+                pad_x=3,
+                height=14,
+            )
+            self._draw_pill(
+                f"攻{u.atk}",
+                int(px) + 34,
+                int(py) - 34,
+                fg=GOLD if u.team == "player" else (255, 198, 175),
+                bg=(12, 18, 28, 215),
+                border=(96, 108, 122),
+                font_size=10,
+                pad_x=3,
+                height=14,
+                right_align=True,
+            )
 
-            # Status badges
+            # Status badges (mid-right so they do not collide with top pills)
             badges = []
             if u.statuses.get("stun"):
                 badges.append("晕")
@@ -1246,7 +1370,7 @@ class Game:
             if b.tile(u.x, u.y) == "M":
                 badges.append("慢")
             if badges:
-                self.art.text(self.screen, "".join(badges), (int(px) + 12, int(py) - 33), 12, GOLD)
+                self._draw_pill("".join(badges), int(px) + 34, int(py) - 18, fg=GOLD, bg=(38, 28, 12, 220), border=GOLD, font_size=10, pad_x=2, height=13, right_align=True)
 
             if u.uid == self.selected_uid:
                 vx, vy = self.visual_pos.get(u.uid, (float(u.x), float(u.y)))
@@ -1330,22 +1454,142 @@ class Game:
         if self.hover and not self.levelup_modal:
             self.art.cursor(self.screen, cell_rect(self.hover), self.elapsed)
 
-        # Bottom Log + Legend Panel (x=40..760, y=482..796)
+        # Bottom Tabbed Panel: 战局总览 / 推演日志 (x=40..760, y=482..796)
         self.art.panel(self.screen, (40, 482, 720, 314))
-        self.art.text(self.screen, "战报推演日志", (56, 494), 16, GOLD)
-        for i, line in enumerate(b.log[-7:]):
-            col = GOLD if "奥义" in line or "必杀" in line else RED if "退场" in line or "眩晕" in line else GREEN if "恢复" in line or "胜利" in line else INK
-            self.art.text(self.screen, line, (56, 522 + i * 26), 15, col)
-        pg.draw.line(self.screen, (58, 74, 88), (56, 710), (744, 710))
-        self.art.wrap(
-            self.screen,
-            "克制链(+30%命中): 剑>斧>枪>剑 | 法克重甲 | 骑克布衣 | 弓克骑刺(定身) | 刺克法牧\n地形: 河流(耗2/断冲锋/Def-1) | 沼泽(耗2/Spd-4) | 草原(+30%回避) | 城墙(阻直线/撞墙眩晕)",
-            (56, 720),
-            688,
-            13,
-            MUTED,
-            22,
-        )
+        self.button("战局总览", (52, 489, 108, 26), lambda: setattr(self, "bottom_tab", "overview"), True, self.bottom_tab == "overview", font_size=14)
+        self.button("推演日志", (168, 489, 108, 26), lambda: setattr(self, "bottom_tab", "log"), True, self.bottom_tab == "log", font_size=14)
+        if self.bottom_tab == "overview":
+            hint_txt = "点击单位行可查看详情 · 可直接装卸特技" if b.allow_alt_skills else "点击单位行可查看详情"
+            hint_x = 508 if b.allow_alt_skills else 622
+            self.art.text(self.screen, hint_txt, (hint_x, 495), 12, MUTED)
+        else:
+            self.art.text(self.screen, f"共 {len(b.log)} 条战报记录", (630, 495), 12, MUTED)
+        pg.draw.line(self.screen, (58, 74, 88), (52, 520), (748, 520))
+
+        if self.bottom_tab == "overview":
+            alt_map = self.current_alt_skills()
+            allies = [u for u in b.units if u.team == "player"]
+            enemies = [u for u in b.units if u.team == "enemy"]
+
+            # Side-by-side compact unit tables
+            self.art.text(self.screen, f"我方全员 ({sum(u.alive for u in allies)}/{len(allies)})", (54, 525), 13, BLUE)
+            for lbl, lx in (("HP", 162), ("攻", 214), ("速", 244), ("防/抗", 274)):
+                self.art.text(self.screen, lbl, (lx, 526), 11, MUTED)
+            self.art.text(self.screen, f"敌方全员 ({sum(u.alive for u in enemies)}/{len(enemies)})", (410, 525), 13, RED)
+            for lbl, lx in (("HP", 522), ("攻", 576), ("速", 612), ("防/抗", 648)):
+                self.art.text(self.screen, lbl, (lx, 526), 11, MUTED)
+            pg.draw.line(self.screen, (50, 64, 78), (400, 524), (400, 676))
+
+            def _draw_overview_row(u, rx: int, ry: int, rw: int, is_ally: bool) -> None:
+                is_sel = u.uid == self.selected_uid
+                hp_val = max(0, int(self.visual_hp.get(u.uid, u.hp)))
+                dead = hp_val <= 0
+                bg = (42, 58, 76) if is_sel else ((26, 36, 48) if dead else (30, 43, 58))
+                bd = GOLD if is_sel else (46, 62, 78)
+                row_rect = pg.Rect(rx, ry, rw, 23)
+                pg.draw.rect(self.screen, bg, row_rect, border_radius=4)
+                pg.draw.rect(self.screen, bd, row_rect, 1, border_radius=4)
+                show_row_equip = is_ally and b.allow_alt_skills and self.submode == "prep" and CLASSES[u.job].get("alt_skill")
+                click_w = rw - 54 if show_row_equip else rw
+                self.buttons.append((pg.Rect(rx, ry, click_w, 23), lambda uid=u.uid: setattr(self, "selected_uid", uid), True))
+
+                tc = MUTED if dead else (BLUE if is_ally else RED)
+                nc = MUTED if dead else INK
+                self.art.text(self.screen, self._unit_tag(u), (rx + 5, ry + 5), 11, tc)
+                self.art.text(self.screen, self._short_name(u), (rx + 46, ry + 4), 12, nc)
+                hp_col = MUTED if dead else (GREEN if is_ally else (255, 152, 160))
+                hp_x = rx + (108 if is_ally else 112)
+                atk_x = rx + (160 if is_ally else 166)
+                spd_x = rx + (190 if is_ally else 202)
+                def_x = rx + (220 if is_ally else 238)
+                self.art.text(self.screen, f"{hp_val}/{u.max_hp}", (hp_x, ry + 5), 11, hp_col)
+                self.art.text(self.screen, f"{u.atk}", (atk_x, ry + 5), 11, nc)
+                espd = b.eff_spd(u)
+                sc = GOLD if (not dead and b.tile(u.x, u.y) == "M") else nc
+                self.art.text(self.screen, f"{espd}", (spd_x, ry + 5), 11, sc)
+                self.art.text(self.screen, f"{u.def_stat}/{u.res}", (def_x, ry + 5), 11, MUTED if dead else (188, 200, 208))
+
+                if show_row_equip:
+                    on = alt_map.get(u.job, False)
+                    self.button(
+                        "卸下" if on else "装上",
+                        (rx + rw - 50, ry + 2, 46, 19),
+                        lambda job=u.job, target_state=(not on): self.set_alt_skill(job, target_state),
+                        True,
+                        style="danger" if on else "equip",
+                        font_size=11,
+                    )
+
+            for idx, u in enumerate(allies[:5]):
+                _draw_overview_row(u, 52, 545 + idx * 26, 342, True)
+            for idx, u in enumerate(enemies[:5]):
+                _draw_overview_row(u, 408, 545 + idx * 26, 340, False)
+
+            pg.draw.line(self.screen, (58, 74, 88), (52, 678), (748, 678))
+            if self.submode == "prep" and self.preview_data:
+                self.art.text(self.screen, "首回合交战预测", (54, 682), 13, GOLD)
+                engagements = [lnk for lnk in self.preview_data.get("links", []) if lnk.get("forecast")]
+                engagements.sort(key=lambda l: 0 if l["team"] == "player" else 1)
+                if not engagements:
+                    self.art.text(self.screen, "当前布阵首回合暂无直接交战（单位将先向前推进）", (54, 706), 13, MUTED)
+                else:
+                    for i, lnk in enumerate(engagements[:4]):
+                        att = b.unit(lnk["uid"])
+                        dfd = b.unit(lnk["target_uid"])
+                        fc = lnk["forecast"]
+                        fy = 702 + i * 18
+                        side_txt = "[我]" if att.team == "player" else "[敌]"
+                        side_col = BLUE if att.team == "player" else RED
+                        self.art.text(self.screen, side_txt, (54, fy), 12, side_col)
+                        strike_str = f"×{fc['strikes']}" + ("追击" if fc["strikes"] >= 2 else "")
+                        cnt_str = f"反击 {fc['counter_dmg']}×1" if fc["counter"] else "无反击"
+                        line_txt = f"{self._short_name(att)} → {self._short_name(dfd)}：伤 {fc['dmg']}{strike_str} (命中{fc['hit']}%)  |  {cnt_str}"
+                        self.art.text(self.screen, line_txt, (80, fy), 12, INK)
+                        labels = fc.get("labels", [])
+                        tag_txt = ""
+                        tag_col = MUTED
+                        if any("被克" in lb for lb in labels):
+                            tag_txt, tag_col = "被克!", RED
+                        elif labels:
+                            tag_txt, tag_col = "优势·" + labels[0], GREEN
+                        elif fc["strikes"] >= 2:
+                            tag_txt, tag_col = "追击", GOLD
+                        if tag_txt:
+                            self.art.text(self.screen, tag_txt, (570, fy), 12, tag_col)
+            else:
+                self.art.text(self.screen, "最新战报摘要", (54, 682), 13, GOLD)
+                for i, line in enumerate(b.log[-4:]):
+                    col = GOLD if "奥义" in line or "必杀" in line or "追击" in line else RED if "退场" in line or "眩晕" in line else GREEN if "恢复" in line or "胜利" in line else INK
+                    self.art.text(self.screen, line, (54, 702 + i * 18), 12, col)
+
+            self.art.text(
+                self.screen,
+                "克制: 剑>斧>枪>剑 | 法克重甲 | 骑克布衣 | 弓克骑刺 | 刺克法牧  ·  河(断冲/防-1) 沼(速-4) 草(闪+30%) 墙(阻弹/撞晕)",
+                (54, 775),
+                11,
+                MUTED,
+            )
+        else:
+            for i, line in enumerate(b.log[-8:]):
+                col = (
+                    BLUE if ">> [我方行动]" in line
+                    else RED if (">> [敌方行动]" in line or "退场" in line or "眩晕" in line)
+                    else GOLD if ("奥义" in line or "必杀" in line or "[追击]" in line)
+                    else GREEN if ("恢复" in line or "胜利" in line)
+                    else (185, 205, 220) if "[反击]" in line
+                    else INK
+                )
+                self.art.text(self.screen, line, (54, 528 + i * 24), 14, col)
+            pg.draw.line(self.screen, (58, 74, 88), (52, 728), (748, 728))
+            self.art.wrap(
+                self.screen,
+                "克制链(+30%命中): 剑>斧>枪>剑 | 法克重甲 | 骑克布衣 | 弓克骑刺(定身) | 刺克法牧\n地形: 河流(耗2/断冲锋/Def-1) | 沼泽(耗2/Spd-4) | 草原(+30%回避) | 城墙(阻直线/撞墙眩晕)",
+                (54, 736),
+                692,
+                12,
+                MUTED,
+                22,
+            )
 
         # Right Inspector & Controls Panel (x=796..1248, y=76..796)
         self.art.panel(self.screen, (796, 76, 452, 720))
@@ -1373,72 +1617,131 @@ class Game:
                 self.art.bar(self.screen, (898, 164, 150, 6), inspect_u.exp, 100, BLUE)
                 self.art.text(self.screen, f"EXP {inspect_u.exp}/100", (1058, 159), 12, BLUE)
             eff_s = b.eff_spd(inspect_u)
-            spd_str = f"{eff_s}({inspect_u.spd})" if eff_s != inspect_u.spd else f"{eff_s}"
-            self.art.text(self.screen, f"攻 {inspect_u.atk}   速 {spd_str}   防 {inspect_u.def_stat}   抗 {inspect_u.res}", (816, 178), 16, INK)
-            stats2 = [f"移 {inspect_u.mov}", f"技 {inspect_u.skl}"]
-            if b.allow_pp:
-                stats2.append(f"PP {inspect_u.pp}/{inspect_u.max_pp}")
-            if b.allow_ult:
-                stats2.append(f"奥义CD {inspect_u.ult_cd}")
-            self.art.text(self.screen, "   ".join(stats2), (816, 204), 15, MUTED)
+            spd_mod = eff_s != inspect_u.spd
+            spd_str = f"{eff_s}({inspect_u.spd})" if spd_mod else f"{eff_s}"
 
-            pg.draw.line(self.screen, (58, 74, 88), (816, 232), (1228, 232))
-            self.art.text(self.screen, "职业技能组", (816, 240), 16, GOLD)
+            # 2-row stat chip grid
+            def _stat_chip(label: str, val: str, cx: int, cy: int, cw: int, ch: int, val_col=INK, border_col=(58, 76, 94)) -> None:
+                r = pg.Rect(cx, cy, cw, ch)
+                pg.draw.rect(self.screen, (20, 30, 42), r, border_radius=4)
+                pg.draw.rect(self.screen, border_col, r, 1, border_radius=4)
+                self.art.text(self.screen, label, (cx + 7, cy + (ch - 14) // 2), 12, MUTED)
+                f_val = self.art.font(14)
+                tw = f_val.size(val)[0]
+                self.screen.blit(f_val.render(val, True, val_col), (cx + cw - tw - 7, cy + (ch - 16) // 2))
+
+            row1 = [
+                ("攻", f"{inspect_u.atk}", GOLD if inspect_u.team == "player" else (255, 178, 180), (66, 84, 102)),
+                ("速", spd_str, GOLD if spd_mod else INK, GOLD if spd_mod else (58, 76, 94)),
+                ("防", f"{inspect_u.def_stat}", INK, (58, 76, 94)),
+                ("抗", f"{inspect_u.res}", INK, (58, 76, 94)),
+            ]
+            for i, (lbl, val, vc, bc) in enumerate(row1):
+                _stat_chip(lbl, val, 814 + i * 105, 175, 100, 27, vc, bc)
+
+            r_lo, r_hi = inspect_u.range_bounds
+            rng_txt = f"{r_lo}" if r_lo == r_hi else f"{r_lo}~{r_hi}"
+            row2 = [
+                ("移", f"{inspect_u.mov}", INK),
+                ("技", f"{inspect_u.skl}", INK),
+                ("射程", rng_txt, BLUE),
+            ]
+            if b.allow_pp:
+                row2.append(("PP", f"{inspect_u.pp}/{inspect_u.max_pp}", GREEN))
+            if b.allow_ult:
+                row2.append(("奥义", f"{inspect_u.ult_cd}CD" if inspect_u.ult_cd > 0 else "就绪", PURPLE if inspect_u.ult_cd > 0 else GOLD))
+            chip_gap = 5
+            chip_w = (416 - chip_gap * (len(row2) - 1)) // len(row2)
+            for i, (lbl, val, vc) in enumerate(row2):
+                _stat_chip(lbl, val, 814 + i * (chip_w + chip_gap), 208, chip_w, 25, vc)
+
+            pg.draw.line(self.screen, (58, 74, 88), (814, 240), (1230, 240))
+            self.art.text(self.screen, "职业固有技能", (814, 246), 15, GOLD)
             alt = CLASSES[inspect_u.job].get("alt_skill")
             show_alt = bool(b.allow_alt_skills and alt and inspect_u.team == "player")
-            safe_y_end = 538 if show_alt else 622
+            safe_y_end = 526 if show_alt else 622
             new_skill_ids = set(lvl.get("new_skills", ()))
             unlocked_pairs = [
                 (sid, sname, sdesc)
                 for sid, (sname, sdesc) in zip(CLASSES[inspect_u.job]["skill_ids"], CLASSES[inspect_u.job]["skills"])
                 if inspect_u.has_skill(sid)
             ]
+            cat_colors = {
+                "姿态": (86, 148, 210),
+                "主动": (222, 152, 74),
+                "被动": (118, 186, 146),
+                "克制": (224, 108, 114),
+                "奥义": (192, 134, 238),
+                "PP反应": (96, 192, 216),
+                "地形": (126, 200, 158),
+                "普攻": (160, 174, 190),
+            }
             if not unlocked_pairs:
-                self.art.panel(self.screen, (814, 272, 416, 68), (28, 40, 54), (58, 76, 94))
+                self.art.panel(self.screen, (814, 274, 416, 68), (28, 40, 54), (58, 76, 94))
                 self.art.text(
                     self.screen,
                     "本关为纯基础白板实战（聚焦武器克制与对位）",
-                    (1022, 306),
+                    (1022, 308),
                     14,
                     MUTED,
                     True,
                 )
             else:
-                sy = 266
+                sy = 270
                 n_skills = len(unlocked_pairs)
                 if show_alt and n_skills >= 6:
-                    t_sz, d_sz, lh, d_dy, gap = 13, 12, 15, 16, 2
+                    t_sz, d_sz, lh, d_dy, gap = 12, 11, 14, 15, 2
                 elif n_skills >= 5:
-                    t_sz, d_sz, lh, d_dy, gap = 13, 12, 16, 18, 3
+                    t_sz, d_sz, lh, d_dy, gap = 13, 12, 15, 17, 3
                 else:
                     t_sz, d_sz, lh, d_dy, gap = 14, 13, 18, 20, 6
                 for sid, sname, sdesc in unlocked_pairs:
                     if sy > safe_y_end - 26:
                         break
-                    tr = self.art.text(self.screen, f"【{sname}】", (816, sy), t_sz, GOLD)
+                    if "：" in sdesc:
+                        cat, body = sdesc.split("：", 1)
+                    else:
+                        cat, body = "", sdesc
+                    tx = 816
+                    if cat:
+                        ccol = cat_colors.get(cat, MUTED)
+                        pr = self._draw_pill(cat, tx, sy + 1, fg=ccol, bg=(18, 26, 38, 230), border=ccol, font_size=max(10, t_sz - 2), pad_x=4, height=t_sz + 3)
+                        tx = pr.right + 5
+                    tr = self.art.text(self.screen, f"【{sname}】", (tx, sy), t_sz, GOLD)
                     if sid in new_skill_ids:
-                        self.art.text(self.screen, "[新]", (tr.right + 6, sy), t_sz, (255, 224, 102))
-                    sy = self.art.wrap(self.screen, sdesc, (822, sy + d_dy), 406, d_sz, INK, lh) + gap
+                        self.art.text(self.screen, "[新]", (tr.right + 5, sy), t_sz, (255, 224, 102))
+                    sy = self.art.wrap(self.screen, body, (822, sy + d_dy), 404, d_sz, INK, lh) + gap
 
             if show_alt:
                 alt_map = self.current_alt_skills()
                 on = alt_map.get(inspect_u.job, False)
-                self.art.panel(self.screen, (814, 544, 416, 78), (30, 44, 60), GOLD if on else (62, 82, 100))
+                self.art.panel(self.screen, (814, 534, 416, 92), (24, 44, 38) if on else (28, 38, 50), GREEN if on else (68, 86, 104))
+                self._draw_pill(
+                    "已装上" if on else "空槽·未装",
+                    824,
+                    543,
+                    fg=GREEN if on else MUTED,
+                    bg=(20, 56, 44, 240) if on else (24, 32, 42, 230),
+                    border=GREEN if on else (72, 88, 104),
+                    font_size=11,
+                    pad_x=5,
+                    height=18,
+                )
+                name_r = self.art.text(self.screen, f"【{alt['name']}】", (898, 543), 14, GREEN if on else INK)
                 if is_tut and lvl_code == "T7":
-                    r0 = self.art.text(self.screen, "备选技能", (826, 552), 14, GOLD if on else MUTED)
-                    r1 = self.art.text(self.screen, "[新]", (r0.right + 4, 552), 13, (255, 224, 102))
-                    self.art.text(
-                        self.screen,
-                        f"：【{alt['name']}】({'已开' if on else '未开'})",
-                        (r1.right + 2, 552),
-                        14,
-                        GOLD if on else MUTED,
+                    self.art.text(self.screen, "[新]", (name_r.right + 4, 544), 12, (255, 224, 102))
+                self.art.wrap(self.screen, alt["desc"].replace("【备选】", ""), (824, 568), 394, 13, INK, 17)
+                if self.submode == "prep":
+                    self.button(
+                        "卸下" if on else "装上",
+                        (1140, 539, 80, 26),
+                        lambda job=inspect_u.job, target_state=(not on): self.set_alt_skill(job, target_state),
+                        True,
+                        style="danger" if on else "equip",
+                        font_size=14,
                     )
                 else:
-                    self.art.text(self.screen, f"备选技能：【{alt['name']}】({'已激活' if on else '未激活'})", (826, 552), 14, GOLD if on else MUTED)
-                self.art.wrap(self.screen, alt["desc"], (826, 574), 390, 13, INK, 18)
-                if self.submode == "prep":
-                    self.button("切换备选技能", (1070, 548, 150, 26), self.toggle_alt_skill, True, on, font_size=14)
+                    self.art.text(self.screen, "特技装配槽", (1152, 545), 11, MUTED)
 
         # Control buttons
         if self.submode == "prep":

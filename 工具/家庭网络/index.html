@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家庭网络 · 实时监测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#182c44;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1200px;margin:auto;padding:24px}header,.line,.row,.speeds{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:16px}small,p,.muted{color:#64768c;font-size:13px}button,select{color:inherit;cursor:pointer;font:inherit;background:white;border:1px solid #d5dfeb;padding:7px 14px;border-radius:9px}button:hover,select:hover{border-color:#147f77}button:disabled{opacity:.6}.brand{background:#103e4b;color:white;padding:7px;border-radius:11px;display:flex}.hero{background:#123448;color:white;border-radius:19px;padding:24px 28px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}.hero p,.hero small{color:#bbd3df}.hero strong{font-size:29px}.lamp{display:inline-block;width:12px;height:12px;border-radius:100%;background:#6de3b0;margin-right:14px;box-shadow:0 0 0 6px #ffffff12}.probes{display:grid;grid-template-columns:repeat(3,1fr)}.probes div{padding-left:20px;border-left:1px solid #ffffff26}.probes b{display:block;font-size:20px}.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:16px;margin-top:16px}section{padding:20px 22px;background:white;border:1px solid #e1e7ef;border-radius:17px;min-width:0}section>.line{margin-bottom:12px}.row{border-top:1px solid #eff2f6;padding:10px 0}.row:first-child{border:0}.row span:first-child{flex:1;overflow-wrap:anywhere}.green{color:#00826e}.blue{color:#426de1}.bad{color:#c55728}.pill{font-size:13px;padding:3px 10px;border-radius:6px;background:#edf8f4}.bad.pill{background:#fff0e9}.speeds{justify-content:flex-start;gap:32px}.speeds b{font-size:23px}.speeds small{font-size:12px}svg#plot{display:block;width:100%;height:129px;margin:7px 0}.apps span:not(:first-child){width:88px;text-align:right}.apps .row{padding:6px 0}.rules select{font-size:13px;width:142px;padding:5px}.rules b{font-size:13px;font-weight:500;color:#63758b}footer{padding:20px 0}#events{max-height:175px;overflow:auto;margin-top:8px;font-size:13px;white-space:pre-wrap}#events div{padding:4px 0}#nodes .row{padding:12px 0}#notice{color:#ffd7a4}a{color:#137b76}#res{font-size:13px;padding:5px 9px}#offline{color:#b33}
+@media(max-width:850px){main{padding:12px}.hero,.grid{grid-template-columns:1fr}.probes div{padding-left:8px}.probes b{font-size:16px}.line,header{flex-wrap:wrap}section{padding:15px}.rules .row{flex-wrap:wrap}.rules b{width:100%;order:3}#time{display:none}.speeds{gap:12px}.speeds b{font-size:18px}}
+
+main{max-width:1440px;padding:18px 24px}
+header{margin-bottom:14px}header button{font-size:13px;padding:6px 11px}
+#check{background:#096e68;color:white;border-color:#096e68}
+.hero{padding:17px 24px;background:linear-gradient(110deg,#10384a,#154855)}
+.hero strong{font-size:25px}.probes b{font-size:21px}
+.grid{grid-template-columns:minmax(0,1.78fr) minmax(345px,1fr);gap:14px;margin-top:14px}
+section{padding:16px 18px;box-shadow:0 3px 10px #243e5910}
+section>.line{margin-bottom:8px}.traffic{grid-column:1;grid-row:1}
+svg#plot{height:105px}.matrix{grid-column:1;grid-row:2}
+.software{grid-column:2;grid-row:1}.log{grid-column:2;grid-row:2}
+#apps{height:112px;overflow:auto}#events{max-height:330px}
+#events div{border-bottom:1px solid #eff2f6;padding:8px 0}
+#events time{display:block;font-size:12px;color:#6c7e93}
+.head,.route{display:grid;align-items:center;grid-template-columns:1.1fr 1.65fr 76px 1.65fr 76px 46px;gap:7px}
+.head{background:#f2f6fa;color:#53657b;font-size:12px;padding:8px;border-radius:7px}
+.route{padding:10px 8px;border-bottom:1px solid #eaf0f6;font-size:13px}
+.route:hover{background:#f8fafc}.route>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.route strong{font-weight:600}.route input{appearance:none;background:#c2ccd7;border-radius:13px;width:34px;height:19px;margin:auto;cursor:pointer;padding:3px}
+.route input:checked{background:#09877c}.route input:before{content:'';display:block;background:white;width:13px;height:13px;border-radius:50%}
+.route input:checked:before{transform:translateX(15px)}
+.badge{display:inline-block;border-radius:7px;padding:3px 7px;font-weight:600;font-size:12px;text-align:center;white-space:nowrap}
+.good{background:#def7ed;color:#04694d}.mid{background:#fff1bd;color:#875707}.slow{background:#ffe6e6;color:#b12438}.unknown{color:#64768c;background:#edf1f5}
+.probes .good{color:#73ebbf}.probes .mid{color:#ffdb75}.probes .slow{color:#ff999d}.probes .unknown{color:#bbd3df}.probes b{background:transparent}
+.legend{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+.legend small{margin-left:auto}.head span:last-child{text-align:center}
+.log .line,.software .line{flex-wrap:wrap}footer{padding:12px 0}
+@media(max-width:1070px){.grid{grid-template-columns:1fr 1fr}.matrix{grid-column:1/-1}.log{grid-column:1/-1;grid-row:3}header{flex-wrap:wrap}.hero{grid-template-columns:1fr 1fr}.probes div{padding-left:10px}}
+@media(max-width:780px){main{padding:10px}.hero,.grid{grid-template-columns:1fr}.grid section{grid-area:auto}.traffic{order:1}.matrix{order:2}.software{order:3}.log{order:4}.head,.route{grid-template-columns:1fr 1.5fr 66px 1.5fr 66px 36px;gap:4px;padding:9px 3px}.route{font-size:12px}}
+@media(max-width:570px){.head{display:none}.route{grid-template-columns:1fr 1.6fr 72px 36px}.route strong,.route input{grid-row:1/3}.route input{grid-column:4}.route span:before{content:'主 · '}.route span:nth-child(4):before{content:'备 · '}}
+@media(min-width:1071px) and (max-height:940px){
+ main{padding:12px 20px}header{margin-bottom:10px}.hero{padding:12px 22px}
+ .grid{gap:12px;margin-top:12px}section{padding:12px 16px}
+ .route{padding:6px 8px}.legend{margin:8px 0 4px}#apps{height:76px}
+ .software p{font-size:12px;line-height:1.45}.software .row{padding:3px 0}
+ svg#plot{height:91px}.head{padding:6px 8px}.log #events{max-height:290px}
+}
+
+.probes{position:relative}
+.probes button{background:transparent;text-align:left;border:0;border-left:1px solid #ffffff33;border-radius:0;padding:3px 0 3px 15px;color:white}
+.probes button:hover,.probes button:focus-visible{background:#ffffff0c}
+.probes small:after{content:' ⓘ';color:#9cdbd6}
+.probes button:hover:after,.probes button:focus-visible:after{content:attr(data-tip);position:absolute;right:0;top:105%;z-index:3;background:#102b40;color:white;border-radius:9px;padding:9px 14px;font-size:13px;box-shadow:0 5px 18px #102b4033;pointer-events:none}
+dialog{border:0;padding:23px;border-radius:18px;width:min(490px,94vw);color:#182c44;box-shadow:0 10px 80px #102b4044}
+dialog::backdrop{background:#102b405c}dialog h2{font-size:19px}dialog button{padding:2px 10px;font-size:18px}
+#info p{margin:8px 0;overflow-wrap:anywhere}#info .summary{background:#eff6f8;padding:12px;border-radius:10px;margin:14px 0}
+.phase{display:grid;grid-template-columns:1.4fr 1fr 77px;align-items:center;gap:10px;margin:12px 0;font-size:13px}
+.phase b{text-align:right}.phase i{height:7px;background:#eaf0f6;border-radius:6px}.phase em{display:block;background:#118779;border-radius:6px;height:100%;min-width:2px}.phase:first-child em{background:#7890ae}
+@media(max-width:780px){.probes button{padding-left:6px}.probes small{font-size:11px}}
+@media(min-width:571px){
+ .head,.route{position:relative}
+ .head>:nth-child(4),.route>:nth-child(4){padding-left:13px}
+ .route::after{content:"";position:absolute;grid-column:4/5;left:2px;top:0;bottom:-1px;width:1px;background:#b5c6d8;pointer-events:none}
+}
+#archive{width:min(900px,95vw);padding:20px}
+#archive .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#archive .filters input{flex:1;min-width:100px;border:1px solid #cdd9e5;border-radius:8px;padding:8px}
+#entries{overflow:auto;max-height:52vh;margin:12px 0}
+.entry{display:grid;grid-template-columns:145px 155px 1fr;gap:10px;align-items:start;border-top:1px solid #e2eaf1;padding:10px 4px;font-size:13px;overflow-wrap:anywhere}
+.entry time{color:#61758a}.entry b{justify-self:start}.entry p{margin:3px 0}
+#archive button,#showHistory{font-size:13px;padding:5px 10px}
+@media(max-width:710px){.entry{grid-template-columns:1fr 1fr}.entry div{grid-column:1/-1}}
+#console{margin-top:14px}#console .line{flex-wrap:wrap;margin:0;gap:8px}#console nav{display:flex;gap:5px}#console button{padding:5px 13px;font-size:13px}#console button[aria-pressed=true]{color:white;background:#08796d;border-color:#08796d}#console .meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center}#console small{font-size:12px}#console b{font-size:13px}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sub-chip{display:inline-flex;align-items:center;gap:8px;background:white;border:1px solid #d5dfeb;border-radius:10px;padding:7px 14px;font-size:13px;color:#182c44}
+.sub-chip[role=button]{cursor:pointer}.sub-chip[role=button]:hover{border-color:#147f77}
+.sub-chip.bad{background:#fff1f0;border-color:#f3a8a2;color:#a02020}
+.sub-chip.warn{background:#fff9e6;border-color:#f0cf7a;color:#7a5200}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.good{background:#12a87b;box-shadow:0 0 0 3px #12a87b22}
+.dot.warn{background:#e09b00;box-shadow:0 0 0 3px #e09b0030}
+.dot.bad{background:#d93025;box-shadow:0 0 0 3px #d9302533;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+<main>
+<header><div class="line"><div class="brand"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9Q12 0 22 9M5 13Q12 6 19 13M8 17Q12 13 16 17"/><circle cx="12" cy="20" r="1"/></svg></div><h1>家庭网络</h1><small id="net"></small></div><div class="line" id="quick"><button onclick="openApp('clash')">Clash Verge ↗</button><button onclick="openApp('router')">路由器 ↗</button><button onclick="openApp('keke')">可可云 ↗</button><button onclick="openApp('keke_web')">可可云官网 ↗</button><button onclick="openApp('hitun_web')">Hitun 官网 ↗</button><small id="time"></small><button id="check">↻　立即检测</button></div></header>
+<div id="offline"></div>
+<div class="hero"><div><strong><i class="lamp" id="lamp"></i><span id="status">正在连接</span></strong><p id="hint"></p><p id="notice"></p></div><div class="probes" id="probes"></div></div>
+<div class="subs" id="subs"></div>
+<section id="console"><div class="line"><div class="line"><h2>Nintendo Switch</h2><span class="pill" id="swStatus">启动中</span><b id="swRoute"></b></div>
+<nav aria-label="Switch 线路"><button>自动</button><button>香港</button><button>日本</button><button>关闭</button></nav></div>
+<div class="meta"><small id="swProxy"></small><small id="swDevice"></small><b class="green" id="swRate"></b><small id="swTotal"></small><small id="swLast"></small></div>
+<p>仅代理主机发来的 HTTP / HTTPS 请求。切换线路对新连接生效，关闭前请在主机上停用代理。</p></section>
+<div class="grid">
+<section class="traffic"><div class="line"><h2>本机实时流量</h2><small>近 5 分钟 · 每 2 秒采样</small></div>
+<div class="speeds"><div class="green">↓ 下载　<b id="down">—</b></div><div class="blue">↑ 上传　<b id="up">—</b></div></div>
+<svg id="plot" viewBox="0 0 560 130" preserveAspectRatio="none"></svg>
+<div class="line"><small id="peak"></small><small>当前用量，非宽带测速</small></div></section>
+<section class="matrix"><div class="line"><h2>分组与自动切换</h2><small id="mode"></small></div>
+<div class="head"><span>分流组</span><span>当前线路</span><span title="经 Clash 发送 HTTPS 请求测得，非 ICMP Ping">分组延迟 ⓘ</span><span>备选线路</span><span>备用延迟</span><span>自动</span></div>
+<div id="rules">正在逐组检测…</div>
+<div class="legend"><span class="badge good">≤ 100 ms</span><span class="badge mid">101–199 ms</span><span class="badge slow">≥ 200 ms</span><small id="next">每分钟检测</small></div>
+<p>直连正常且主线路连续失效（或订阅退化为直连）时，按优先级自动切至一级/二级备用；主线路连续 3 轮恢复后自动回切。</p></section>
+<section class="software"><div class="line"><h2>软件流量 · 经 Clash</h2><button id="res">打开资源监视器 ↗</button></div>
+<div class="apps"><div class="row muted"><span>进程</span><span>↓ 下载</span><span>↑ 上传</span></div><div id="apps"></div></div>
+<p id="gap"></p><p>仅估算活跃代理连接。直连、短连接可能漏计。查看全机请打开资源监视器，在「网络」按发送或接收排序。</p></section>
+<section class="log">
+<div class="line"><h2>慢速网站转香港</h2><label style="cursor:pointer;color:#08796d"><input id="slowSwitch" type="checkbox" style="accent-color:#08796d"> 自动分流</label></div>
+<p>仅限「其他国外」的非 .cn 域名。连续 30 秒下载为 8 至 256 KB/s 时，新连接临时走香港 15 分钟。</p>
+<div id="slowList" style="background:#eff7f7;color:#08695f;padding:8px 10px;margin:8px 0 16px;border-radius:8px;overflow-wrap:anywhere;max-height:100px;overflow:auto"></div>
+<div class="line"><h2>本次运行记录</h2><button id="showHistory">分流与运行历史 ↗</button></div><div id="events" style="max-height:168px"></div></section>
+</div><footer><p>分组延迟通过 Clash 访问 Google 静态服务测得，失败后复测 Cloudflare。网关使用 Ping。关闭窗口后继续在托盘监测。</p></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="line"><h2 id="detailTitle"></h2><button aria-label="关闭" onclick="this.closest('dialog').close()">×</button></div><div id="info"></div></dialog>
+<dialog id="archive" aria-label="分流与运行历史">
+<div class="line"><h2>分流与运行历史</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<div class="filters"><select id="scope" aria-label="记录类型"><option value="route">分流记录</option><option value="issue">异常与未验证</option><option value="system">运行记录</option><option value="">全部记录</option></select><input id="searchLog" type="search" placeholder="搜索域名、节点或事件" maxlength="160"><button id="reloadLog">刷新</button></div>
+<p>仅在新连接命中 HomeSlowHK 且实际节点为香港时确认转发。每 2 秒采样一次，短连接可能漏记。</p>
+<div id="entries"></div><div class="line"><small>本机保留 30 天 · 最新在前</small><button id="older">加载更早记录</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const speed=x=>x==null?'—':x>=1048576?(x/1048576).toFixed(2)+' MB/s':(x/1024).toFixed(1)+' KB/s'
+const ms=x=>x===-1?'未测':x?x+' ms':'无响应'
+async function act(path,data={}){
+ try{let r=await fetch('/'+path,{method:'POST',headers:{'X-Key':'__TOKEN__'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error();await refresh()}catch{alert('操作未完成，请刷新页面并确认采集器已启动。')}}
+$('check').onclick=()=>act('check')
+$('res').onclick=()=>act('resmon')
+$('slowSwitch').onchange=e=>act(e.target.checked?'slow-on':'slow-off')
+function openApp(name){window.chrome.webview.postMessage(name)}
+const tone=x=>x===-1||x===undefined?'unknown':!x||x>=200?'slow':x<=100?'good':'mid'
+const badge=x=>'<b class="badge '+tone(x)+'">'+(x===undefined?'—':ms(x))+'</b>'
+function line(n){
+ const label=n.includes('|')?'可可云 '+n.split('|')[0]:n.replace(/^.*?Large /,'Hitun ').replace(/^.*?Lil /,'Lil ')
+ return '<span title="'+esc(n)+'">'+esc(label)+'</span>'
+}
+let previous=''
+function draw(h){
+ const max=Math.max(1024,...h.flat())
+ put('peak','图表上限 '+speed(max))
+ let s=[6,45,84,123].map(y=>'<path stroke="#e6edf4" stroke-dasharray="4 4" d="M0 '+y+'H560"/>').join('')
+ ;['#009981','#527bea'].forEach((c,i)=>{
+ let points=h.map((p,j)=>[(150-h.length+j)*560/149,123-117*p[i]/max].join(',')).join(' ')
+ s+='<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+points+'"/>'})
+ $('plot').innerHTML=s
+}
+const targets=['路由器','百度','腾讯']
+const phases={init:'本机证书初始化',dns:'DNS 解析',retry:'连接重试',tcp:'TCP 连接',tls:'TLS 握手',wait:'发送请求至首个响应体字节'}
+function pingText(p){
+ return !p?'无响应':p.sub?'&lt;1 ms':p.avg+' ms'
+}
+function showDetail(d,i){
+ const t=d.details[i],p=t.ping
+ put('detailTitle',targets[i]+' · 检测详情')
+ let html='<p>'+esc(t.host||'')+(i&&t.ip?' · '+esc(t.ip):'')+' · '+new Date(d.checked*1000).toLocaleTimeString()+'</p>'
+ html+='<div class="summary"><div class="line"><strong>ICMP Ping · 平均往返</strong><b class="badge '+tone(p?.avg??null)+'">'+pingText(p)+'</b></div><p>'+(p?esc(p.samples.join(' / '))+' ms · 收到 '+p.samples.length+' / 3 个回包':'未取得回包，目标可能限制 Ping。')+'</p></div>'
+ if(i&&t.steps){
+  html+='<div class="line"><strong>HTTPS 独立计时</strong><strong>'+t.total.toFixed(1)+' ms</strong></div>'
+  html+='<div>'+Object.entries(t.steps).map(([key,n])=>'<div class="phase"><span>'+phases[key]+'</span><i><em style="width:'+Math.min(100,n/Math.max(t.total,0.01)*100)+'%"></em></i><b>'+n.toFixed(1)+' ms</b></div>').join('')+'</div>'
+  html+='<p>'+(t.error?phases[t.phase]+' 失败 · '+esc(t.error):'HTTP '+t.http)+'。总耗时含本地处理和少量其他开销，不计入 Ping。</p>'
+ }else if(!i)html+='<p>仅测量本机到家庭路由器的往返时间，不经过外网。</p>'
+ $('info').innerHTML=html
+ $('detail').showModal()
+}
+$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()}
+let probeKey=''
+const swButtons=document.querySelectorAll('#console nav button')
+swButtons.forEach(btn=>btn.onclick=()=>act('switch',{mode:btn.textContent}))
+function showConsole(c){
+ if(!c)return
+ swButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.textContent===c.mode)))
+ put('swStatus',c.status==='就绪'?(c.active?'已接入':'等待连接'):c.status)
+ put('swRoute',c.node+(c.delay?' · '+c.delay+' ms':''))
+ put('swProxy','代理地址 '+c.host+'  ·  端口 '+c.port)
+ put('swDevice','仅允许 '+c.ip)
+ put('swRate','↓ '+speed(c.down))
+ put('swTotal','本次运行 '+(c.total/1048576).toFixed(1)+' MB')
+ put('swLast',c.last?'最近请求 '+new Date(c.last*1000).toLocaleTimeString():'尚未收到主机请求')
+}
+async function refresh(){
+ try{
+ let d=await(await fetch('/state')).json()
+ showConsole(d.console)
+ if(Array.isArray(d.subs)){
+  $('subs').innerHTML=d.subs.map(s=>'<div class="sub-chip '+esc(s.state)+'"'+(s.action?' role="button" tabindex="0" onclick="openApp(\''+esc(s.action)+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openApp(\''+esc(s.action)+'\')}" title="点击打开官网"':'')+'><i class="dot '+esc(s.state)+'"></i><strong>'+esc(s.name)+'</strong><small>'+esc(s.detail)+(s.action?' ↗':'')+'</small></div>').join('')
+ }
+ if(d.slow){
+  $('slowSwitch').checked=d.slow.enabled
+  const active=Object.entries(d.slow.active)
+  $('slowList').innerHTML=esc(d.slow.status)+' · '+active.length+' 个临时域名'+active.map(([h,t])=>'<div>'+esc(h)+' · 剩余 '+Math.ceil(t/60)+' 分钟</div>').join('')
+ }
+ put('offline','');put('net',d.network+'  ·  '+(d.gw||''))
+ put('time',d.checked?'最近检测 '+new Date(d.checked*1000).toLocaleTimeString():'等待采样')
+ const slow=[['网关',d.router],['百度',d.a],['腾讯',d.b],...d.rows.map(r=>[r.name,r.latency])].filter(x=>x[1]>=200).map(x=>x[0])
+ const warn=d.status==='网络正常'&&slow.length>0
+ put('status',warn?'网络可用 · 延迟偏高':d.status)
+ put('hint',warn?'响应达到 200 ms 的目标有 '+slow.join('、'):d.hint)
+ $('lamp').style.background=warn?'#ffdb75':d.status==='网络正常'?'#6de3b0':'#ff9393'
+ put('notice',d.checked&&Date.now()/1000-d.checked>90?'检测结果已过期':'')
+ if(probeKey!==d.checked){
+  probeKey=d.checked
+  $('probes').innerHTML=targets.map((n,i)=>{
+    const p=d.details?.[i]?.ping
+    return '<button '+(d.checked&&d.details?'':'disabled')+' data-tip="对'+n+'发送 3 次 Ping，显示有效回包均值。点击查看'+(i?'各阶段耗时':'回包详情')+'。"><small>'+n+' · Ping</small><b class="'+tone(p?.avg??null)+'">'+(d.checked?pingText(p):'—')+'</b></button>'
+  }).join('')
+  $('probes').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>showDetail(d,i))
+ }
+ put('mode',d.mode==='rule'?'Clash · 规则模式':'请检查 Clash 模式')
+ put('next',d.checking?'正在检测…':'每分钟检测 · 下次 '+new Date((d.started+60)*1000).toLocaleTimeString())
+ $('check').disabled=!!d.checking
+ put('check',d.checking?'检测中…':'↻　立即检测')
+ let h=d.history,last=h.at(-1)||[]
+ put('down',speed(last[0]));put('up',speed(last[1]));draw(h)
+ $('apps').innerHTML=d.apps.map(([n,a,b])=>'<div class="row"><span>'+esc(n)+'</span><span class="green">'+speed(a)+'</span><span class="blue">'+speed(b)+'</span></div>').join('')||(d.available?'暂无活跃代理流量':'正在等待 Clash 连接数据')
+ put('gap',last.some((x,i)=>x-d.apps.reduce((s,r)=>s+r[i+1],0)>1048576)?'网卡流量明显高于列表合计，建议检查直连进程。':'')
+ $('gap').className='bad'
+ let key=JSON.stringify([d.rows,d.rules])
+ if(previous!==key&&document.activeElement.tagName!=='SELECT'){
+ previous=key
+ $('rules').innerHTML=d.rows.map(r=>'<div class="route"><strong>'+esc(r.name)+'</strong>'+line(r.now)+badge(r.latency)+line(r.enabled?r.backup||'暂无可用':'已关闭')+badge(r.backup?r.delay:undefined)+'<input type="checkbox" aria-label="'+esc(r.name)+' 自动切换" '+(r.enabled?'checked':'')+(r.area?'':' disabled')+'></div>').join('')||(d.checking?'正在逐组检测…':'暂无分组，请检查 Clash')
+ document.querySelectorAll('#rules input').forEach((el,i)=>el.onchange=()=>{previous='';act('rule',{...d.rows[i],enabled:el.checked})})}
+ $('events').innerHTML=d.events.map(e=>'<div><time>'+esc(e.slice(0,8))+'</time><span class="'+(/失败|异常/.test(e)?'bad':/正常|恢复|切换至/.test(e)?'green':'')+'">'+esc(e.slice(8))+'</span></div>').join('')||'暂无事件'
+ }catch{put('offline','采集器未连接，数据已停止更新。请双击启动.cmd 并从本机地址打开。');put('status','监测离线');put('hint','');$('lamp').style.background='#ffba73'}
+}
+let cursor=0,requestNo=0,searchDelay
+async function loadLog(more=false){
+ const id=++requestNo
+ const params=new URLSearchParams({scope:$('scope').value,q:$('searchLog').value.trim(),before:more?cursor:0})
+ try{
+  const response=await fetch('/history?'+params,{headers:{'X-Key':'__TOKEN__'}})
+  const data=await response.json()
+  if(id!==requestNo)return
+  if(!more)$('entries').replaceChildren()
+  $('older').hidden=!data.more
+  const colors={ok:'good',warn:'slow',miss:'mid',route:'good',skip:'unknown',system:'unknown'}
+  const rows=data.rows.map(([n,t,k,h,title,detail])=>{
+   cursor=n
+   return '<div class="entry"><time>'+new Date(t*1000).toLocaleString('zh-CN',{hour12:false})+'</time><b class="badge '+(k==='route'?'unknown':colors[k])+'">'+esc(k==='system'?'运行事件':title)+'</b><div>'+esc(h||title)+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></div>'
+  }).join('')
+  $('entries').insertAdjacentHTML('beforeend',rows||'<p>暂无匹配记录</p>')
+  if(data.error)$('entries').insertAdjacentHTML('afterbegin','<p class="bad">'+esc(data.error)+'</p>')
+ }catch{put('entries','暂时无法读取历史，请稍后刷新。')}
+}
+$('showHistory').onclick=()=>{$('archive').showModal();loadLog()}
+$('older').onclick=()=>loadLog(true)
+$('reloadLog').onclick=$('scope').onchange=()=>loadLog()
+$('searchLog').oninput=()=>{clearTimeout(searchDelay);searchDelay=setTimeout(()=>loadLog(),220)}
+refresh();setInterval(refresh,2000)
+</script></html>
+

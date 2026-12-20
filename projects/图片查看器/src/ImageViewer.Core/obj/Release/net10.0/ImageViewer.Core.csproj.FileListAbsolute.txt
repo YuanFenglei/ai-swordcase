@@ -1,0 +1,12 @@
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\bin\Release\net10.0\ImageViewer.Core.deps.json
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\bin\Release\net10.0\ImageViewer.Core.dll
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\bin\Release\net10.0\ImageViewer.Core.pdb
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.GeneratedMSBuildEditorConfig.editorconfig
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.AssemblyInfoInputs.cache
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.AssemblyInfo.cs
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.csproj.CoreCompileInputs.cache
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.sourcelink.json
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.dll
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\refint\ImageViewer.Core.dll
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ImageViewer.Core.pdb
+F:\我的\万剑匣\projects\图片查看器\src\ImageViewer.Core\obj\Release\net10.0\ref\ImageViewer.Core.dll

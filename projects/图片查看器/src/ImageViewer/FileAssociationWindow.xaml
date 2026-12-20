@@ -1,0 +1,57 @@
+<Window x:Class="ImageViewer.FileAssociationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="系统默认打开方式设置"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#1B1F27"
+        Foreground="#E6EDF3">
+    <StackPanel Margin="18">
+        <TextBlock Text="选择需要注册到 Windows“打开方式”的图片格式"
+                   FontSize="14.5"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,6" />
+        <TextBlock Text="勾选后将写入当前用户（HKCU，无需管理员权限）的打开方式与默认应用候选列表。"
+                   FontSize="12"
+                   Foreground="#9CA3AF"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12" />
+
+        <Border Background="#20242C"
+                BorderBrush="#2E3440"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,10"
+                Margin="0,0,0,12">
+            <WrapPanel x:Name="ExtensionCheckPanel" />
+        </Border>
+
+        <Border Background="#16181D"
+                BorderBrush="#2E3440"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="10,8"
+                Margin="0,0,0,14">
+            <TextBlock x:Name="TxtStatus"
+                       Text=""
+                       FontSize="12"
+                       Foreground="#93C5FD"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <WrapPanel HorizontalAlignment="Right">
+            <Button Content="清除全部注册"
+                    Style="{StaticResource ToolbarButtonStyle}"
+                    Click="Unregister_Click" />
+            <Button Content="系统默认应用设置"
+                    Style="{StaticResource ToolbarButtonStyle}"
+                    Click="OpenDefaultApps_Click" />
+            <Button Content="保存并注册"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Margin="0"
+                    Click="Register_Click" />
+        </WrapPanel>
+    </StackPanel>
+</Window>
