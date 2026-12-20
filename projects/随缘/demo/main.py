@@ -10,7 +10,7 @@ import sys
 import pygame as pg
 
 from data_classes import ALLY_ROSTER_ORDER, CLASSES, WEAPONS
-from data_levels import LEVELS, MAP_H, MAP_W, validate_level
+from data_levels import LEVELS, MAP_H, MAP_W, TUTORIAL_LEVELS, validate_level
 from engine import Battle, TERRAIN, dist
 from graphics import (
     Art,
@@ -54,15 +54,18 @@ class Game:
         pg.display.init()
         pg.font.init()
         self.window = pg.display.set_mode((WIDTH, HEIGHT), pg.RESIZABLE)
-        pg.display.set_caption("随缘 · 微战棋像素 Demo (5关)")
+        pg.display.set_caption("随缘 · 微战棋像素 Demo (教学8关 + 实战5关)")
         self.screen = pg.Surface((WIDTH, HEIGHT))
         self.art = Art()
         self.clock = pg.time.Clock()
         self.running = True
         self.scene = "title"  # "title" | "select" | "battle"
         self.submode = "prep"  # "prep" | "auto"
+        self.mode = "campaign"  # "campaign" | "tutorial"
         self.stage_idx = 0
         self.cleared_stages: set[int] = set()
+        self.tutorial_idx = 0
+        self.cleared_tutorials: set[int] = set()
         self.roster_progress: dict[str, dict] = {
             job: {"level": 1, "exp": 0, "growths": {}}
             for job in ALLY_ROSTER_ORDER
@@ -70,7 +73,11 @@ class Game:
         self.formations: dict[int, list[list[int]]] = {
             lvl["id"]: copy.deepcopy(lvl["default_starts"]) for lvl in LEVELS
         }
+        self.tutorial_formations: dict[int, list[list[int]]] = {
+            lvl["id"]: copy.deepcopy(lvl["default_starts"]) for lvl in TUTORIAL_LEVELS
+        }
         self.alt_skills: dict[str, bool] = {job: False for job in ALLY_ROSTER_ORDER}
+        self.tutorial_alt_skills: dict[str, bool] = {job: False for job in ALLY_ROSTER_ORDER}
         self.battle: Battle | None = None
         self.preview_data: dict | None = None
         self.show_preview = True
@@ -122,7 +129,15 @@ class Game:
         gx, gy = (x - MAP_X) // CELL, (y - MAP_Y) // CELL
         return (gx, gy) if 0 <= gx < MAP_W and 0 <= gy < MAP_H else None
 
-    def button(self, text: str, rect, action, enabled: bool = True, accent: bool = False, style: str = "dark") -> None:
+    def _draw_check(self, x: int, y: int, size: int = 11, color=GREEN) -> None:
+        pts = [
+            (x, y + size * 0.52),
+            (x + size * 0.36, y + size * 0.88),
+            (x + size, y + size * 0.14),
+        ]
+        pg.draw.lines(self.screen, color, False, pts, 2)
+
+    def button(self, text: str, rect, action, enabled: bool = True, accent: bool = False, style: str = "dark", font_size: int | None = None) -> None:
         rect = pg.Rect(rect)
         hover = rect.collidepoint(self.mouse())
         if style == "gba":
@@ -130,14 +145,14 @@ class Game:
             pg.draw.rect(self.screen, fill, rect, border_radius=4)
             pg.draw.rect(self.screen, (82, 56, 32) if (accent or hover) and enabled else BROWN, rect, 1, border_radius=4)
             color = (255, 248, 225) if accent and enabled else INK_DARK if enabled else (170, 156, 132)
-            self.art.text(self.screen, text, rect.center, 16, color, True)
+            self.art.text(self.screen, text, rect.center, font_size or 16, color, True)
         else:
             color = (53, 74, 86) if hover and enabled else (35, 48, 63) if enabled else (24, 33, 44)
             pg.draw.rect(self.screen, color, rect, border_radius=5)
             border_col = GOLD if accent and enabled else (81, 106, 119) if hover and enabled else (54, 68, 83)
             pg.draw.rect(self.screen, border_col, rect, 1, border_radius=5)
             txt_col = GOLD if accent and enabled else INK if enabled else (93, 108, 120)
-            self.art.text(self.screen, text, rect.center, 17, txt_col, True)
+            self.art.text(self.screen, text, rect.center, font_size or 17, txt_col, True)
         self.buttons.append((rect, action, enabled))
 
     def _cancel_drag(self) -> None:
@@ -456,7 +471,17 @@ class Game:
             self.levelup_modal = None
             self.art.sound("click")
 
+    def current_level(self) -> dict:
+        return TUTORIAL_LEVELS[self.tutorial_idx] if self.mode == "tutorial" else LEVELS[self.stage_idx]
+
+    def current_formations(self) -> dict[int, list[list[int]]]:
+        return self.tutorial_formations if self.mode == "tutorial" else self.formations
+
+    def current_alt_skills(self) -> dict[str, bool]:
+        return self.tutorial_alt_skills if self.mode == "tutorial" else self.alt_skills
+
     def load_stage(self, idx: int, auto_start: bool = False) -> None:
+        self.mode = "campaign"
         self.stage_idx = max(0, min(len(LEVELS) - 1, idx))
         lvl = LEVELS[self.stage_idx]
         validate_level(lvl)
@@ -476,14 +501,37 @@ class Game:
         if auto_start:
             self.start_auto()
 
+    def load_tutorial(self, idx: int, auto_start: bool = False) -> None:
+        self.mode = "tutorial"
+        self.tutorial_idx = max(0, min(len(TUTORIAL_LEVELS) - 1, idx))
+        lvl = TUTORIAL_LEVELS[self.tutorial_idx]
+        validate_level(lvl)
+        self.tutorial_alt_skills = {job: False for job in ALLY_ROSTER_ORDER}
+        self.scene = "battle"
+        self.submode = "prep"
+        self.paused = False
+        self._cancel_drag()
+        self.levelup_modal = None
+        self.animations.clear()
+        self.current_anim = None
+        self._clear_combat_fx()
+        self.callouts.clear()
+        self.active_uid = None
+        self.selected_uid = "p0"
+        self.rebuild_battle()
+        code = lvl.get("code", f"T{lvl['id']}")
+        self.msg(f"教学关 {code}：拖拽调整站位，SPACE 开始推演")
+        if auto_start:
+            self.start_auto()
+
     def rebuild_battle(self) -> None:
-        lvl = LEVELS[self.stage_idx]
+        lvl = self.current_level()
         self.battle = Battle(
             lvl,
-            placements=self.formations[lvl["id"]],
-            alt_skills=self.alt_skills,
+            placements=self.current_formations()[lvl["id"]],
+            alt_skills=self.current_alt_skills(),
             seed=2026 + lvl["id"],
-            unit_progress=self.roster_progress,
+            unit_progress=(self.roster_progress if self.mode == "campaign" else None),
         )
         self.visual_hp = {u.uid: u.hp for u in self.battle.units}
         self.hp_trails = {u.uid: float(u.hp) for u in self.battle.units}
@@ -493,8 +541,8 @@ class Game:
         self.preview_data = self.battle.preview_first_round()
 
     def reset_formation(self) -> None:
-        lvl = LEVELS[self.stage_idx]
-        self.formations[lvl["id"]] = copy.deepcopy(lvl["default_starts"])
+        lvl = self.current_level()
+        self.current_formations()[lvl["id"]] = copy.deepcopy(lvl["default_starts"])
         self.submode = "prep"
         self.paused = False
         self._cancel_drag()
@@ -532,12 +580,13 @@ class Game:
         self.msg("推演开始！SPACE 暂停 · F 切换倍速 · R 回到战前")
 
     def toggle_alt_skill(self) -> None:
-        if not self.battle or self.submode != "prep" or not self.selected_uid:
+        if not self.battle or not self.battle.allow_alt_skills or self.submode != "prep" or not self.selected_uid:
             return
         u = self.battle.unit(self.selected_uid)
         if u.team != "player" or not CLASSES[u.job].get("alt_skill"):
             return
-        self.alt_skills[u.job] = not self.alt_skills.get(u.job, False)
+        alt_map = self.current_alt_skills()
+        alt_map[u.job] = not alt_map.get(u.job, False)
         self.rebuild_battle()
         self.art.sound("click")
 
@@ -663,8 +712,8 @@ class Game:
             or self.battle.tile(drop_pos[0], drop_pos[1]) == "#"
         ):
             return
-        lvl_id = LEVELS[self.stage_idx]["id"]
-        starts = self.formations[lvl_id]
+        lvl_id = self.current_level()["id"]
+        starts = self.current_formations()[lvl_id]
         idx_a = int(uid[1:])
         occupant = self.battle.at(drop_pos[0], drop_pos[1])
         if occupant and occupant.team == "player" and occupant.uid != uid:
@@ -811,8 +860,12 @@ class Game:
                     if self.visual_hp.get(tid) != ev["hp"]:
                         self._apply_visual_hp(tid, ev["hp"])
                 elif k == "battle_end" and ev["result"] == "victory":
-                    self._commit_battle_progress()
-                    self.cleared_stages.add(LEVELS[self.stage_idx]["id"])
+                    lvl_id = self.current_level()["id"]
+                    if self.mode == "campaign":
+                        self._commit_battle_progress()
+                        self.cleared_stages.add(lvl_id)
+                    else:
+                        self.cleared_tutorials.add(lvl_id)
                 self.current_anim = None
                 self.anim_impacted = False
             return
@@ -829,53 +882,119 @@ class Game:
 
     def draw_title(self) -> None:
         self.art.panel(self.screen, (48, 44, 1184, 732), (20, 30, 44), GOLD)
-        self.art.text(self.screen, "S U I Y U A N   ·   M I C R O - T A C T I C S", (90, 86), 16, GOLD)
-        self.art.text_outlined(self.screen, "随缘 · 五关微战棋像素 Demo", (88, 122), 46, INK, (14, 20, 30))
+        self.art.text(self.screen, "S U I Y U A N   ·   M I C R O - T A C T I C S", (90, 76), 15, GOLD)
+        self.art.text_outlined(self.screen, "随缘 · 微战棋像素 Demo", (88, 106), 44, INK, (14, 20, 30))
         self.art.wrap(
             self.screen,
-            "战前明牌推演 · 确定性状态机索敌与 ZOC · 火焰纹章克制与命中必杀\n我方：狂战先锋 / 元素法师 / 战地牧师 / 突击骑兵 / 神射手   |   敌方新增：重甲步兵 / 暗影刺客",
-            (90, 196),
-            760,
-            18,
+            "8 关新手教学（机制渐进解锁） + 5 关后期实战（全技能 5v5 明牌推演）\n我方：狂战先锋 / 元素法师 / 战地牧师 / 突击骑兵 / 神射手   |   敌方新增：重甲步兵 / 暗影刺客",
+            (90, 168),
+            920,
+            17,
             MUTED,
-            28,
+            26,
         )
 
         # Static 5-hero showcase
         for i, job in enumerate(ALLY_ROSTER_ORDER):
             sk = CLASSES[job]["sprite_ally"]
-            x = 100 + i * 145
-            self.art.panel(self.screen, (x, 286, 126, 168), (28, 42, 58), (64, 86, 108))
-            self.screen.blit(self.art.sprite(sk, 0, 84), (x + 21, 296))
-            self.art.text(self.screen, CLASSES[job]["name"], (x + 63, 396), 16, GOLD, True)
-            self.art.text(self.screen, WEAPONS[CLASSES[job]["weapon_ally"]]["name"], (x + 63, 424), 14, MUTED, True)
+            x = 100 + i * 228
+            self.art.panel(self.screen, (x, 240, 168, 148), (28, 42, 58), (64, 86, 108))
+            self.screen.blit(self.art.sprite(sk, 0, 84), (x + 42, 246))
+            self.art.text(self.screen, CLASSES[job]["name"], (x + 84, 342), 16, GOLD, True)
+            self.art.text(self.screen, WEAPONS[CLASSES[job]["weapon_ally"]]["name"], (x + 84, 368), 13, MUTED, True)
 
-        # 5-stage roadmap preview
-        self.art.text(self.screen, "五关地形试炼", (90, 488), 22, GOLD)
+        # Tutorial roadmap (T1-T8)
+        self.art.text(self.screen, "新手教学篇（T1–T8 · 机制渐进解锁）", (90, 408), 19, GOLD)
+        for i, lvl in enumerate(TUTORIAL_LEVELS):
+            bx = 90 + i * 136
+            cleared = lvl["id"] in self.cleared_tutorials
+            self.art.panel(self.screen, (bx, 438, 126, 62), (26, 38, 52), GREEN if cleared else (58, 74, 88))
+            code = lvl.get("code", f"T{lvl['id']}")
+            self.art.text(self.screen, f"{code} · {lvl['terrain_tag']}", (bx + 10, 446), 14, GOLD)
+            if cleared:
+                self._draw_check(bx + 104, 449, 11, GREEN)
+            short_name = lvl["name"].split("·")[-1].strip()
+            self.art.text(self.screen, short_name, (bx + 10, 472), 13, INK)
+
+        # Campaign roadmap (1-5)
+        self.art.text(self.screen, "后期实战篇（原 1–5 关 · 全技能 5v5）", (90, 518), 19, GOLD)
         for i, lvl in enumerate(LEVELS):
-            bx = 90 + i * 222
+            bx = 90 + i * 218
             cleared = lvl["id"] in self.cleared_stages
-            self.art.panel(self.screen, (bx, 526, 206, 118), (26, 38, 52), GREEN if cleared else (58, 74, 88))
-            self.art.text(self.screen, f"第 {lvl['id']} 关 · {lvl['terrain_tag']}", (bx + 14, 540), 18, GOLD)
-            self.art.wrap(self.screen, lvl["name"].split("·")[-1].strip(), (bx + 14, 574), 178, 16, INK, 22)
-            self.art.text(self.screen, "已通关 ✓" if cleared else "未挑战", (bx + 14, 610), 14, GREEN if cleared else MUTED)
+            self.art.panel(self.screen, (bx, 548, 206, 74), (26, 38, 52), GREEN if cleared else (58, 74, 88))
+            self.art.text(self.screen, f"第 {lvl['id']} 关 · {lvl['terrain_tag']}", (bx + 12, 558), 16, GOLD)
+            short_name = lvl["name"].split("·")[-1].strip()
+            self.art.text(self.screen, short_name, (bx + 12, 588), 14, INK)
+            if cleared:
+                r_clr = self.art.text(self.screen, "已通关", (bx + 132, 588), 13, GREEN)
+                self._draw_check(r_clr.right + 4, 591, 10, GREEN)
 
-        self.button("开始战役（第 1 关）", (90, 678, 300, 56), lambda: self.load_stage(0), True, True)
-        self.button("自由选关（1 - 5 关）", (420, 678, 300, 56), lambda: setattr(self, "scene", "select"), True)
-        self.button("操作与规则说明 (F1)", (750, 678, 280, 56), lambda: setattr(self, "help", True), True)
-        self.art.text(self.screen, "PYTHON 3.12 + PYGAME 2.6 · 100% 离线可玩", (90, 748), 14, MUTED)
+        self.button("开始新手教学（T1–T8）", (90, 656, 300, 56), lambda: self.load_tutorial(0), True, True)
+        self.button("后期实战（原 5 关）", (410, 656, 280, 56), lambda: self.load_stage(0), True)
+        self.button("自由选关", (710, 656, 220, 56), lambda: setattr(self, "scene", "select"), True)
+        self.button("规则说明 (F1)", (950, 656, 240, 56), lambda: setattr(self, "help", True), True)
+        self.art.text(self.screen, "PYTHON 3.12 + PYGAME 2.6 · 100% 离线可玩", (90, 736), 14, MUTED)
 
     def draw_select(self) -> None:
-        self.art.panel(self.screen, (60, 52, 1160, 716), (20, 30, 44), GOLD)
-        self.art.text(self.screen, "选择关卡（可直接体验任意地形谜题）", (100, 88), 32, GOLD)
+        self.art.panel(self.screen, (56, 36, 1168, 748), (20, 30, 44), GOLD)
+        self.art.text(self.screen, "自由选关（新手教学 T1–T8  ·  后期实战 1–5 关）", (96, 62), 28, GOLD)
+
+        # Top section: Tutorial T1-T8 (2x4 grid)
+        self.art.text(self.screen, "新手教学篇（T1–T8 · 机制渐进解锁）", (96, 110), 20, GOLD)
+        cw, ch, gx, gy = 260, 116, 16, 14
+        for i, lvl in enumerate(TUTORIAL_LEVELS):
+            col = i % 4
+            row = i // 4
+            cx = 96 + col * (cw + gx)
+            cy = 142 + row * (ch + gy)
+            rect = pg.Rect(cx, cy, cw, ch)
+            hover = rect.collidepoint(self.mouse())
+            cleared = lvl["id"] in self.cleared_tutorials
+            border = GOLD if hover else (GREEN if cleared else (64, 84, 102))
+            self.art.panel(self.screen, rect, (34, 50, 68) if hover else (28, 42, 58), border)
+            code = lvl.get("code", f"T{lvl['id']}")
+            self.art.text(self.screen, f"{code} · {lvl['terrain_tag']}", (cx + 14, cy + 10), 17, GOLD)
+            if cleared:
+                r_clr = self.art.text(self.screen, "已通关", (cx + cw - 70, cy + 13), 13, GREEN)
+                self._draw_check(r_clr.right + 4, cy + 16, 10, GREEN)
+            short_name = lvl["name"].split("·")[-1].strip()
+            self.art.text(self.screen, short_name, (cx + 14, cy + 40), 18, INK)
+            tags = [f"{len(lvl.get('ally_roster', ALLY_ROSTER_ORDER))}v{len(lvl['enemies'])}"]
+            if not lvl.get("unlocked_skills"):
+                tags.append("白板")
+            if lvl.get("allow_pp"):
+                tags.append("PP")
+            if lvl.get("allow_alt_skills"):
+                tags.append("备选")
+            if lvl.get("allow_ult"):
+                tags.append("奥义")
+            self.art.text(self.screen, " · ".join(tags), (cx + 14, cy + 82), 13, MUTED)
+            action = lambda idx=i: self.load_tutorial(idx)
+            self.buttons.append((rect, action, True))
+            self.button("进入", (cx + cw - 82, cy + 76, 68, 28), action, True, hover, font_size=14)
+
+        # Bottom section: Campaign 1-5 (5 compact rows)
+        self.art.text(self.screen, "后期实战篇（原 1–5 关 · 全技能 5v5）", (96, 412), 20, GOLD)
+        rh, rgap = 46, 7
         for i, lvl in enumerate(LEVELS):
-            y = 156 + i * 106
+            ry = 444 + i * (rh + rgap)
             cleared = lvl["id"] in self.cleared_stages
-            self.art.panel(self.screen, (100, y, 1080, 90), (28, 42, 58), GREEN if cleared else (64, 84, 102))
-            self.art.text(self.screen, f"{lvl['name']}  [{lvl['terrain_tag']}]", (124, y + 14), 22, GOLD)
-            self.art.text(self.screen, lvl["subtitle"], (124, y + 50), 15, INK)
-            self.button("进入关卡", (990, y + 20, 160, 48), lambda idx=i: self.load_stage(idx), True, True)
-        self.button("返回标题 (ESC)", (100, 696, 220, 46), lambda: setattr(self, "scene", "title"))
+            self.art.panel(self.screen, (96, ry, 1088, rh), (28, 42, 58), GREEN if cleared else (64, 84, 102))
+            self.art.text(self.screen, f"{lvl['name']}  [{lvl['terrain_tag']}]", (116, ry + 11), 18, GOLD)
+            sub_font = self.art.font(13)
+            sub_max_w = 450
+            sub_txt = lvl["subtitle"]
+            while sub_txt and sub_font.size(sub_txt)[0] > sub_max_w:
+                sub_txt = sub_txt[:-1]
+            if sub_txt != lvl["subtitle"]:
+                sub_txt = sub_txt[:-1] + "…"
+            self.art.text(self.screen, sub_txt, (478, ry + 14), 13, MUTED)
+            if cleared:
+                r_clr = self.art.text(self.screen, "已通关", (960, ry + 14), 13, GREEN)
+                self._draw_check(r_clr.right + 4, ry + 17, 10, GREEN)
+            self.button("进入关卡", (1046, ry + 6, 126, 34), lambda idx=i: self.load_stage(idx), True, True, font_size=15)
+
+        self.button("返回标题 (ESC)", (96, 720, 220, 44), lambda: setattr(self, "scene", "title"))
 
     def unit_render_state(self, u) -> tuple[float, float, int, bool]:
         """Return (px, py, frame, flip) using visual_pos, staged Move -> Action frames, and hit/dodge offsets."""
@@ -971,12 +1090,24 @@ class Game:
     def draw_battle(self) -> None:
         b = self.battle
         assert b is not None
-        lvl = LEVELS[self.stage_idx]
+        lvl = self.current_level()
+        is_tut = self.mode == "tutorial"
+        lvl_code = lvl.get("code", f"T{lvl['id']}")
 
         # Header
-        self.art.text(self.screen, f"随缘 · 微战棋   |   第 {lvl['id']}/5 关", (40, 14), 15, GOLD)
-        self.art.text(self.screen, lvl["name"], (40, 36), 28, INK)
-        self.art.text(self.screen, lvl["subtitle"], (40, 72), 15, MUTED)
+        hdr_tag = f"随缘 · 微战棋   |   新手教学 · {lvl_code}/8" if is_tut else f"随缘 · 微战棋   |   第 {lvl['id']}/5 关"
+        self.art.text(self.screen, hdr_tag, (40, 14), 15, GOLD)
+        self.art.text(self.screen, lvl["name"], (40, 36), 27, INK)
+        if is_tut and self.submode == "prep" and lvl.get("lesson_goal"):
+            self.art.panel(self.screen, (40, 69, 720, 28), (34, 42, 54), GOLD)
+            badge = lvl.get("lesson_badge", lvl_code)
+            banner_txt = f"【本关要点】{badge}：{lvl['lesson_goal']}"
+            fs = 14
+            while fs > 11 and self.art.font(fs).size(banner_txt)[0] > 700:
+                fs -= 1
+            self.art.text(self.screen, banner_txt, (52, 83 - fs // 2 - 1), fs, GOLD)
+        else:
+            self.art.text(self.screen, lvl["subtitle"], (40, 72), 15, MUTED)
         status_txt = "战前布阵期" if self.submode == "prep" else ("已暂停" if self.paused else f"自动推演中 ({self.speed}×)")
         self.art.text(self.screen, f"第 {b.round}/{b.max_rounds} 回合  ·  {status_txt}", (796, 22), 22, GOLD if self.submode == "prep" else BLUE)
         self.button("?", (1208, 18, 40, 36), lambda: setattr(self, "help", True))
@@ -1225,7 +1356,7 @@ class Game:
         if inspect_u:
             self.screen.blit(self.art.sprite(inspect_u.sprite_key, 0, 72, flip=(inspect_u.team == "enemy")), (814, 90))
             self.art.text(self.screen, inspect_u.name, (898, 92), 22, BLUE if inspect_u.team == "player" else RED)
-            lv_str = f"  ·  Lv.{inspect_u.level}" if inspect_u.team == "player" else ""
+            lv_str = f"  ·  Lv.{inspect_u.level}" if (inspect_u.team == "player" and b.allow_levelup) else ""
             self.art.text(self.screen, f"{CLASSES[inspect_u.job]['name']}  ·  {WEAPONS[inspect_u.weapon]['name']}{lv_str}", (898, 122), 15, GOLD)
             disp_hp = self.visual_hp.get(inspect_u.uid, inspect_u.hp)
             disp_trail = self.hp_trails.get(inspect_u.uid, float(disp_hp))
@@ -1238,29 +1369,76 @@ class Game:
                 trail=disp_trail,
             )
             self.art.text(self.screen, f"HP {disp_hp}/{inspect_u.max_hp}", (1128, 143), 14, INK)
-            if inspect_u.team == "player":
+            if inspect_u.team == "player" and b.allow_levelup:
                 self.art.bar(self.screen, (898, 164, 150, 6), inspect_u.exp, 100, BLUE)
                 self.art.text(self.screen, f"EXP {inspect_u.exp}/100", (1058, 159), 12, BLUE)
             eff_s = b.eff_spd(inspect_u)
             spd_str = f"{eff_s}({inspect_u.spd})" if eff_s != inspect_u.spd else f"{eff_s}"
             self.art.text(self.screen, f"攻 {inspect_u.atk}   速 {spd_str}   防 {inspect_u.def_stat}   抗 {inspect_u.res}", (816, 178), 16, INK)
-            self.art.text(self.screen, f"移 {inspect_u.mov}   技 {inspect_u.skl}   PP {inspect_u.pp}/{inspect_u.max_pp}   奥义CD {inspect_u.ult_cd}", (816, 204), 15, MUTED)
+            stats2 = [f"移 {inspect_u.mov}", f"技 {inspect_u.skl}"]
+            if b.allow_pp:
+                stats2.append(f"PP {inspect_u.pp}/{inspect_u.max_pp}")
+            if b.allow_ult:
+                stats2.append(f"奥义CD {inspect_u.ult_cd}")
+            self.art.text(self.screen, "   ".join(stats2), (816, 204), 15, MUTED)
 
             pg.draw.line(self.screen, (58, 74, 88), (816, 232), (1228, 232))
             self.art.text(self.screen, "职业技能组", (816, 240), 16, GOLD)
-            sy = 268
-            for sname, sdesc in CLASSES[inspect_u.job]["skills"][:5]:
-                self.art.text(self.screen, f"【{sname}】", (816, sy), 14, GOLD)
-                sy = self.art.wrap(self.screen, sdesc, (822, sy + 20), 406, 13, INK, 18) + 4
-
             alt = CLASSES[inspect_u.job].get("alt_skill")
-            if alt and inspect_u.team == "player":
-                on = self.alt_skills.get(inspect_u.job, False)
+            show_alt = bool(b.allow_alt_skills and alt and inspect_u.team == "player")
+            safe_y_end = 538 if show_alt else 622
+            new_skill_ids = set(lvl.get("new_skills", ()))
+            unlocked_pairs = [
+                (sid, sname, sdesc)
+                for sid, (sname, sdesc) in zip(CLASSES[inspect_u.job]["skill_ids"], CLASSES[inspect_u.job]["skills"])
+                if inspect_u.has_skill(sid)
+            ]
+            if not unlocked_pairs:
+                self.art.panel(self.screen, (814, 272, 416, 68), (28, 40, 54), (58, 76, 94))
+                self.art.text(
+                    self.screen,
+                    "本关为纯基础白板实战（聚焦武器克制与对位）",
+                    (1022, 306),
+                    14,
+                    MUTED,
+                    True,
+                )
+            else:
+                sy = 266
+                n_skills = len(unlocked_pairs)
+                if show_alt and n_skills >= 6:
+                    t_sz, d_sz, lh, d_dy, gap = 13, 12, 15, 16, 2
+                elif n_skills >= 5:
+                    t_sz, d_sz, lh, d_dy, gap = 13, 12, 16, 18, 3
+                else:
+                    t_sz, d_sz, lh, d_dy, gap = 14, 13, 18, 20, 6
+                for sid, sname, sdesc in unlocked_pairs:
+                    if sy > safe_y_end - 26:
+                        break
+                    tr = self.art.text(self.screen, f"【{sname}】", (816, sy), t_sz, GOLD)
+                    if sid in new_skill_ids:
+                        self.art.text(self.screen, "[新]", (tr.right + 6, sy), t_sz, (255, 224, 102))
+                    sy = self.art.wrap(self.screen, sdesc, (822, sy + d_dy), 406, d_sz, INK, lh) + gap
+
+            if show_alt:
+                alt_map = self.current_alt_skills()
+                on = alt_map.get(inspect_u.job, False)
                 self.art.panel(self.screen, (814, 544, 416, 78), (30, 44, 60), GOLD if on else (62, 82, 100))
-                self.art.text(self.screen, f"备选技能：【{alt['name']}】({'已激活' if on else '未激活'})", (826, 552), 14, GOLD if on else MUTED)
+                if is_tut and lvl_code == "T7":
+                    r0 = self.art.text(self.screen, "备选技能", (826, 552), 14, GOLD if on else MUTED)
+                    r1 = self.art.text(self.screen, "[新]", (r0.right + 4, 552), 13, (255, 224, 102))
+                    self.art.text(
+                        self.screen,
+                        f"：【{alt['name']}】({'已开' if on else '未开'})",
+                        (r1.right + 2, 552),
+                        14,
+                        GOLD if on else MUTED,
+                    )
+                else:
+                    self.art.text(self.screen, f"备选技能：【{alt['name']}】({'已激活' if on else '未激活'})", (826, 552), 14, GOLD if on else MUTED)
                 self.art.wrap(self.screen, alt["desc"], (826, 574), 390, 13, INK, 18)
                 if self.submode == "prep":
-                    self.button("切换备选技能", (1070, 548, 150, 26), self.toggle_alt_skill, True, on)
+                    self.button("切换备选技能", (1070, 548, 150, 26), self.toggle_alt_skill, True, on, font_size=14)
 
         # Control buttons
         if self.submode == "prep":
@@ -1292,14 +1470,52 @@ class Game:
             self.screen.blit(shade, (0, 0))
             won = b.result == "victory"
             self.art.panel(self.screen, (340, 250, 600, 290), (22, 34, 48), GREEN if won else RED)
-            self.art.text_outlined(self.screen, "关卡突破 · 推演胜利！" if won else "推演失利 · 请调整布阵", (640, 300), 34, GOLD if won else RED, (12, 16, 24), True)
-            sub = f"第 {b.round} 回合清场！队伍战中升级成长已保留，过关无额外属性奖励。" if won else "点击「回到战前重排」保留当前站位微调，寻找更优克制解。"
-            self.art.wrap(self.screen, sub, (380, 354), 520, 18, INK, 26)
-            if won and self.stage_idx + 1 < len(LEVELS):
-                self.button("挑战下一关", (390, 456, 220, 48), lambda: self.load_stage(self.stage_idx + 1), True, True)
+            if is_tut:
+                self.art.text_outlined(
+                    self.screen,
+                    "教学通关 · 目标达成！" if won else "推演失利 · 请调整布阵",
+                    (640, 300),
+                    34,
+                    GOLD if won else RED,
+                    (12, 16, 24),
+                    True,
+                )
+                sub = (
+                    "本关教学目标已达成！"
+                    if won
+                    else f"点击「回到战前重排」保留当前站位微调。\n提示：{lvl['hint']}"
+                    if lvl.get("hint")
+                    else "点击「回到战前重排」保留当前站位微调，寻找更优克制解。"
+                )
+                self.art.wrap(self.screen, sub, (380, 354), 520, 18, INK, 26)
+                if won and self.tutorial_idx + 1 < len(TUTORIAL_LEVELS):
+                    self.button(
+                        f"下一教学关 (T{self.tutorial_idx + 2})",
+                        (390, 456, 240, 48),
+                        lambda: self.load_tutorial(self.tutorial_idx + 1),
+                        True,
+                        True,
+                    )
+                elif won:
+                    self.button(
+                        "进入后期实战 第 1 关",
+                        (390, 456, 240, 48),
+                        lambda: self.load_stage(0),
+                        True,
+                        True,
+                    )
+                else:
+                    self.button("返回选关", (390, 456, 220, 48), lambda: setattr(self, "scene", "select"), True, False)
+                self.button("回到战前重排", (670, 456, 220, 48), self.back_to_prep, True, not won)
             else:
-                self.button("返回选关", (390, 456, 220, 48), lambda: setattr(self, "scene", "select"), True, won)
-            self.button("回到战前重排", (670, 456, 220, 48), self.back_to_prep, True, not won)
+                self.art.text_outlined(self.screen, "关卡突破 · 推演胜利！" if won else "推演失利 · 请调整布阵", (640, 300), 34, GOLD if won else RED, (12, 16, 24), True)
+                sub = f"第 {b.round} 回合清场！队伍战中升级成长已保留，过关无额外属性奖励。" if won else "点击「回到战前重排」保留当前站位微调，寻找更优克制解。"
+                self.art.wrap(self.screen, sub, (380, 354), 520, 18, INK, 26)
+                if won and self.stage_idx + 1 < len(LEVELS):
+                    self.button("挑战下一关", (390, 456, 220, 48), lambda: self.load_stage(self.stage_idx + 1), True, True)
+                else:
+                    self.button("返回选关", (390, 456, 220, 48), lambda: setattr(self, "scene", "select"), True, won)
+                self.button("回到战前重排", (670, 456, 220, 48), self.back_to_prep, True, not won)
 
         if self.levelup_modal is not None:
             self.draw_levelup_modal()
@@ -1393,8 +1609,8 @@ class Game:
         elif self.scene == "battle":
             self.draw_battle()
         if self.notice_time > 0:
-            self.art.panel(self.screen, (220, 6, 540, 32), (34, 48, 62), GOLD)
-            self.art.text(self.screen, self.notice, (490, 22), 14, INK, True)
+            self.art.panel(self.screen, (310, 6, 470, 30), (34, 48, 62), GOLD)
+            self.art.text(self.screen, self.notice, (545, 21), 13, INK, True)
         if self.help:
             self.draw_help()
 
@@ -1424,9 +1640,10 @@ class Game:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="随缘 · 五关微战棋像素 Demo")
+    parser = argparse.ArgumentParser(description="随缘 · 微战棋像素 Demo (教学8关 + 实战5关)")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--stage", type=int, choices=(1, 2, 3, 4, 5))
+    parser.add_argument("--tutorial", type=int, choices=range(1, 9))
     parser.add_argument("--auto", action="store_true")
     parser.add_argument("--frames", type=int, default=0)
     parser.add_argument("--screenshot", type=Path)
@@ -1435,7 +1652,9 @@ def main() -> None:
         os.environ["SDL_VIDEODRIVER"] = "dummy"
         os.environ["SDL_AUDIODRIVER"] = "dummy"
     game = Game(args.headless)
-    if args.stage:
+    if args.tutorial:
+        game.load_tutorial(args.tutorial - 1, auto_start=args.auto)
+    elif args.stage:
         game.load_stage(args.stage - 1, auto_start=args.auto)
     game.run(args.frames, args.screenshot)
 

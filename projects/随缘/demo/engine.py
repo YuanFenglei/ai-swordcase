@@ -62,6 +62,12 @@ class Unit:
     level: int = 1
     exp: int = 0
     stat_growths: dict[str, int] = field(default_factory=dict)
+    enabled_skills: set[str] | None = None
+    pp_enabled: bool = True
+    ult_enabled: bool = True
+
+    def has_skill(self, skill_id: str) -> bool:
+        return True if self.enabled_skills is None else (skill_id in self.enabled_skills)
 
     @property
     def pos(self) -> tuple[int, int]:
@@ -92,6 +98,12 @@ def make_unit(
     growth_bonus: dict | None = None,
     alt_skill_enabled: bool = False,
     unit_state: dict | None = None,
+    spd_override: int | None = None,
+    def_override: int | None = None,
+    res_override: int | None = None,
+    enabled_skills: set[str] | None = None,
+    pp_enabled: bool = True,
+    ult_enabled: bool = True,
 ) -> Unit:
     tpl = CLASSES[job]
     gb = growth_bonus or {}
@@ -102,13 +114,14 @@ def make_unit(
     atk = (atk_override if atk_override is not None else tpl["atk"]) + (
         gb.get("atk", 0) + growths.get("atk", 0) if team == "player" else 0
     )
-    spd = tpl["spd"] + (growths.get("spd", 0) if team == "player" else 0)
-    def_stat = tpl["def"] + (growths.get("def", 0) if team == "player" else 0)
-    res = tpl["res"] + (growths.get("res", 0) if team == "player" else 0)
+    spd = (spd_override if spd_override is not None else tpl["spd"]) + (growths.get("spd", 0) if team == "player" else 0)
+    def_stat = (def_override if def_override is not None else tpl["def"]) + (growths.get("def", 0) if team == "player" else 0)
+    res = (res_override if res_override is not None else tpl["res"]) + (growths.get("res", 0) if team == "player" else 0)
     skl = tpl["skl"] + (growths.get("skl", 0) if team == "player" else 0)
     lck = tpl["lck"] + (growths.get("lck", 0) if team == "player" else 0)
     weapon = tpl["weapon_ally"] if team == "player" else tpl["weapon_enemy"]
     sprite_key = tpl["sprite_ally"] if team == "player" else tpl["sprite_enemy"]
+    pp = tpl["pp"] if pp_enabled else 0
     return Unit(
         uid=uid,
         name=name or (ALLY_NAMES.get(job, tpl["name"]) if team == "player" else f"敌·{tpl['name']}"),
@@ -131,12 +144,15 @@ def make_unit(
         ult_name=tpl["ult_name"],
         ult_max_cd=tpl["ult_cd"],
         ult_cd=tpl["ult_cd"],
-        pp=tpl["pp"],
-        max_pp=tpl["pp"],
+        pp=pp,
+        max_pp=pp,
         alt_skill_enabled=alt_skill_enabled,
         level=int((unit_state or {}).get("level", 1)) if team == "player" else 1,
         exp=int((unit_state or {}).get("exp", 0)) if team == "player" else 0,
         stat_growths=growths,
+        enabled_skills=(set(enabled_skills) if enabled_skills is not None else None),
+        pp_enabled=pp_enabled,
+        ult_enabled=ult_enabled,
     )
 
 
@@ -167,11 +183,23 @@ class Battle:
         self._pending_exp: dict[str, int] = {}
         self._action_exp_awarded: set[str] = set()
 
+        self.ally_roster: list[str] = list(self.level.get("ally_roster", ALLY_ROSTER_ORDER))
+        self.allow_pp: bool = bool(self.level.get("allow_pp", True))
+        self.allow_ult: bool = bool(self.level.get("allow_ult", True))
+        self.allow_alt_skills: bool = bool(self.level.get("allow_alt_skills", True))
+        self.allow_levelup: bool = bool(self.level.get("allow_levelup", True))
+        unlocked_map = self.level.get("unlocked_skills")
+
+        def _skills_for(job: str) -> set[str] | None:
+            if unlocked_map is None:
+                return None
+            return set(unlocked_map.get(job, ()))
+
         starts = placements if placements is not None else self.level["default_starts"]
         alt_map = alt_skills or {}
         prog_map = unit_progress or {}
         self.units: list[Unit] = []
-        for idx, job in enumerate(ALLY_ROSTER_ORDER):
+        for idx, job in enumerate(self.ally_roster):
             sx, sy = starts[idx]
             self.units.append(
                 make_unit(
@@ -180,9 +208,12 @@ class Battle:
                     team="player",
                     x=sx,
                     y=sy,
-                    growth_bonus=growth_bonus,
-                    alt_skill_enabled=bool(alt_map.get(job, False)),
-                    unit_state=prog_map.get(job),
+                    growth_bonus=(growth_bonus if self.allow_levelup else None),
+                    alt_skill_enabled=(bool(alt_map.get(job, False)) if self.allow_alt_skills else False),
+                    unit_state=(prog_map.get(job) if self.allow_levelup else None),
+                    enabled_skills=_skills_for(job),
+                    pp_enabled=self.allow_pp,
+                    ult_enabled=self.allow_ult,
                 )
             )
         for idx, e in enumerate(self.level["enemies"]):
@@ -196,6 +227,12 @@ class Battle:
                     name=f"敌·{CLASSES[e['job']]['name']}{idx + 1}",
                     hp_override=e.get("hp"),
                     atk_override=e.get("atk"),
+                    spd_override=e.get("spd"),
+                    def_override=e.get("def"),
+                    res_override=e.get("res"),
+                    enabled_skills=_skills_for(e["job"]),
+                    pp_enabled=self.allow_pp,
+                    ult_enabled=self.allow_ult,
                 )
             )
 
@@ -240,7 +277,7 @@ class Battle:
     def zoc_cells(self, team: str) -> set[tuple[int, int]]:
         cells: set[tuple[int, int]] = set()
         for u in self.living(team):
-            if u.job == "armored":
+            if u.job == "armored" and u.has_skill("armored_zoc"):
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     nx, ny = u.x + dx, u.y + dy
                     if 0 <= nx < MAP_W and 0 <= ny < MAP_H and self.tile(nx, ny) != "#":
@@ -267,7 +304,7 @@ class Battle:
         lo, hi = attacker.range_bounds
         if not (lo <= d <= hi):
             return False
-        ignore_wall = attacker.job == "sniper"
+        ignore_wall = attacker.job == "sniper" and attacker.has_skill("sniper_arc")
         return self.has_los(ax, ay, target.x, target.y, ignore_wall=ignore_wall)
 
     def _adjacent_allies_count(self, u: Unit) -> int:
@@ -289,11 +326,11 @@ class Battle:
 
         eff_atk = attacker.atk + adv["dmg_mod"]
         eff_atk += attacker.statuses.get("charge_bonus", 0)
-        if attacker.job == "berserker" and attacker.hp <= attacker.max_hp // 2:
+        if attacker.job == "berserker" and attacker.has_skill("berserker_bloodlust") and attacker.hp <= attacker.max_hp // 2:
             eff_atk += 3
         if attacker.statuses.get("blessed", 0) > 0:
             eff_atk += 2
-        if attacker.job == "assassin" and self._adjacent_allies_count(defender) == 0:
+        if attacker.job == "assassin" and attacker.has_skill("assassin_backstab") and self._adjacent_allies_count(defender) == 0:
             eff_atk += 3
 
         if dmg_type == "mag":
@@ -316,14 +353,17 @@ class Battle:
 
         # Cleric protective aura halves extra counter bonus damage if adjacent to cleric
         has_aura = any(
-            ally.job == "cleric" and ally.uid != defender.uid and dist(ally.pos, defender.pos) == 1
+            ally.job == "cleric"
+            and ally.has_skill("cleric_aura")
+            and ally.uid != defender.uid
+            and dist(ally.pos, defender.pos) == 1
             for ally in self.living(defender.team)
         )
         if has_aura and adv["dmg_mod"] > 0:
             base_dmg = max(1 if base_dmg > 0 else 0, base_dmg - 1)
 
         terr_avoid = TERRAIN[self.tile(defender.x, defender.y)]["avoid"]
-        if defender.job == "assassin" and self.tile(defender.x, defender.y) == "G":
+        if defender.job == "assassin" and defender.has_skill("assassin_grass") and self.tile(defender.x, defender.y) == "G":
             terr_avoid += 15
         if attacker.job == "berserker" and attacker.alt_skill_enabled:
             terr_avoid = 0
@@ -337,7 +377,11 @@ class Battle:
         crit = clamp(0, 100, wpn["crit"] + attacker.skl // 2 + crit_bonus - defender.lck)
 
         spd_diff = self.eff_spd(attacker) - self.eff_spd(defender)
-        forced_double = attacker.job == "berserker" and attacker.hp <= attacker.max_hp // 2
+        forced_double = (
+            attacker.job == "berserker"
+            and attacker.has_skill("berserker_bloodlust")
+            and attacker.hp <= attacker.max_hp // 2
+        )
         strikes = 2 if (spd_diff >= 4 or forced_double) else 1
 
         d_lo, d_hi = defender.range_bounds
@@ -348,7 +392,13 @@ class Battle:
             and defender.job != "cleric"
             and defender.statuses.get("stun", 0) == 0
             and d_lo <= d_dist <= d_hi
-            and self.has_los(defender.x, defender.y, attacker.x, attacker.y, ignore_wall=(defender.job == "sniper"))
+            and self.has_los(
+                defender.x,
+                defender.y,
+                attacker.x,
+                attacker.y,
+                ignore_wall=(defender.job == "sniper" and defender.has_skill("sniper_arc")),
+            )
         )
 
         return {
@@ -366,7 +416,7 @@ class Battle:
         code = self.tile(x, y)
         if code == "#":
             return 99
-        if u.job == "assassin" and code == "M":
+        if u.job == "assassin" and u.has_skill("assassin_shadowstep") and code == "M":
             return 1
         return TERRAIN[code]["cost"]
 
@@ -377,7 +427,7 @@ class Battle:
 
         budget = u.mov
         enemy_team = "enemy" if u.team == "player" else "player"
-        enemy_zoc = set() if u.job == "assassin" else self.zoc_cells(enemy_team)
+        enemy_zoc = set() if (u.job == "assassin" and u.has_skill("assassin_shadowstep")) else self.zoc_cells(enemy_team)
         start = u.pos
 
         # Priority: (cost, steps, turn_penalty, y, x)
@@ -424,7 +474,7 @@ class Battle:
 
     def _leap_targets(self, u: Unit) -> list[tuple[int, int]]:
         """Berserker【暗影跃击】: leap 2 tiles straight/diagonal across river/wall/ZOC to empty land."""
-        if u.job != "berserker":
+        if u.job != "berserker" or not u.has_skill("berserker_leap"):
             return []
         res = []
         for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2), (1, 1), (1, -1), (-1, 1), (-1, -1)):
@@ -435,7 +485,7 @@ class Battle:
 
     def _sidestep_targets(self, u: Unit) -> list[tuple[int, int]]:
         """Cavalry【侧翼迂回】: diagonal 2-tile flank around frontal ZOC/enemy."""
-        if u.job != "cavalry":
+        if u.job != "cavalry" or not u.has_skill("cavalry_flank"):
             return []
         res = []
         step_x = 1 if u.team == "player" else -1
@@ -471,14 +521,15 @@ class Battle:
         all_positions = {**paths, **extra_moves}
 
         # Cleric healing priority first if an injured ally needs heal
-        if u.job == "cleric":
+        if u.job == "cleric" and u.has_skill("cleric_heal"):
             injured = [a for a in self.living(u.team) if a.hp < a.max_hp]
             if injured:
                 # Check if any ally <= 40% HP can be pulled via 信仰牵引
-                critical = [a for a in injured if a.hp <= a.max_hp * 0.4 and dist(u.pos, a.pos) <= 3 and dist(u.pos, a.pos) > 1]
-                if critical:
-                    target_ally = min(critical, key=lambda a: (a.hp, a.y, a.x))
-                    return [u.pos], target_ally, "pull_heal"
+                if u.has_skill("cleric_pull"):
+                    critical = [a for a in injured if a.hp <= a.max_hp * 0.4 and dist(u.pos, a.pos) <= 3 and dist(u.pos, a.pos) > 1]
+                    if critical:
+                        target_ally = min(critical, key=lambda a: (a.hp, a.y, a.x))
+                        return [u.pos], target_ally, "pull_heal"
                 # Otherwise move to heal most injured ally within 1-2 range
                 best_heal = None
                 for pos, path in paths.items():
@@ -500,13 +551,13 @@ class Battle:
                     exp_dmg = fc["damage"] * fc["strikes"]
                     kill_bonus = 200 if exp_dmg >= foe.hp else 0
                     class_bonus = 0
-                    if u.job == "cavalry" and "cloth" in foe.tags:
+                    if u.job == "cavalry" and u.has_skill("cavalry_hunt") and "cloth" in foe.tags:
                         class_bonus += 45
                     if u.job == "mage" and "armored" in foe.tags:
                         class_bonus += 50
-                    if u.job == "assassin" and foe.job in ("mage", "cleric"):
+                    if u.job == "assassin" and u.has_skill("assassin_backstab") and foe.job in ("mage", "cleric"):
                         class_bonus += 55
-                    if u.job == "sniper" and "mobile" in foe.tags:
+                    if u.job == "sniper" and u.has_skill("sniper_pin") and "mobile" in foe.tags:
                         class_bonus += 40
                     # Ranged prefers staying out of enemy melee threat and minimal movement
                     threat_penalty = 0
@@ -550,11 +601,15 @@ class Battle:
             self.log = self.log[-60:]
 
     def _queue_exp(self, u: Unit, amount: int) -> None:
+        if not self.allow_levelup:
+            return
         if u.team != "player" or not u.alive or u.level >= MAX_LEVEL or amount <= 0:
             return
         self._pending_exp[u.uid] = self._pending_exp.get(u.uid, 0) + amount
 
     def _award_exp(self, u: Unit, raw_amount: int) -> None:
+        if not self.allow_levelup:
+            return
         if not u.alive or u.team != "player" or u.level >= MAX_LEVEL or raw_amount <= 0:
             return
         stage_lv = int(self.level.get("id", 1))
@@ -629,7 +684,7 @@ class Battle:
     def _execute_move(self, u: Unit, path: list[tuple[int, int]]) -> bool:
         """Execute Pre-Move -> On-Step -> move placement. Returns True if sidestep ZOC triggered."""
         if len(path) <= 1:
-            if u.job == "armored":
+            if u.job == "armored" and u.has_skill("armored_brace"):
                 u.statuses["unmoved_def"] = True
             u.statuses["moved_tiles"] = 0
             u.statuses["charge_bonus"] = 0
@@ -637,7 +692,7 @@ class Battle:
 
         u.statuses["unmoved_def"] = False
         enemy_team = "enemy" if u.team == "player" else "player"
-        enemy_zoc = set() if u.job == "assassin" else self.zoc_cells(enemy_team)
+        enemy_zoc = set() if (u.job == "assassin" and u.has_skill("assassin_shadowstep")) else self.zoc_cells(enemy_team)
 
         actual_path = [u.pos]
         charge = 0
@@ -659,7 +714,7 @@ class Battle:
 
         u.x, u.y = actual_path[-1]
         u.statuses["moved_tiles"] = len(actual_path) - 1
-        u.statuses["charge_bonus"] = charge if u.job == "cavalry" else 0
+        u.statuses["charge_bonus"] = charge if (u.job == "cavalry" and u.has_skill("cavalry_charge")) else 0
         self._emit("move", uid=u.uid, path=actual_path, zoc_stopped=zoc_stopped)
         if zoc_stopped:
             self._add_log(f"{u.name} 踏入重甲 ZOC 拦截区被迫停步！")
@@ -667,6 +722,8 @@ class Battle:
         return zoc_stopped
 
     def _freeze_river_along_line(self, caster: Unit, target_pos: tuple[int, int]) -> None:
+        if not caster.has_skill("mage_freeze"):
+            return
         ax, ay = caster.pos
         bx, by = target_pos
         steps = max(1, max(abs(bx - ax), abs(by - ay)) * 3)
@@ -689,7 +746,7 @@ class Battle:
         return actual
 
     def _push_unit(self, target: Unit, dx: int, dy: int, pusher: Unit) -> None:
-        if target.job == "armored":
+        if target.job == "armored" and target.has_skill("armored_anti_cav"):
             # Negative precedence: 拒马重铠 immune to knockback
             self._emit("callout", x=target.x, y=target.y, text="免疫击退", color="gold")
             return
@@ -711,7 +768,7 @@ class Battle:
     def _trigger_pre_attack_reactions(self, attacker: Unit, defender: Unit) -> tuple[Unit, bool]:
         """Handle PP reactions before a strike lands. Returns (actual_defender, strike_cancelled)."""
         # 1. Sniper【急促后撤步】when melee attacks at range 1
-        if defender.job == "sniper" and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
+        if defender.job == "sniper" and defender.pp_enabled and defender.has_skill("sniper_retreat") and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
             dx = 1 if defender.x > attacker.x else (-1 if defender.x < attacker.x else (-1 if defender.team == "player" else 1))
             nx, ny = defender.x + dx, defender.y
             if 0 <= nx < MAP_W and 0 <= ny < MAP_H and self.tile(nx, ny) != "#" and self.at(nx, ny) is None:
@@ -723,7 +780,7 @@ class Battle:
                 return defender, True
 
         # 2. Mage【移形换位】when melee attacks at range 1
-        if defender.job == "mage" and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
+        if defender.job == "mage" and defender.pp_enabled and defender.has_skill("mage_swap") and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
             adj_allies = [
                 a for a in self.living(defender.team)
                 if a.uid != defender.uid and dist(a.pos, defender.pos) == 1
@@ -755,7 +812,7 @@ class Battle:
                     self._action_exp_awarded.add(miss_key)
                     self._queue_exp(attacker, 12)
             # Assassin【草影身法】counter on dodge in Grassland
-            if defender.job == "assassin" and self.tile(defender.x, defender.y) == "G" and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
+            if defender.job == "assassin" and defender.pp_enabled and defender.has_skill("assassin_grass") and self.tile(defender.x, defender.y) == "G" and defender.pp > 0 and dist(attacker.pos, defender.pos) == 1:
                 defender.pp -= 1
                 self._add_log(f"{defender.name} 触发【草影身法】闪避反击！")
                 self._resolve_single_strike(defender, attacker, is_counter=True, dmg_scale=0.7)
@@ -766,7 +823,7 @@ class Battle:
         dmg = fc["damage"] * (3 if is_crit else 1)
 
         # Mage【法力护盾】: first physical damage reduced by Res
-        if fc["dmg_type"] == "phys" and defender.job == "mage" and not defender.statuses.get("shield_used"):
+        if fc["dmg_type"] == "phys" and defender.job == "mage" and defender.has_skill("mage_shield") and not defender.statuses.get("shield_used"):
             defender.statuses["shield_used"] = True
             blocked = min(dmg, defender.res)
             dmg = max(0, dmg - blocked)
@@ -774,7 +831,7 @@ class Battle:
                 self._emit("callout", x=defender.x, y=defender.y, text=f"法力盾-{blocked}", color="blue")
 
         # Cavalry【策马格挡】vs ranged
-        if defender.job == "cavalry" and defender.pp > 0 and dist(attacker.pos, defender.pos) >= 2:
+        if defender.job == "cavalry" and defender.pp_enabled and defender.has_skill("cavalry_block") and defender.pp > 0 and dist(attacker.pos, defender.pos) >= 2:
             defender.pp -= 1
             dmg = max(0, dmg - 3)
             self._emit("callout", x=defender.x, y=defender.y, text="策马格挡-3", color="blue")
@@ -806,7 +863,7 @@ class Battle:
         else:
             # Cleric【神圣惩戒】when self or adjacent ally takes hit
             for cleric in self.living(defender.team):
-                if cleric.job == "cleric" and cleric.pp > 0 and dist(cleric.pos, defender.pos) <= 1:
+                if cleric.job == "cleric" and cleric.pp_enabled and cleric.has_skill("cleric_retribution") and cleric.pp > 0 and dist(cleric.pos, defender.pos) <= 1:
                     cleric.pp -= 1
                     ref_dmg = max(2, cleric.res - attacker.res)
                     ref_actual = self._apply_damage(attacker, ref_dmg)
@@ -820,7 +877,7 @@ class Battle:
                     break
 
             # Assassin【烟幕脱身】if surviving heavy hit >= 6
-            if defender.job == "assassin" and actual >= 6 and defender.pp > 0:
+            if defender.job == "assassin" and defender.pp_enabled and defender.has_skill("assassin_smoke") and actual >= 6 and defender.pp > 0:
                 step_x = 1 if defender.team == "enemy" else -1
                 for dx, dy in ((step_x, 0), (0, -1), (0, 1)):
                     nx, ny = defender.x + dx, defender.y + dy
@@ -836,7 +893,7 @@ class Battle:
 
     def _try_ultimate(self, u: Unit, target: Unit | None) -> bool:
         """Execute class Ultimate if ult_cd == 0 and valid situation."""
-        if u.ult_cd > 0:
+        if not u.ult_enabled or u.ult_cd > 0 or not u.has_skill(f"{u.job}_ult"):
             return False
 
         enemy_team = "enemy" if u.team == "player" else "player"
@@ -1012,6 +1069,8 @@ class Battle:
                     # Berserker【狂战反掠】preemptive counter if defender is berserker
                     if (
                         actual_def.job == "berserker"
+                        and actual_def.pp_enabled
+                        and actual_def.has_skill("berserker_counter")
                         and actual_def.pp > 0
                         and not actual_def.statuses.get("berserk_counter_used")
                         and dist(u.pos, actual_def.pos) == 1
@@ -1026,12 +1085,12 @@ class Battle:
                         # Strike 1
                         landed = self._resolve_single_strike(u, actual_def)
                         # Sniper【贯甲坠击】immobilize mobile
-                        if landed and u.job == "sniper" and actual_def.alive and "mobile" in actual_def.tags:
+                        if landed and u.job == "sniper" and u.has_skill("sniper_pin") and actual_def.alive and "mobile" in actual_def.tags:
                             actual_def.statuses["immobilized"] = 1
                             self._emit("callout", x=actual_def.x, y=actual_def.y, text="定身!", color="gold")
 
                         # Cavalry【骑枪贯通】pierce behind target if moved >= 2
-                        if landed and u.job == "cavalry" and u.statuses.get("moved_tiles", 0) >= 2:
+                        if landed and u.job == "cavalry" and u.has_skill("cavalry_pierce") and u.statuses.get("moved_tiles", 0) >= 2:
                             dx = actual_def.x - u.x
                             dy = actual_def.y - u.y
                             bx, by = actual_def.x + (1 if dx > 0 else -1 if dx < 0 else 0), actual_def.y + (1 if dy > 0 else -1 if dy < 0 else 0)
@@ -1049,13 +1108,13 @@ class Battle:
                             self._resolve_single_strike(u, actual_def)
 
                         # Armored【盾牌冲撞】knockback after melee exchange
-                        if u.alive and actual_def.alive and u.job == "armored" and dist(u.pos, actual_def.pos) == 1:
+                        if u.alive and actual_def.alive and u.job == "armored" and u.has_skill("armored_bash") and dist(u.pos, actual_def.pos) == 1:
                             dx = 1 if actual_def.x > u.x else (-1 if actual_def.x < u.x else 0)
                             dy = 1 if actual_def.y > u.y else (-1 if actual_def.y < u.y else 0)
                             self._push_unit(actual_def, dx, dy, u)
 
                         # Cavalry【长驱践踏】on kill when ult ready
-                        if u.alive and not actual_def.alive and u.job == "cavalry" and u.ult_cd == 0:
+                        if u.alive and not actual_def.alive and u.job == "cavalry" and u.ult_enabled and u.has_skill("cavalry_ult") and u.ult_cd == 0:
                             u.ult_cd = u.ult_max_cd
                             self._emit("skill", uid=u.uid, name=u.ult_name)
                             step_x = 1 if u.team == "player" else -1
@@ -1081,7 +1140,7 @@ class Battle:
                 self._try_ultimate(u, None)
 
         # Ult CD ticks down on action
-        if u.ult_cd > 0:
+        if u.ult_enabled and u.ult_cd > 0:
             u.ult_cd = max(0, u.ult_cd - 1)
 
         self._flush_exp()
@@ -1125,7 +1184,7 @@ class Battle:
                     u.statuses[key] -= 1
                     if u.statuses[key] <= 0:
                         u.statuses.pop(key, None)
-            if u.ult_cd > 0:
+            if u.ult_enabled and u.ult_cd > 0:
                 u.ult_cd = max(0, u.ult_cd - 1)
 
         self._emit("round_start", round=self.round)

@@ -48,6 +48,7 @@ CLASSES = {
             "name": "破风斩",
             "desc": "【备选】攻击命中+20%，且无视草原(+30%)回避加成。",
         },
+        "skill_ids": ["berserker_slash", "berserker_leap", "berserker_bloodlust", "berserker_armor_break", "berserker_ult", "berserker_counter"],
         "skills": [
             ("斜切劈砍", "姿态：可斜角切入近战，自身先手追击"),
             ("暗影跃击", "主动：跨越1格河流/城墙/ZOC，跃至敌侧空地"),
@@ -82,6 +83,7 @@ CLASSES = {
             "name": "极寒冰锥",
             "desc": "【备选】普攻冻结目标脚下水域为冰面，并附加1回合速度-3。",
         },
+        "skill_ids": ["mage_fireball", "mage_swap", "mage_freeze", "mage_shield", "mage_ult"],
         "skills": [
             ("烈火法球", "普攻：射程1~2格纯魔法伤害（结算魔防）"),
             ("移形换位", "PP反应：被近战贴脸时耗1 PP与相邻高血近战友军互换"),
@@ -115,6 +117,7 @@ CLASSES = {
             "name": "圣光祝福",
             "desc": "【备选】治疗或待机时使相邻友军下回合命中+20%、攻击+2。",
         },
+        "skill_ids": ["cleric_heal", "cleric_pull", "cleric_aura", "cleric_retribution", "cleric_ult"],
         "skills": [
             ("圣光抚育", "姿态：为1~2格内伤势最重友军恢复7 HP（全满则惩击敌军）"),
             ("信仰牵引", "主动：将3格内HP≤40%的友军拉回身侧安全格"),
@@ -148,6 +151,7 @@ CLASSES = {
             "name": "破阵突刺",
             "desc": "【备选】对重甲单位攻击时无视其【拒马重铠】(+5 Def)防御加成。",
         },
+        "skill_ids": ["cavalry_pierce", "cavalry_flank", "cavalry_charge", "cavalry_hunt", "cavalry_ult", "cavalry_block"],
         "skills": [
             ("骑枪贯通", "姿态：直线冲刺≥2格攻击后，对目标身后1格造成70%贯通伤"),
             ("侧翼迂回", "主动：正前方受阻时斜向突进2格绕开正面重甲"),
@@ -182,6 +186,7 @@ CLASSES = {
             "name": "鹰眼狙杀",
             "desc": "【备选】攻击草原格上的敌军时必杀+20%且命中+20%。",
         },
+        "skill_ids": ["sniper_snipe", "sniper_retreat", "sniper_arc", "sniper_pin", "sniper_ult"],
         "skills": [
             ("精准狙击", "姿态：射程2~3格物理点杀（近身1格为无法直攻盲区）"),
             ("急促后撤步", "PP反应：近战贴身受击前耗1 PP向后撤1格脱离并规避该击"),
@@ -211,6 +216,7 @@ CLASSES = {
         "sprite_enemy": "enemy_armored",
         "ult_name": "钢铁城垒",
         "alt_skill": None,
+        "skill_ids": ["armored_brace", "armored_bash", "armored_zoc", "armored_anti_cav", "armored_ult"],
         "skills": [
             ("稳固推进", "姿态：本回合未移动则受击时 Def+2"),
             ("盾牌冲撞", "主动：击退邻近敌人1格并跟进；撞墙触发1回合【眩晕】+3真伤"),
@@ -240,6 +246,7 @@ CLASSES = {
         "sprite_enemy": "enemy_assassin",
         "ult_name": "瞬狱连斩",
         "alt_skill": None,
+        "skill_ids": ["assassin_backstab", "assassin_shadowstep", "assassin_grass", "assassin_smoke", "assassin_ult"],
         "skills": [
             ("影刃背刺", "姿态：优先切法/牧命中+30%；目标孤立无邻友时伤害+3"),
             ("踏影无踪", "被动：无视重甲ZOC拦截与沼泽额外移动消耗"),
@@ -249,6 +256,8 @@ CLASSES = {
         ],
     },
 }
+
+ALL_SKILL_IDS: dict[str, list[str]] = {job: list(tpl["skill_ids"]) for job, tpl in CLASSES.items()}
 
 ALLY_ROSTER_ORDER = ["berserker", "mage", "cleric", "cavalry", "sniper"]
 
@@ -263,6 +272,10 @@ ALLY_NAMES = {
 
 def compute_advantage(attacker, defender, ignore_armor_wall: bool = False):
     """Return counter/weapon-triangle modifiers for combat & UI forecasts."""
+    def _has(u, sid: str) -> bool:
+        fn = getattr(u, "has_skill", None)
+        return True if fn is None else bool(fn(sid))
+
     hit_mod = 0
     dmg_mod = 0
     true_dmg = 0
@@ -285,28 +298,28 @@ def compute_advantage(attacker, defender, ignore_armor_wall: bool = False):
         hit_mod += 30
         labels.append("法克重甲")
 
-    if attacker.job == "cavalry" and "cloth" in defender.tags:
+    if attacker.job == "cavalry" and "cloth" in defender.tags and _has(attacker, "cavalry_hunt"):
         hit_mod += 30
         ignore_def_ratio = max(ignore_def_ratio, 0.5)
         no_counter = True
         labels.append("猎杀后排")
 
-    if defender.job == "armored" and attacker.job == "cavalry" and not ignore_armor_wall:
+    if defender.job == "armored" and attacker.job == "cavalry" and not ignore_armor_wall and _has(defender, "armored_anti_cav"):
         def_bonus += 5
         labels.append("拒马重铠")
-    if attacker.job == "armored" and defender.job == "cavalry":
+    if attacker.job == "armored" and defender.job == "cavalry" and _has(attacker, "armored_anti_cav"):
         hit_mod += 30
         labels.append("拒马克骑")
 
-    if attacker.job == "sniper" and "mobile" in defender.tags:
+    if attacker.job == "sniper" and "mobile" in defender.tags and _has(attacker, "sniper_pin"):
         hit_mod += 30
         labels.append("贯甲坠击")
 
-    if attacker.job == "assassin" and defender.job in ("mage", "cleric"):
+    if attacker.job == "assassin" and defender.job in ("mage", "cleric") and _has(attacker, "assassin_backstab"):
         hit_mod += 30
         labels.append("影刃背刺")
 
-    if attacker.job == "berserker" and defender.def_stat > attacker.def_stat:
+    if attacker.job == "berserker" and defender.def_stat > attacker.def_stat and _has(attacker, "berserker_armor_break"):
         true_dmg += math.floor((defender.def_stat - attacker.def_stat) * 0.5)
         labels.append("破甲碎骨")
 
